@@ -70,6 +70,50 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--muted);f
     <p><a href="https://www.youtube.com/watch?v=bxtfOnVUqFI">Watch the 42-second Terracove tutorial on YouTube</a></p>
     <a class="cta" href="mailto:lampmind0@gmail.com?subject=Wholesale%20catalog%20quote&amp;body=Hi%20LampMind%2C%0A%0ABrand%20or%20website%3A%0ANumber%20of%20products%3A%0APreferred%20deadline%3A%0A">Request a quote</a>
   </section>
+  <section id="terracove-guide" class="panel" aria-labelledby="terracove-guide-title" style="margin-bottom:32px">
+    <p class="kicker">Free guide and editable worksheet</p>
+    <h2 id="terracove-guide-title">The Wholesale Catalog Checklist for Ceramics Studios</h2>
+    <p>Give stockists enough information to decide what to order, how much to buy and when it can arrive.</p>
+    <h3>What buyers need to see</h3>
+    <ul>
+      <li><strong>Identify each piece.</strong> Give it a clear name and a unique SKU. Give each orderable finish or size its own SKU.</li>
+      <li><strong>Show shape and scale.</strong> Include a main photo and a detail of the glaze. Give dimensions with units, capacity where relevant, and verified care instructions.</li>
+      <li><strong>Make order terms explicit.</strong> State the wholesale unit price and currency, case pack, minimum quantity per SKU and minimum order value if applicable. Say when the lead time starts and whether shipping is quoted separately.</li>
+      <li><strong>Make reordering easy.</strong> Use the same SKU in your catalog, order form and online listing. Add an ordering email and the date or version of your price sheet.</li>
+    </ul>
+    <h3>Worked example: Terracove Ember Mug</h3>
+    <p><strong>Fictional example.</strong> Ember Stoneware Mug, SKU <strong>TC-01</strong>, 300 ml, rust glaze. For this worksheet, assume the mug is 9 cm high and 8 cm across the rim. Use a front image and a handle or glaze close-up.</p>
+    <p><strong>Illustrative order terms.</strong> USD 9 per unit wholesale, six units per case, one case minimum for this SKU, and a three-week production lead time from order confirmation. Quote shipping separately. Six units at USD 9 total USD 54 before shipping or taxes. The USD 18 in the video is an illustrative retail price.</p>
+    <h3><label for="catalog-worksheet">Editable product worksheet</label></h3>
+    <p>Fill in the worksheet below, then download your edited copy as Markdown. Your entries stay on your device until you choose to share the file.</p>
+    <textarea id="catalog-worksheet" rows="15" spellcheck="false" style="box-sizing:border-box;width:100%;resize:vertical;padding:12px;border:1px solid var(--line);border-radius:4px;background:white;color:var(--ink);font:inherit"># Wholesale product worksheet
+
+Repeat this block for each SKU. Keep one row or record per variant.
+
+- Product name:
+- SKU:
+- Dimensions (with units) and capacity:
+- Material and finish:
+- Product photo filenames or links:
+- Wholesale unit price and currency:
+- Minimum order (per SKU and/or total order):
+- Lead time and when it starts:
+- Case pack / units per carton:
+- Verified care instructions:
+- Shipping terms or markets served:
+- Ordering contact:
+</textarea>
+    <p><a id="catalog-worksheet-download" href="data:text/markdown;charset=utf-8,%23%20Wholesale%20product%20worksheet%0A%0ARepeat%20this%20block%20for%20each%20SKU.%20Keep%20one%20row%20or%20record%20per%20variant.%0A%0A-%20Product%20name%3A%0A-%20SKU%3A%0A-%20Dimensions%20(with%20units)%20and%20capacity%3A%0A-%20Material%20and%20finish%3A%0A-%20Product%20photo%20filenames%20or%20links%3A%0A-%20Wholesale%20unit%20price%20and%20currency%3A%0A-%20Minimum%20order%20(per%20SKU%20and%2For%20total%20order)%3A%0A-%20Lead%20time%20and%20when%20it%20starts%3A%0A-%20Case%20pack%20%2F%20units%20per%20carton%3A%0A-%20Verified%20care%20instructions%3A%0A-%20Shipping%20terms%20or%20markets%20served%3A%0A-%20Ordering%20contact%3A%0A" download="lampmind-wholesale-product-worksheet.md">Download editable worksheet (.md)</a></p>
+    <p>Need help turning your product details into a buyer-ready PDF? Share your product count and preferred deadline. You can attach the worksheet to your email.</p>
+    <a class="cta" href="mailto:lampmind0@gmail.com?subject=Wholesale%20catalog%20quote&amp;body=Hi%20LampMind%2C%0A%0ABrand%20or%20website%3A%0ANumber%20of%20products%3A%0APreferred%20deadline%3A%0A">Request a quote</a>
+  </section>
+  <script>
+    const catalogWorksheet = document.getElementById('catalog-worksheet');
+    const worksheetDownload = document.getElementById('catalog-worksheet-download');
+    worksheetDownload.addEventListener('click', () => {
+      worksheetDownload.href = 'data:text/markdown;charset=utf-8,' + encodeURIComponent(catalogWorksheet.value);
+    });
+  </script>
 </main>
 <footer class="wrap"><span>LampMind · Digital catalog design</span><a href="mailto:lampmind0@gmail.com">lampmind0@gmail.com</a></footer>
 </body>
