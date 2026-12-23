@@ -8,10 +8,12 @@ from pydantic import BaseModel, Field
 
 from app.payments_sandbox import build_router as create_payment_sandbox_router
 from app.chatbot_demo import create_router as create_chatbot_demo_router
+from app.reviews_gateway import build_review_router, Settings as ReviewSettings
 
 app = FastAPI(title="LampMind API", version="0.1.0")
 app.include_router(create_payment_sandbox_router())
 app.include_router(create_chatbot_demo_router(enabled=False))
+app.include_router(build_review_router(ReviewSettings.from_staging_env()))
 
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=4000)

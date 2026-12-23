@@ -137,7 +137,7 @@ test('Loja não apresenta cadastro fictício, avaliações inventadas ou compra 
  assert.ok(start>=0&&end>start);const store=html.slice(start,end);
  assert.doesNotMatch(store,/lm59-auth|lm59-review|Publicar comentário de teste|Sessão de teste|Imagem de capa provisória|Pré-visualização · interacções locais/);
  assert.match(store,/Ainda não disponível para compra/);
- assert.match(store,/Ainda não existem avaliações verificadas/);
+ assert.match(store,/Ainda não existem avaliações publicadas/);
  assert.match(store,/id="lm59-filter-theme"/);
  assert.match(store,/aria-modal/);
  assert.match(store,/closeStore\(\)/);

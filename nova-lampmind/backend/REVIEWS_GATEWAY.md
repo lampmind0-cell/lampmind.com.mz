@@ -1,0 +1,9 @@
+# Avaliações sem conta — gateway de ensaio
+
+O endpoint POST /api/product-reviews recebe UUID de pedido, identificador do produto, nota inteira 1–5, comentário opcional e token Turnstile de uso único, sem conta, e devolve 202 e pendente de moderação. Não há chamadas à base de dados sem confirmação de acção product_review e domínio autorizado no Siteverify.
+
+Fechado por defeito, só com LAMPMIND_ENV=staging e LM_REVIEWS_ENABLED=1, juntamente com LM_REVIEWS_SUPABASE_URL, LM_REVIEWS_SERVICE_KEY, LM_REVIEWS_TURNSTILE_SECRET, LM_REVIEWS_RATE_SECRET e LM_REVIEWS_HOSTNAMES (nomes exactos, separados por vírgula). As credenciais devem ficar apenas no gestor de segredos do backend; não copiar para frontend nem repositório. A migração em docs/staging tem de existir no projecto seleccionado.
+
+Apenas o ingresso confiável pode definir o IP real do cliente para ASGI, com os IPs de proxy confiáveis explicitamente configurados; nunca interpretar cabeçalhos arbitrários do visitante. Configurar limites de tamanho de pedido e taxa de acesso no ingresso, e política de registos sem corpos, segredos, tokens ou IPs armazenados. O gateway calcula HMAC diário UTC do IP e transmite exclusivamente o pseudónimo. O serviço SQL limita frequência e guarda avaliações pendentes. Limpar chaves de taxa antigas com o RPC de serviço de forma programada.
+
+Os testes são isolados: rejeitam CAPTCHA inválido, hostname/acção errados, modos indisponíveis, entradas inválidas, excesso de pedidos; verificam resposta pendente, separação diária do pseudónimo e ausência de IP bruto/token no SQL. Antes de activar: criar widget, configurar o ambiente de ensaio e formulário público e painel de moderação; validar token real e replay, leitura pública de avaliações aprovadas, fechar acesso directo e testar limites. Nunca abrir a produção antes da revisão.
