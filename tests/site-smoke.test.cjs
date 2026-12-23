@@ -150,3 +150,23 @@ test('programas comerciais explicam critérios sem recolher dados pessoais antes
  assert.match(programmePages,/não concede direito de publicar produtos/);
  assert.match(programmePages,/Não existe comissão activa para os e-books gratuitos/);
 });
+
+
+test('Donna distingue os quatro perfis e não apresenta operações indisponíveis como realizadas',()=>{
+ const start=html.indexOf('function answer(raw)'),end=html.indexOf('function draw()',start);
+ assert.ok(start>=0&&end>start);
+ let locationHash='',area='Início';
+ const context={current:()=>area,adminArea:()=>locationHash==='#admin'};
+ vm.runInNewContext(html.slice(start,end),context);
+ assert.match(context.answer('Como ser afiliado de produtos?'),/Em Afiliados/);
+ assert.match(context.answer('Como ser parceiro de produtos?'),/Em Parceiros/);
+ assert.match(context.answer('Diferença entre parceiro e afiliado'),/Os afiliados/);
+ assert.match(context.answer('Quero comprar produtos'),/sem registo/);
+ assert.match(context.answer('Entrar na minha conta'),/Abre Conta/);
+ assert.match(context.answer('Quero contratar um serviço'),/ainda não está operacional/);
+ assert.match(context.answer('Posso enviar a palavra-passe?'),/não partilhes/);
+ area='Parceiros';assert.match(context.answer('Como faço candidatura?'),/Em Parceiros/);
+ area='Afiliados';assert.match(context.answer('Como faço candidatura?'),/Em Afiliados/);
+ locationHash='#admin';assert.match(context.answer('Qual a receita?'),/Não apresento saldos/);
+ assert.doesNotMatch(html.slice(start,end),/localStorage|db\.|read\(\)|Control Center demonstrativo|Resumo da demonstração/);
+});
