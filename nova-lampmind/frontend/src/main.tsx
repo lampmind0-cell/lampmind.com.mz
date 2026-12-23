@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { VisualEditor, type SiteSettings } from './components/VisualEditor';
+import { AdminLogin } from './components/AdminLogin';
 import './style.css';
 
 function App() {
   const [preview, setPreview] = useState<SiteSettings | null>(null);
   return <main>
     <header><h1>LampMind · Editor de desenvolvimento</h1><p>Ambiente isolado, sem publicação automática.</p></header>
+    <AdminLogin />
     <VisualEditor onPreview={setPreview} />
     {preview && <section className="preview" style={{borderColor:preview.accentColor}}>
       <h2>Pré-visualização</h2>
