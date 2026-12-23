@@ -10,6 +10,31 @@ create table lm_admin_guard_private.founders (
 alter table lm_admin_guard_private.founders enable row level security;
 revoke all on lm_admin_guard_private.founders from public, anon, authenticated;
 -- Deliberately empty. No self-claim or automatic promotion.
+-- Distinct eligibility predicate permits a pre-approved founder to enroll TOTP at AAL1.
+-- It grants no draft access and does not expose membership to other sessions.
+create function lm_admin_guard_private.is_eligible()
+returns boolean language sql stable security definer set search_path='' as $$
+ select coalesce(auth.jwt()->>'is_anonymous','false')='false'
+ and exists (
+   select 1 from lm_admin_guard_private.founders f
+   join auth.users u on u.id=f.user_id
+   join auth.sessions s on s.user_id=u.id
+   where f.user_id=auth.uid()
+     and u.raw_app_meta_data->>'role'='admin'
+     and not u.is_anonymous
+     and s.id::text=auth.jwt()->>'session_id'
+     and (s.not_after is null or s.not_after>now())
+ );
+$$;
+revoke all on function lm_admin_guard_private.is_eligible() from public, anon, authenticated;
+grant execute on function lm_admin_guard_private.is_eligible() to authenticated;
+create function public.lm_admin_staging_mfa_eligible() returns boolean
+language sql stable security invoker set search_path='' as $$
+ select lm_admin_guard_private.is_eligible();
+$$;
+revoke all on function public.lm_admin_staging_mfa_eligible() from public, anon, authenticated;
+grant execute on function public.lm_admin_staging_mfa_eligible() to authenticated;
+
 create function lm_admin_guard_private.is_founder()
 returns boolean language sql stable security definer set search_path='' as $$
  select coalesce(auth.jwt()->>'aal'='aal2', false)
