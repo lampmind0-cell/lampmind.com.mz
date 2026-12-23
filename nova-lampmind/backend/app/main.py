@@ -6,7 +6,12 @@ import httpx
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field
 
+from app.payments_sandbox import build_router as create_payment_sandbox_router
+from app.chatbot_demo import create_router as create_chatbot_demo_router
+
 app = FastAPI(title="LampMind API", version="0.1.0")
+app.include_router(create_payment_sandbox_router())
+app.include_router(create_chatbot_demo_router(enabled=False))
 
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=4000)
@@ -20,8 +25,10 @@ def health():
 def capabilities():
     # Nunca revelar segredos ou tokens ao cliente.
     return {
-        "chat": {"enabled": bool(os.getenv("GEMINI_API_KEY")), "provider": "gemini"},
-        "website": {"enabled": False, "reason": "Ferramentas de publicação ainda não integradas"},
+        "chat": {"enabled": False, "reason": "Autenticação, quotas e ligação ao fornecedor pendentes"},
+        "website": {"enabled": False, "reason": "Geração de IA e publicação ainda não integradas"},
+        "chatbot": {"enabled": False, "mode": "local-demo"},
+        "payments": {"enabled": False, "mode": "sandbox-only", "real_money": False},
         "video": {"enabled": False, "reason": "API ainda não configurada"},
     }
 

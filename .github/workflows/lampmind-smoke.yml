@@ -12,4 +12,4 @@ jobs:
         with:
           node-version: '22'
       - name: Verificar estrutura e integracoes
-        run: node --test tests/site-smoke.test.cjs
+        run: node --test tests/*.test.cjs tests/*.test.mjs
