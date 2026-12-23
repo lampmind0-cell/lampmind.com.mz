@@ -74,6 +74,7 @@
       <div class="tab" data-tab="biscoitos">Biscoitos</div>
       <div class="tab" data-tab="matriculas">Matrículas</div>
       <div class="tab" data-tab="servicos">Serviços</div>
+      <div class="tab" data-tab="pedidos">Pedidos de clientes</div>
       <div class="tab" data-tab="personalizacao">Personalização do Site</div>
       <div class="tab" data-tab="feedback">Feedback</div>
       <div class="tab" data-tab="estatisticas">Estatísticas</div>
@@ -440,6 +441,15 @@
       </div>
     </div>
 
+
+    <!-- ABA: PEDIDOS COMERCIAIS -->
+    <div id="tab-pedidos" class="hidden">
+      <div class="card rounded-2xl p-8 mb-10">
+        <div class="flex items-center justify-between gap-4 flex-wrap mb-6"><div><h2 class="font-display text-xl">Pedidos de clientes</h2><p class="text-sm text-gray-400 mt-2">Pedidos reais da plataforma, com acesso controlado pelo Supabase.</p></div><button type="button" id="pedidos-refresh" class="btn px-4 py-2 rounded-lg">Actualizar</button></div>
+        <p id="pedidos-feedback" class="text-sm text-gray-400" role="status" aria-live="polite">Selecciona esta aba para carregar os pedidos.</p>
+        <div id="pedidos-lista" class="space-y-4 mt-5"></div>
+      </div>
+    </div>
     <!-- ABA: SERVIÇOS -->
     <div id="tab-servicos" class="hidden">
       <div class="card rounded-2xl p-8 mb-10">
@@ -750,6 +760,13 @@
   async function checkSession() {
     const { data: { session } } = await supabase.auth.getSession();
     if (session) {
+      const {data: identity,error: identityError}=await supabase.auth.getUser();
+      if(identityError||identity?.user?.app_metadata?.role!=='admin'){
+        loginBox.classList.remove('hidden');panel.classList.add('hidden');
+        loginError.textContent='Acesso reservado a administradores autorizados.';
+        loginError.classList.remove('hidden');return;
+      }
+      loginError.classList.add('hidden');
       loginBox.classList.add('hidden');
       panel.classList.remove('hidden');
       userEmailEl.textContent = session.user.email;
@@ -789,6 +806,8 @@
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
       document.getElementById('tab-materiais').classList.toggle('hidden', tab.dataset.tab !== 'materiais');
+      document.getElementById('tab-pedidos').classList.toggle('hidden', tab.dataset.tab !== 'pedidos');
+      if(tab.dataset.tab==='pedidos')window.dispatchEvent(new Event('lampmind:load-pedidos'));
       document.getElementById('tab-projetos').classList.toggle('hidden', tab.dataset.tab !== 'projetos');
       document.getElementById('tab-blog').classList.toggle('hidden', tab.dataset.tab !== 'blog');
       document.getElementById('tab-equipa').classList.toggle('hidden', tab.dataset.tab !== 'equipa');
@@ -2704,6 +2723,17 @@ Equipa LampMind`;
       </div>
     `; }).join('');
   }
+</script>
+
+<script type="module" id="lampmind-pedidos-integrados">
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.10';
+import {SUPABASE_URL,SUPABASE_ANON_KEY} from './supabase-config.js';
+const db=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const feedback=document.getElementById('pedidos-feedback'),root=document.getElementById('pedidos-lista');
+const statuses=['recebido','em_analise','proposta_enviada','em_curso','concluido','cancelado'];
+function node(tag,cls,value){const el=document.createElement(tag);if(cls)el.className=cls;if(value!==undefined)el.textContent=value;return el}
+async function loadPedidos(){feedback.textContent='A carregar pedidos…';root.replaceChildren();const {data:{user},error:authError}=await db.auth.getUser();if(authError||!user||user.app_metadata?.role!=='admin'){feedback.textContent='Acesso reservado à administração autorizada.';return}const {data,error}=await db.from('lampmind_service_requests').select('id,service,details,status,created_at,user_id').order('created_at',{ascending:false}).limit(100);if(error){feedback.textContent='Erro ao carregar pedidos: '+error.message;return}feedback.textContent=data.length+' pedido(s) encontrado(s).';for(const p of data){const article=node('article','border border-white/10 rounded-xl p-4');const title=node('h3','font-semibold text-white',p.service+' · '+new Date(p.created_at).toLocaleString('pt-PT'));const detail=node('p','text-sm text-gray-300 whitespace-pre-wrap mt-2',p.details);const owner=node('p','text-xs text-gray-500 mt-2','Cliente: '+p.user_id);const sel=node('select','rounded-lg px-3 py-2 mt-3 mr-3');for(const status of statuses){const option=node('option','',status.replaceAll('_',' '));option.value=status;option.selected=p.status===status;sel.append(option)}const btn=node('button','btn px-4 py-2 rounded-lg','Guardar estado');btn.type='button';btn.addEventListener('click',async()=>{btn.disabled=true;feedback.textContent='A guardar…';const {data:updated,error:e}=await db.from('lampmind_service_requests').update({status:sel.value}).eq('id',p.id).select('id,status').single();feedback.textContent=e?'Erro: '+e.message:updated?'Estado actualizado com sucesso.':'Não foi possível confirmar a actualização.';btn.disabled=false});article.append(title,detail,owner,sel,btn);root.append(article)}}
+window.addEventListener('lampmind:load-pedidos',loadPedidos);document.getElementById('pedidos-refresh').addEventListener('click',loadPedidos);
 </script>
 </body>
 </html>
