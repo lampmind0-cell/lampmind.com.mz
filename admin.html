@@ -65,6 +65,8 @@
       </div>
       <button type="submit" class="btn w-full rounded-lg py-3 text-sm">Entrar</button>
       <p id="login-error" class="text-red-400 text-sm hidden"></p>
+      <button type="button" id="recover-password" class="text-cyan-300 underline text-sm">Esqueci-me da palavra-passe — receber ligação no Gmail</button>
+      <p id="recover-message" role="status" class="text-sm text-gray-300"></p>
     </form>
   </div>
 
@@ -75,6 +77,12 @@
       <button id="logout-btn" class="text-sm text-gray-400 hover:text-white underline">Sair</button>
     </div>
 
+    <details class="card rounded-xl p-4 mb-5"><summary class="cursor-pointer font-semibold">Minha conta — alterar credenciais</summary>
+      <p class="text-sm text-gray-400 mt-3">O novo email terá de ser confirmado na caixa de correio.</p>
+      <input id="account-new-email" type="email" placeholder="Novo email (opcional)" class="w-full rounded-lg px-4 py-3 text-sm mt-3">
+      <input id="account-new-password" type="password" autocomplete="new-password" placeholder="Nova palavra-passe (mínimo 8 caracteres)" class="w-full rounded-lg px-4 py-3 text-sm mt-3">
+      <button id="account-save" class="btn rounded-lg px-4 py-3 text-sm mt-3">Guardar alterações</button><p id="account-feedback" class="text-sm mt-2" role="status"></p>
+    </details>
     <div class="flex gap-8 border-b border-white/10 mb-10">
       <div class="tab active" data-tab="materiais">Materiais</div>
       <div class="tab" data-tab="projetos">Projetos</div>
@@ -838,6 +846,31 @@
     checkSession();
   });
 
+  document.getElementById('recover-password').addEventListener('click',async()=>{
+    const email=document.getElementById('login-email').value.trim();
+    const out=document.getElementById('recover-message');
+    if(!email){out.textContent='Introduz primeiro o teu Gmail.';return;}
+    const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/admin.html'});
+    out.textContent=error?'Não foi possível enviar: '+error.message:'Se o email estiver registado, receberás uma ligação de recuperação. Verifica também o spam.';
+  });
+  supabase.auth.onAuthStateChange((event)=>{
+    if(event==='PASSWORD_RECOVERY'){
+      const newPassword=window.prompt('Recuperação LampMind: introduz a nova palavra-passe (mínimo 8 caracteres)');
+      if(newPassword&&newPassword.length>=8){supabase.auth.updateUser({password:newPassword}).then(({error})=>alert(error?'Erro ao alterar palavra-passe: '+error.message:'Palavra-passe alterada. Já podes entrar.'));}
+    }
+  });
+
+  document.getElementById('account-save').addEventListener('click',async()=>{
+    const email=document.getElementById('account-new-email').value.trim();
+    const password=document.getElementById('account-new-password').value;
+    const out=document.getElementById('account-feedback');
+    if(!email&&!password){out.textContent='Introduz um novo email ou palavra-passe.';return;}
+    if(password&&password.length<8){out.textContent='A palavra-passe deve ter pelo menos 8 caracteres.';return;}
+    const changes={};if(email)changes.email=email;if(password)changes.password=password;
+    const {error}=await supabase.auth.updateUser(changes);
+    out.textContent=error?'Erro: '+error.message:'Alterações submetidas. Se alteraste o email, confirma-o na caixa de correio.';
+    if(!error)document.getElementById('account-new-password').value='';
+  });
   document.getElementById('logout-btn').addEventListener('click', async () => {
     await supabase.auth.signOut();
     checkSession();
