@@ -36,8 +36,10 @@ revoke all on function public.lm_nova_is_admin() from public, anon;
 grant execute on function public.lm_nova_is_admin() to authenticated;
 grant select on public.lm_nova_pages to anon, authenticated;
 grant insert,update,delete on public.lm_nova_pages to authenticated;
-create policy "páginas publicadas visíveis" on public.lm_nova_pages
-  for select to anon,authenticated using (status='published' or (select public.lm_nova_is_admin()));
+create policy "visitante lê páginas publicadas" on public.lm_nova_pages
+  for select to anon using (status='published');
+create policy "utilizador lê páginas publicadas ou administra" on public.lm_nova_pages
+  for select to authenticated using (status='published' or (select public.lm_nova_is_admin()));
 create policy "admin cria páginas" on public.lm_nova_pages
   for insert to authenticated with check ((select public.lm_nova_is_admin()));
 create policy "admin edita páginas" on public.lm_nova_pages
