@@ -97,3 +97,23 @@ test('scripts de módulo do painel legado passam verificação de sintaxe', () =
     assert.equal(check.status, 0, check.stderr || 'Falha na verificação de sintaxe');
   }
 });
+
+test('Biblioteca integra os cinco PDF gratuitos já publicados no Supabase',()=>{
+ const start=html.indexOf('const lmFreeBooks='); const end=html.indexOf('function academy()',start);
+ assert.ok(start>=0&&end>start);
+ const context={esc:s=>String(s),icon:()=>''};
+ vm.runInNewContext(html.slice(start,end),context);
+ const result=context.library();
+ assert.equal((result.match(/Abrir e-book gratuito/g)||[]).length,5);
+ assert.equal((result.match(/0 MZN/g)||[]).length,5);
+ const links=[...result.matchAll(/href="(https:\/\/[^\"]+\.pdf)"/g)].map(m=>m[1]);
+ assert.equal(new Set(links).size,5);
+ for(const url of links)assert.match(url,/^https:\/\/fggxyjgwuybzagzzniwx\.supabase\.co\/storage\/v1\/object\/public\/materiais\/[A-Za-z0-9_.-]+\.pdf$/);
+ assert.match(html,/\['library','Biblioteca gratuita','graduation'\]/);
+ assert.match(html,/data-lm59="library"/);
+});
+test('aprovação de parceiros não adiciona nem publica produtos',()=>{
+ const approval=html.match(/case 'approvePartner':([\s\S]*?)case 'rejectPartner':/)[1];
+ assert.match(approval,/status='Aprovado'/);
+ assert.doesNotMatch(approval,/db\.products|active:true|publish/i);
+});
