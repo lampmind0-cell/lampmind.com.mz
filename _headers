@@ -1,0 +1,8 @@
+# Defesa base para recursos estaticos Cloudflare Pages.
+# CSP de bloqueio so apos inventariar scripts inline e dominios externos.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  X-Permitted-Cross-Domain-Policies: none
