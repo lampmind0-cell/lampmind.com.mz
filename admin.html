@@ -29,6 +29,24 @@
   .cons-msg-meta{ font-size:11px; color:#6b7280; align-self:center; }
   .tab{ color:#8A93A3; border-bottom:2px solid transparent; padding-bottom:10px; cursor:pointer; }
   .tab.active{ color:#F4F5F7; border-color:var(--electric); }
+
+  /* LampMind 7.0 — apenas o ecrã de credenciais; o painel mantém o tema original. */
+  body:has(#login-box:not(.hidden)){background:#f4f8fd;color:#173c60;}
+  body:has(#login-box:not(.hidden))>div.max-w-3xl{max-width:1100px;}
+  body:has(#login-box:not(.hidden))>div.max-w-3xl>div:first-child{justify-content:center;margin-bottom:28px;color:#173c60;}
+  #login-box{background:#fff;color:#173c60;border:1px solid #dce8f4;box-shadow:0 22px 65px rgba(18,62,105,.10);max-width:490px;padding:32px;border-radius:22px;}
+  #login-box .font-display{font-weight:700;color:#153e64;}
+  #login-box .text-gray-400,#login-box .text-gray-300{color:#627c96;}
+  #login-box input{background:#f7faff;border:1px solid #d4e2f1;color:#173c60;min-height:47px;}
+  #login-box input::placeholder{color:#7c93a9;}
+  #login-box input:focus{outline:2px solid #2482d4;}
+  #login-box .btn{background:linear-gradient(105deg,#1766ad,#2484e5);color:white;box-shadow:0 6px 15px rgba(30,110,190,.16);}
+  #login-box .lampmind-activation{background:#f0f6ff!important;border:1px solid #d5e5f5!important;}
+  #login-box .lampmind-activation summary{cursor:pointer;color:#1766ad;font-size:14px;font-weight:650;}
+  #login-box .lampmind-activation summary:hover{text-decoration:underline;}
+  #login-box #bootstrap-claim{border:1px solid #a8c9e8;color:#1766ad;background:white;}
+  #login-box #bootstrap-message,#login-box #recover-message{color:#506d89;}
+  @media(max-width:600px){#login-box{padding:23px;}body:has(#login-box:not(.hidden))>div.max-w-3xl{padding:18px 14px;}}
 </style>
 </head>
 <body class="antialiased">
@@ -44,7 +62,7 @@
     <a href="index.html" class="inline-flex items-center gap-2 text-xs text-gray-400 hover:text-white transition mb-5">← Voltar ao site</a>
     <p class="font-display text-xl mb-1">Entrar</p>
     <p class="text-sm text-gray-400 mb-6">Acesso restrito à equipa LampMind.</p>
-    <div class="rounded-xl p-4 mb-5" style="background:#10243a;border:1px solid #276391">
+    <details class="lampmind-activation rounded-xl p-4 mb-5"><summary>Primeiro acesso? Activar administração</summary><div class="mt-4">
       <p class="font-display text-base mb-2">Activar administração LampMind</p>
       <p class="text-sm text-gray-300 mb-3">Preenche o email, a palavra-passe e a chave abaixo. Se ainda não tens conta, escolhe <strong>Criar conta e activar</strong>. Se já tens conta, escolhe <strong>Entrar e activar</strong>.</p>
       <label for="bootstrap-code" class="text-xs text-gray-300">Chave de activação (utilização única)</label>
@@ -54,7 +72,7 @@
         <button type="button" id="bootstrap-claim" class="rounded-lg px-3 py-3 text-sm border border-cyan-500 text-cyan-200">Entrar e activar</button>
       </div>
       <p id="bootstrap-message" class="text-xs mt-3 text-gray-300" role="status" aria-live="polite"></p>
-    </div>
+    </div></details>
     <form id="login-form" class="space-y-4">
       <input required type="email" id="login-email" placeholder="Email" class="w-full rounded-lg px-4 py-3 text-sm">
       <div class="relative">
