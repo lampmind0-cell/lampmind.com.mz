@@ -1,0 +1,2614 @@
+<!DOCTYPE html>
+<html lang="pt" class="scroll-smooth">
+<head>
+<meta name='impact-site-verification' value='2aebada2-b93f-4f66-a84e-d31fefdf767b'>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LampMind — Inteligência para Criar o Futuro</title>
+<meta name="description" content="A LampMind é uma plataforma de engenharia, inteligência artificial, automação, robótica, IoT e educação tecnológica. Transformamos conhecimento em inovação através de projetos, cursos e pesquisa.">
+<meta name="keywords" content="LampMind, inteligência artificial, engenharia elétrica, robótica, IoT, automação, educação tecnológica, EletroQI">
+<meta name="author" content="LampMind">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://lampmind.tech/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LampMind">
+<meta property="og:title" content="LampMind — Inteligência para Criar o Futuro">
+<meta property="og:description" content="Engenharia, Inteligência Artificial, Automação e Educação convergindo em soluções reais.">
+<meta property="og:url" content="https://lampmind.tech/">
+<meta property="og:image" content="https://lampmind.tech/og-image.png">
+<meta property="og:locale" content="pt_PT">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LampMind — Inteligência para Criar o Futuro">
+<meta name="twitter:description" content="Engenharia, Inteligência Artificial, Automação e Educação convergindo em soluções reais.">
+<meta name="twitter:image" content="https://lampmind.tech/og-image.png">
+
+<!-- Favicon / Manifest -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#050505">
+
+<!-- Schema.org -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "LampMind",
+  "url": "https://lampmind.tech",
+  "logo": "https://lampmind.tech/favicon.svg",
+  "description": "Plataforma de engenharia, inteligência artificial, automação, robótica, IoT e educação tecnológica.",
+  "sameAs": [
+    "https://github.com/lampmind",
+    "https://linkedin.com/company/lampmind",
+    "https://www.tiktok.com/@lampmind",
+    "https://instagram.com/lampmind",
+    "https://youtube.com/@lampmind"
+  ]
+}
+</script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- Tailwind (utility layer) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bg: '#050505',
+          panel: '#0B0C0E',
+          card: '#0F1114',
+          hair: 'rgba(255,255,255,0.07)',
+          electric: '#0A84FF',
+          energy: '#FFC107',
+          neon: '#00E5FF',
+          ink: '#F4F5F7',
+          mute: '#8A93A3',
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"', 'sans-serif'],
+          body: ['"Inter"', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'monospace'],
+        },
+      }
+    }
+  }
+</script>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+<style>
+  :root{
+    --bg:#050505; --panel:#0B0C0E; --card:#0F1114; --hair:rgba(255,255,255,.07);
+    --electric:#0A84FF; --energy:#FFC107; --neon:#00E5FF; --ink:#F4F5F7; --mute:#8A93A3;
+    --font-display:'Space Grotesk',sans-serif;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ background:var(--bg); color:var(--ink); font-family:'Inter',sans-serif; overflow-x:hidden; }
+  ::selection{ background:var(--electric); color:#000; }
+  ::-webkit-scrollbar{ width:8px; }
+  ::-webkit-scrollbar-track{ background:var(--bg); }
+  ::-webkit-scrollbar-thumb{ background:#1c1f24; border-radius:4px; }
+
+  .font-display{ font-family:var(--font-display); }
+  .font-mono{ font-family:'JetBrains Mono',monospace; }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--neon); outline-offset:3px; border-radius:4px;
+  }
+
+  /* circuit grid background */
+  .circuit-grid{
+    background-image:
+      linear-gradient(rgba(10,132,255,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(10,132,255,0.06) 1px, transparent 1px);
+    background-size:42px 42px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 40%, transparent 100%);
+  }
+
+  .glass{
+    background:rgba(15,17,20,0.55);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border:1px solid var(--hair);
+  }
+
+  .card-lift{ transition: transform .5s cubic-bezier(.16,1,.3,1), border-color .5s ease, box-shadow .5s ease; }
+  .card-lift:hover{ transform: translateY(-6px); border-color: rgba(10,132,255,.35); box-shadow: 0 20px 60px -20px rgba(10,132,255,.35); }
+
+  .glow-electric{ box-shadow: 0 0 0 rgba(10,132,255,0); transition: box-shadow .4s ease; }
+  .glow-electric:hover{ box-shadow: 0 0 40px rgba(10,132,255,.35); }
+
+  .text-gradient{
+    background: linear-gradient(100deg, #ffffff 20%, var(--electric) 55%, var(--neon) 80%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+
+  .btn-primary{
+    background: linear-gradient(100deg, var(--electric), #1c66ff);
+    color:#fff; font-weight:600; position:relative; overflow:hidden;
+    transition: transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s ease;
+    box-shadow: 0 0 0 rgba(10,132,255,0);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow: 0 10px 40px -8px rgba(10,132,255,.6); }
+  .btn-primary::after{
+    content:''; position:absolute; inset:0; translate: -120% 0;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent);
+    transition: translate .7s ease;
+  }
+  .btn-primary:hover::after{ translate: 120% 0; }
+
+  .btn-ghost{ border:1px solid var(--hair); color:var(--ink); transition: all .35s ease; }
+  .btn-ghost:hover{ border-color: rgba(255,193,7,.5); background: rgba(255,193,7,.06); }
+
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace; letter-spacing:.18em; font-size:.68rem;
+    color: var(--energy); text-transform:uppercase;
+  }
+
+  .reveal{ opacity:0; transform: translateY(28px); }
+
+  /* nav link underline */
+  .nav-link{ position:relative; color:var(--mute); transition:color .3s ease; }
+  .nav-link::after{ content:''; position:absolute; left:0; bottom:-4px; width:0; height:1px; background:var(--neon); transition:width .35s ease; }
+  .nav-link:hover{ color:var(--ink); }
+  .nav-link:hover::after{ width:100%; }
+
+  /* project card image placeholder gradients */
+  .proj-img{ position:relative; overflow:hidden; }
+  .proj-img::before{ content:''; position:absolute; inset:0; background:inherit; transform:scale(1.1); transition:transform .8s cubic-bezier(.16,1,.3,1); }
+  .proj-img:hover::before{ transform:scale(1.22) rotate(2deg); }
+
+  .value-chip{ border:1px solid var(--hair); transition: all .3s ease; }
+  .value-chip:hover{ border-color: var(--energy); color: var(--energy); }
+
+  input::placeholder, textarea::placeholder{ color:#5a6270; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+
+  /* ---------- Modo de Edição ao vivo ---------- */
+  #edit-login-modal, #edit-toolbar{
+    position:fixed; z-index:210; background:rgba(15,17,20,.92); backdrop-filter:blur(14px);
+    border:1px solid var(--hair); border-radius:16px; padding:22px;
+  }
+  #edit-login-modal{ inset:0; margin:auto; height:fit-content; max-width:340px; }
+  #edit-toolbar{
+    bottom:22px; right:22px; left:22px; max-width:380px; margin-left:auto;
+    display:flex; flex-direction:column; gap:12px;
+  }
+  body.editing [data-cms]{
+    outline:1.5px dashed rgba(0,229,255,.4); outline-offset:4px; border-radius:6px;
+    cursor:text; transition:outline-color .2s ease; position:relative;
+  }
+  body.editing [data-cms]:hover{ outline-color:var(--neon); }
+  body.editing [data-cms]:focus{ outline:2px solid var(--neon); background:rgba(0,229,255,.05); }
+
+  body.editing [data-cms-img]{ position:relative !important; }
+  body.editing [data-cms-img]::after{
+    content:''; position:absolute; inset:0; border:1.5px dashed rgba(255,193,7,.5);
+    border-radius:inherit; pointer-events:none;
+  }
+  .img-edit-btn{
+    position:absolute; top:8px; right:8px; z-index:20;
+    background:rgba(5,5,5,.75); border:1px solid var(--hair); color:#fff;
+    width:32px; height:32px; border-radius:999px; display:flex; align-items:center; justify-content:center;
+    cursor:pointer; backdrop-filter:blur(4px);
+  }
+  .img-edit-btn:hover{ background:var(--energy); color:#000; }
+  .cms-pencil{
+    position:absolute; top:-10px; left:-10px; z-index:20;
+    background:var(--neon); color:#000; width:22px; height:22px; border-radius:999px;
+    display:flex; align-items:center; justify-content:center; font-size:11px;
+    box-shadow:0 2px 8px rgba(0,0,0,.4); pointer-events:none;
+  }
+
+  #search-results .search-item{ padding:8px 10px; border-radius:8px; cursor:pointer; color:var(--mute); }
+  #search-results .search-item:hover{ background:rgba(255,255,255,.06); color:var(--ink); }
+
+  /* ---------- Painel de detalhes do projeto ---------- */
+  #projeto-modal{ position:fixed; inset:0; z-index:230; display:flex; align-items:center; justify-content:center; padding:20px; }
+  #projeto-modal.hidden{ display:none !important; }
+  #projeto-modal-backdrop{ position:absolute; inset:0; background:rgba(5,5,5,.78); backdrop-filter:blur(6px); }
+  #projeto-modal-panel{
+    position:relative; z-index:2; width:100%; max-width:580px; max-height:86vh; overflow-y:auto;
+    background:#0F1114; border:1px solid var(--hair); border-radius:20px; padding:26px;
+  }
+  #projeto-modal-voltar{
+    display:inline-flex; align-items:center; gap:6px; color:var(--mute); font-size:.8rem;
+    background:none; border:none; cursor:pointer; padding:0;
+  }
+  #projeto-modal-voltar:hover{ color:var(--ink); }
+  #projeto-modal-img{ height:180px; border-radius:14px; background-size:cover; background-position:center; margin-top:16px; }
+  body.editing .projeto-extra{ outline:1.5px dashed rgba(0,229,255,.4); outline-offset:4px; border-radius:6px; cursor:text; }
+  .projeto-ficheiro{
+    display:flex; align-items:center; justify-content:between; gap:10px; padding:10px 12px;
+    border:1px solid var(--hair); border-radius:10px; margin-bottom:8px;
+  }
+  #projeto-modal-upload-wrap{
+    border:1px dashed var(--hair); border-radius:12px; padding:14px; margin-top:12px;
+  }
+
+  /* ---------- Animação do coração de like ---------- */
+  #like-heart{ transition: fill .3s ease, stroke .3s ease, filter .3s ease; }
+  #like-heart.liked{
+    fill:#FF3B5C; stroke:#FF3B5C;
+    filter:drop-shadow(0 0 10px rgba(255,59,92,.85)) drop-shadow(0 0 2px rgba(255,59,92,.9));
+  }
+  #like-heart.pop{ animation: like-pop .55s cubic-bezier(.17,.89,.32,1.49); }
+  @keyframes like-pop{
+    0%{ transform:scale(1); }
+    35%{ transform:scale(1.5); }
+    65%{ transform:scale(.85); }
+    100%{ transform:scale(1); }
+  }
+  #like-btn.liked{ border-color:rgba(255,59,92,.5); box-shadow:0 0 20px -4px rgba(255,59,92,.5); }
+
+  /* ---------- Painel de candidatura (Fazer parte da equipa) ---------- */
+  #candidatura-modal{ position:fixed; inset:0; z-index:230; display:flex; align-items:center; justify-content:center; padding:20px; }
+  #candidatura-modal.hidden{ display:none !important; }
+  #candidatura-modal-backdrop{ position:absolute; inset:0; background:rgba(5,5,5,.78); backdrop-filter:blur(6px); }
+  #candidatura-modal-panel{
+    position:relative; z-index:2; width:100%; max-width:580px; max-height:86vh; overflow-y:auto;
+    background:#0F1114; border:1px solid var(--hair); border-radius:20px; padding:26px;
+  }
+  #candidatura-modal-voltar{
+    display:inline-flex; align-items:center; gap:6px; color:var(--mute); font-size:.8rem;
+    background:none; border:none; cursor:pointer; padding:0;
+  }
+  #candidatura-modal-voltar:hover{ color:var(--ink); }
+
+  /* ---------- Painel LampMind Kids (matrícula do curso infantil) ---------- */
+  #matricula-modal{ position:fixed; inset:0; z-index:230; display:flex; align-items:center; justify-content:center; padding:20px; }
+  #matricula-modal.hidden{ display:none !important; }
+  #matricula-modal-backdrop{ position:absolute; inset:0; background:rgba(5,5,5,.78); backdrop-filter:blur(6px); }
+  #matricula-modal-panel{
+    position:relative; z-index:2; width:100%; max-width:580px; max-height:86vh; overflow-y:auto;
+    background:#0F1114; border:1px solid var(--hair); border-radius:20px; padding:26px;
+  }
+  #matricula-modal-voltar{
+    display:inline-flex; align-items:center; gap:6px; color:var(--mute); font-size:.8rem;
+    background:none; border:none; cursor:pointer; padding:0;
+  }
+  #matricula-modal-voltar:hover{ color:var(--ink); }
+
+  /* ---------- Painel LampMind Kids (desempenho / progresso do aluno) ---------- */
+  #desempenho-modal{ position:fixed; inset:0; z-index:230; display:flex; align-items:center; justify-content:center; padding:20px; }
+  #desempenho-modal.hidden{ display:none !important; }
+  #desempenho-modal-backdrop{ position:absolute; inset:0; background:rgba(5,5,5,.78); backdrop-filter:blur(6px); }
+  #desempenho-modal-panel{
+    position:relative; z-index:2; width:100%; max-width:520px; max-height:86vh; overflow-y:auto;
+    background:#0F1114; border:1px solid var(--hair); border-radius:20px; padding:26px;
+  }
+  #desempenho-modal-voltar{
+    display:inline-flex; align-items:center; gap:6px; color:var(--mute); font-size:.8rem;
+    background:none; border:none; cursor:pointer; padding:0;
+  }
+  #desempenho-modal-voltar:hover{ color:var(--ink); }
+
+  /* ---------- Chat: Assistente LampMind (IA) ---------- */
+  #ia-chat-toggle{
+    position:fixed; right:20px; bottom:20px; z-index:240;
+    width:56px; height:56px; border-radius:999px; border:none; cursor:pointer;
+    background:linear-gradient(135deg, var(--electric), var(--neon));
+    color:#fff; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 30px -6px rgba(10,132,255,.6);
+  }
+  #ia-chat-panel{
+    position:fixed; right:20px; bottom:88px; z-index:240;
+    width:min(360px, calc(100vw - 40px)); height:min(480px, calc(100vh - 140px));
+    background:#0F1114; border:1px solid var(--hair); border-radius:18px; overflow:hidden;
+    display:flex; flex-direction:column; box-shadow:0 20px 60px -10px rgba(0,0,0,.7);
+  }
+  #ia-chat-panel.hidden{ display:none !important; }
+  #ia-chat-header{
+    background:linear-gradient(90deg, var(--electric), var(--neon)); color:#fff;
+    padding:14px 16px; display:flex; align-items:center; justify-content:space-between;
+  }
+  #ia-chat-header button{ background:none; border:none; color:#fff; font-size:16px; cursor:pointer; opacity:.85; }
+  #ia-chat-mensagens{ flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:10px; }
+  .ia-msg{ max-width:85%; padding:9px 13px; border-radius:14px; font-size:13px; line-height:1.5; }
+  .ia-msg-bot{ background:var(--card); border:1px solid var(--hair); color:var(--ink); align-self:flex-start; border-bottom-left-radius:4px; }
+  .ia-msg-user{ background:var(--electric); color:#fff; align-self:flex-end; border-bottom-right-radius:4px; }
+  #ia-chat-limite{ display:none; padding:14px; border-top:1px solid var(--hair); text-align:center; }
+  #ia-chat-limite.show{ display:block; }
+  #ia-chat-limite p{ font-size:12px; color:var(--mute); margin:0 0 8px; }
+  #ia-chat-limite a{ font-size:12px; color:var(--neon); font-weight:600; }
+  #ia-chat-form{ display:flex; gap:8px; padding:12px; border-top:1px solid var(--hair); }
+  #ia-chat-form.hidden{ display:none !important; }
+  #ia-chat-input{ flex:1; background:var(--card); border:1px solid var(--hair); border-radius:10px; padding:9px 12px; font-size:13px; color:var(--ink); }
+  #ia-chat-form button{ background:var(--electric); border:none; border-radius:10px; width:38px; color:#fff; cursor:pointer; }
+
+  /* garante que .hidden esconde mesmo com a regra de #edit-toolbar acima
+     (o seletor por ID tinha mais prioridade que a classe .hidden do Tailwind, por isso
+     sem esta regra o painel de edição ficava sempre visível, mesmo sem login) */
+  #edit-toolbar.hidden, #edit-login-modal.hidden{ display:none !important; }
+</style>
+<style id="dynamic-theme"></style>
+</head>
+<body class="antialiased">
+
+<canvas id="fx" class="fixed inset-0 w-full h-full pointer-events-none opacity-70" style="z-index:0;"></canvas>
+
+<!-- ================= HEADER ================= -->
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+  <div class="glass mx-auto mt-3 max-w-7xl rounded-2xl px-5 py-3 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-2.5 group">
+      <span class="w-[30px] h-[30px] rounded-md overflow-hidden bg-cover bg-center flex items-center justify-center shrink-0" data-cms-img="site_logo">
+        <svg width="30" height="30" viewBox="0 0 48 48" fill="none">
+          <path d="M27 3 L11 26H21L17 45L37 20H26L27 3Z" fill="#FFC107" stroke="#FFC107" stroke-width="1" stroke-linejoin="round"/>
+          <path d="M32 8c6 2 10 8 10 14 0 8-6 14-14 14-1.5 0-3-.2-4.3-.6" stroke="#0A84FF" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55"/>
+          <circle cx="42" cy="22" r="1.6" fill="#00E5FF"/>
+        </svg>
+      </span>
+      <span class="font-display font-semibold text-lg tracking-tight" data-cms="site_nome">Lamp<span class="text-gradient">Mind</span></span>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-5 text-[13px] xl:text-sm xl:gap-6">
+      <a href="#top" class="nav-link">Home</a>
+      <a href="#sobre" class="nav-link">Sobre</a>
+      <a href="#projetos" class="nav-link">Projetos</a>
+      <a href="#cursos" class="nav-link">Cursos</a>
+      <a href="#biblioteca" class="nav-link">Biblioteca</a>
+      <a href="#blog" class="nav-link">Blog</a>
+      <a href="#youtube" class="nav-link">YouTube</a>
+      <a href="#equipe" class="nav-link">Equipa</a>
+      <a href="#feedback" class="nav-link">Feedback</a>
+      <a href="#contato" class="nav-link">Contato</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <div class="relative flex items-center">
+        <button id="search-toggle" class="text-mute hover:text-ink transition" aria-label="Pesquisar no site">
+          <i data-lucide="search" class="w-5 h-5"></i>
+        </button>
+        <input id="search-input" type="text" placeholder="Pesquisar no site..."
+          class="hidden absolute right-8 top-1/2 -translate-y-1/2 w-48 sm:w-56 bg-card border border-hair rounded-lg px-3 py-1.5 text-sm text-ink">
+        <div id="search-results" class="hidden absolute right-8 top-full mt-2 w-64 max-h-72 overflow-y-auto bg-card border border-hair rounded-xl p-2 text-sm z-50"></div>
+      </div>
+      <a href="admin.html" class="hidden lg:inline-block btn-ghost rounded-lg px-4 py-2 text-sm font-medium">Entrar</a>
+      <button class="edit-fab-btn hidden lg:inline-flex items-center gap-1.5 btn-ghost rounded-lg px-4 py-2 text-sm font-medium">
+        <i data-lucide="pencil" class="w-3.5 h-3.5"></i> <span class="edit-fab-label">Editar Site</span>
+      </button>
+      <button id="menu-btn" class="lg:hidden text-ink" aria-label="Abrir menu">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- mobile menu -->
+  <div id="mobile-menu" class="hidden lg:hidden glass mx-3 mt-2 rounded-2xl px-5 py-4 flex flex-col gap-4 text-sm">
+    <a href="#top" class="nav-link">Home</a>
+    <a href="#sobre" class="nav-link">Sobre</a>
+    <a href="#projetos" class="nav-link">Projetos</a>
+    <a href="#cursos" class="nav-link">Cursos</a>
+    <a href="#biblioteca" class="nav-link">Biblioteca</a>
+    <a href="#blog" class="nav-link">Blog</a>
+    <a href="#youtube" class="nav-link">YouTube</a>
+    <a href="#equipe" class="nav-link">Equipa</a>
+    <a href="#feedback" class="nav-link">Ajuda-nos a melhorar</a>
+    <a href="#contato" class="nav-link">Contato</a>
+    <a href="admin.html" class="btn-ghost rounded-lg px-4 py-2 text-center font-medium">Entrar</a>
+    <button class="edit-fab-btn btn-ghost rounded-lg px-4 py-2 text-center font-medium flex items-center justify-center gap-2">
+      <i data-lucide="pencil" class="w-4 h-4"></i> <span class="edit-fab-label">Editar Site</span>
+    </button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section id="top" class="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden">
+  <div id="hero-bg-layer" class="absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-700"></div>
+  <div class="absolute inset-0 circuit-grid"></div>
+  <div class="absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full bg-electric/20 blur-[140px]"></div>
+  <div class="absolute bottom-0 right-0 w-[480px] h-[480px] rounded-full bg-energy/10 blur-[140px]"></div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-14 items-center">
+    <div>
+      <p class="eyebrow reveal" data-reveal data-cms="hero_eyebrow">ENGENHARIA · IA · AUTOMAÇÃO · EDUCAÇÃO</p>
+      <h1 class="font-display font-semibold leading-[0.98] tracking-tight mt-5 reveal" style="font-size:clamp(2.8rem,6.2vw,5.2rem);" data-reveal>
+        Lamp<span class="text-gradient">Mind</span>
+      </h1>
+      <p class="font-display text-xl md:text-2xl text-ink/90 mt-3 reveal" data-reveal data-cms="hero_slogan">Inteligência para Criar o Futuro.</p>
+      <p class="text-mute text-base md:text-lg mt-6 max-w-lg leading-relaxed reveal" data-reveal data-cms="hero_texto">
+        Conectamos Engenharia, Inteligência Artificial, Automação e Educação para transformar ideias em soluções reais.
+      </p>
+
+      <div class="flex flex-wrap gap-4 mt-9 reveal" data-reveal>
+        <a href="#sobre" class="btn-primary rounded-xl px-6 py-3.5 text-sm">Conheça a LampMind</a>
+        <a href="#projetos" class="btn-ghost rounded-xl px-6 py-3.5 text-sm font-medium">Ver Projetos</a>
+        <a href="#newsletter" class="rounded-xl px-6 py-3.5 text-sm font-medium text-energy border border-energy/30 hover:bg-energy/10 transition">Começar Agora</a>
+      </div>
+    </div>
+
+    <!-- Signature: self-drawing brain+bolt schematic -->
+    <div class="relative flex items-center justify-center reveal" data-reveal>
+      <svg id="brain-bolt" viewBox="0 0 400 400" class="w-full max-w-md">
+        <defs>
+          <linearGradient id="boltGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFC107"/>
+            <stop offset="100%" stop-color="#FF8A00"/>
+          </linearGradient>
+        </defs>
+        <!-- orbit ring -->
+        <circle cx="200" cy="200" r="170" fill="none" stroke="#0A84FF" stroke-opacity=".12" stroke-width="1"/>
+        <circle cx="200" cy="200" r="140" fill="none" stroke="#00E5FF" stroke-opacity=".1" stroke-width="1"/>
+
+        <!-- brain circuit path (draws in) -->
+        <path id="brainPath" d="M235 90c40 4 68 38 68 78 0 14-4 27-11 38 8 10 12 22 12 35 0 34-28 62-64 62-9 0-18-2-26-6-9 8-21 13-34 13-30 0-55-22-59-51-20-6-34-25-34-47 0-16 7-30 18-40-4-8-6-17-6-26 0-33 26-60 59-62 8-16 25-27 45-27 15 0 29 6 39 16 5-2 9-3 14-3 8 0 15 2 21 6"
+          fill="none" stroke="#0A84FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- inner circuit nodes/traces -->
+        <g id="brainNodes" stroke="#00E5FF" stroke-width="1.4" fill="none" opacity="0">
+          <path d="M170 130v30h40M230 150v20h-25v25M150 210h30v25h35M260 200v30h-30v20"/>
+          <circle cx="170" cy="130" r="3" fill="#00E5FF" stroke="none"/>
+          <circle cx="210" cy="160" r="3" fill="#00E5FF" stroke="none"/>
+          <circle cx="205" cy="185" r="3" fill="#00E5FF" stroke="none"/>
+          <circle cx="150" cy="210" r="3" fill="#00E5FF" stroke="none"/>
+          <circle cx="185" cy="235" r="3" fill="#00E5FF" stroke="none"/>
+          <circle cx="260" cy="200" r="3" fill="#00E5FF" stroke="none"/>
+          <circle cx="230" cy="220" r="3" fill="#00E5FF" stroke="none"/>
+        </g>
+
+        <!-- bolt overlay -->
+        <path id="boltPath" d="M215 60 L145 210 H180 L160 340 L262 165 H222 L215 60Z"
+          fill="url(#boltGrad)" opacity="0" stroke="#FFC107" stroke-width="1"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-mute text-xs flex flex-col items-center gap-2 reveal" data-reveal>
+    <span class="font-mono">SCROLL</span>
+    <i data-lucide="chevron-down" class="w-4 h-4 animate-bounce"></i>
+  </div>
+</section>
+
+<!-- ================= NUMEROS ================= -->
+<section class="relative py-16 border-y border-hair">
+  <div class="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-5 gap-8 text-center">
+    <div class="reveal" data-reveal>
+      <p class="font-display font-semibold text-4xl text-gradient counter" data-target="12">0</p>
+      <p class="eyebrow mt-2">Projetos</p>
+    </div>
+    <div class="reveal" data-reveal>
+      <p class="font-display font-semibold text-4xl text-gradient counter" data-target="6">0</p>
+      <p class="eyebrow mt-2">Cursos</p>
+    </div>
+    <div class="reveal" data-reveal>
+      <p class="font-display font-semibold text-4xl text-gradient counter" data-target="40">0</p>
+      <p class="eyebrow mt-2">Vídeos</p>
+    </div>
+    <div class="reveal" data-reveal>
+      <p class="font-display font-semibold text-4xl text-gradient counter" data-target="8">0</p>
+      <p class="eyebrow mt-2">Comunidade</p>
+    </div>
+    <div class="reveal" data-reveal>
+      <p class="font-display font-semibold text-4xl text-gradient counter" data-target="300">0</p>
+      <p class="eyebrow mt-2">Estudantes</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOBRE ================= -->
+<section id="sobre" class="relative py-28">
+  <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+    <div class="relative reveal" data-reveal>
+      <div class="aspect-square rounded-3xl border border-hair overflow-hidden relative" data-cms-img="sobre_img"
+           style="background: radial-gradient(circle at 30% 20%, rgba(10,132,255,.25), transparent 60%), radial-gradient(circle at 80% 80%, rgba(255,193,7,.15), transparent 55%), #0B0C0E;">
+        <div class="absolute inset-0 circuit-grid opacity-60"></div>
+        <div class="absolute inset-0 flex items-center justify-center">
+          <svg width="55%" viewBox="0 0 200 200" fill="none">
+            <path d="M118 30c22 2 38 20 38 42 0 8-2 15-6 21 4 5 6 12 6 19 0 18-15 33-34 33-5 0-10-1-14-3-5 4-11 7-18 7-16 0-29-12-31-27-11-3-18-13-18-25 0-9 4-16 10-21-2-4-3-9-3-14 0-18 14-32 32-33 4-9 13-15 24-15 8 0 15 3 21 8" stroke="#0A84FF" stroke-width="2" fill="none"/>
+            <circle cx="70" cy="80" r="2.5" fill="#00E5FF"/>
+            <circle cx="110" cy="60" r="2.5" fill="#00E5FF"/>
+            <circle cx="130" cy="110" r="2.5" fill="#00E5FF"/>
+          </svg>
+        </div>
+      </div>
+      <div class="absolute -bottom-6 -right-6 glass rounded-2xl px-5 py-4 hidden sm:block">
+        <p class="font-mono text-xs text-neon">status</p>
+        <p class="font-display text-sm mt-1">Em expansão global</p>
+      </div>
+    </div>
+
+    <div>
+      <p class="eyebrow reveal" data-reveal>QUEM SOMOS</p>
+      <h2 class="font-display font-semibold text-3xl md:text-4xl mt-4 leading-tight reveal" data-reveal data-cms="sobre_titulo">
+        A LampMind nasceu para inspirar a próxima geração de engenheiros, criadores e inovadores.
+      </h2>
+      <p class="text-mute mt-6 leading-relaxed reveal" data-reveal data-cms="sobre_texto">
+        O nosso propósito é transformar conhecimento técnico em soluções inteligentes que gerem impacto positivo para a sociedade — dos circuitos à sala de aula, da pesquisa ao produto.
+      </p>
+
+      <div class="grid sm:grid-cols-2 gap-5 mt-10">
+        <div class="card-lift rounded-2xl border border-hair bg-card p-6 reveal" data-reveal>
+          <p class="eyebrow">Missão</p>
+          <p class="font-display text-lg mt-2" data-cms="missao_texto">Transformar conhecimento em inovação.</p>
+        </div>
+        <div class="card-lift rounded-2xl border border-hair bg-card p-6 reveal" data-reveal>
+          <p class="eyebrow">Visão</p>
+          <p class="font-display text-lg mt-2" data-cms="visao_texto">Ser uma referência mundial em tecnologia e educação.</p>
+        </div>
+      </div>
+
+      <div class="mt-8 reveal" data-reveal>
+        <p class="eyebrow mb-3">Valores</p>
+        <div class="flex flex-wrap gap-2.5">
+          <span class="value-chip rounded-full px-4 py-1.5 text-sm">Inovação</span>
+          <span class="value-chip rounded-full px-4 py-1.5 text-sm">Inteligência</span>
+          <span class="value-chip rounded-full px-4 py-1.5 text-sm">Ética</span>
+          <span class="value-chip rounded-full px-4 py-1.5 text-sm">Criatividade</span>
+          <span class="value-chip rounded-full px-4 py-1.5 text-sm">Sustentabilidade</span>
+          <span class="value-chip rounded-full px-4 py-1.5 text-sm">Excelência</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVIÇOS ================= -->
+<section id="eletroqi" class="relative py-28 bg-panel border-y border-hair overflow-hidden">
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_10%,rgba(0,229,255,0.08),transparent_55%)]"></div>
+  <div class="max-w-4xl mx-auto px-6 relative text-center">
+    <p class="eyebrow reveal" data-reveal>Serviços</p>
+    <h2 class="font-display font-semibold text-3xl md:text-4xl mt-4 reveal" data-reveal>O que já temos pronto para ti</h2>
+    <p class="text-mute mt-4 reveal" data-reveal>Estamos a lançar os nossos serviços aos poucos — mais novidades em breve. Não encontraste o curso que precisas? Desce até <a href="#feedback" class="text-neon underline underline-offset-2">A tua opinião</a>, no final da página, e diz-nos lá qual curso queres que a LampMind traga a seguir.</p>
+
+    <div class="grid sm:grid-cols-2 gap-5 mt-14 text-left">
+      <button type="button" id="curso-kids-abrir-btn" class="card-lift rounded-2xl border border-hair bg-card p-6 reveal text-left relative" data-reveal>
+        <span class="absolute -top-3 right-4 rounded-full bg-neon text-bg text-[11px] font-semibold px-3 py-1">GRÁTIS</span>
+        <span class="eyebrow">👶 LampMind Kids</span>
+        <p class="font-display text-lg mt-3">Curso Básico Infantil (4-6 anos)</p>
+        <p class="text-mute text-sm mt-2">Matemática e Português para os mais pequenos, com aulas divertidas e interativas — <strong class="text-ink">totalmente gratuito e aberto</strong>, sem pagamento nenhum.</p>
+        <span class="inline-flex items-center gap-1 text-sm text-neon mt-4">Ver curso, matricular e ver desempenho <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+      </button>
+
+      <a href="trabalhos.html" target="_blank" rel="noopener" class="card-lift rounded-2xl border border-hair bg-card p-6 reveal text-left" data-reveal>
+        <span class="eyebrow">🍪 Trabalho Pronto</span>
+        <p class="font-display text-lg mt-3">O teu documento, pronto em minutos</p>
+        <p class="text-mute text-sm mt-2">Pede qualquer tipo de documento — TPC, ensaios, relatórios, monografias, apresentações e muito mais — em Word, PDF ou PowerPoint, com a tua descrição e (se quiseres) um exemplo e o teu logótipo.</p>
+        <span class="inline-flex items-center gap-1 text-sm text-neon mt-4">Pedir agora <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+      </a>
+
+      <a href="catalog-design.html" class="card-lift rounded-2xl border border-hair bg-card p-6 text-left">
+        <span class="eyebrow">Serviço para empresas</span>
+        <p class="font-display text-lg mt-3">Design de Catálogos Digitais</p>
+        <p class="text-mute text-sm mt-2">Apresenta os teus produtos com fotografias, acabamentos e dados de encomenda num catálogo digital.</p>
+        <span class="inline-flex items-center gap-1 text-sm text-neon mt-4">Ver serviço e pedir orçamento <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i></span>
+      </a>
+
+      <a href="furniture-estimator.html" class="card-lift rounded-2xl border border-hair bg-card p-6 text-left">
+        <span class="eyebrow">Demonstração interactiva</span>
+        <p class="font-display text-lg mt-3">Calculadora de Orçamento</p>
+        <p class="text-mute text-sm mt-2">Experimenta uma estimativa de mobiliário por medida e compara materiais, acabamentos e entrega com preços fictícios.</p>
+        <span class="inline-flex items-center gap-1 text-sm text-neon mt-4">Experimentar calculadora <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AREAS ================= -->
+<section id="areas" class="relative py-28 bg-panel border-y border-hair">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto reveal" data-reveal>
+      <p class="eyebrow">Áreas de Atuação</p>
+      <h2 class="font-display font-semibold text-3xl md:text-4xl mt-4" data-cms="areas_titulo">Um ecossistema técnico, ponta a ponta</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-14">
+      <!-- area card template x9 -->
+      <div class="card-lift rounded-2xl border border-hair bg-card p-6 reveal" data-reveal>
+        <i data-lucide="zap" class="w-6 h-6 text-electric"></i>
+        <p class="font-display text-lg mt-4">Engenharia Elétrica</p>
+        <p class="text-mute text-sm mt-2">Sistemas de potência, diagnóstico e circuitos aplicados.</p>
+      </div>
+      <div class="card-lift rounded-2xl border border-hair bg-card p-6 reveal" data-reveal>
+        <i data-lucide="brain-circuit" class="w-6 h-6 text-electric"></i>
+        <p class="font-display text-lg mt-4">Inteligência Artificial</p>
+        <p class="text-mute text-sm mt-2">Modelos aplicados a diagnóstico, tutoria e automação.</p>
+      </div>
+      <div class="card-lift rounded-2xl border border-hair bg-card p-6 reveal" data-reveal>
+        <i data-lucide="bot" class="w-6 h-6 text-electric"></i>
+        <p class="font-display text-lg mt-4">Robótica</p>
+        <p class="text-mute text-sm mt-2">Protótipos físicos e sistemas embarcados.</p>
+      </div>
+      <div class="card-lift rounded-2xl border border-hair bg-card p-6 reveal" data-reveal>
+        <i data-lucide="radio-tower" class="w-6 h-6 text-electric"></i>
+        <p class="font-display text-lg mt-4">IoT</p>
+        <p class="text-mute text-sm mt-2">Sensores conectados e dados em tempo real.</p>
+      </div>
+      <div class="card-lift rounded-2xl border border-hair bg-card p-6 reveal" data-reveal>
+        <i data-lucide="settings-2" class="w-6 h-6 text-electric"></i>
+        <p class="font-display text-lg mt-4">Automação</p>
+        <p class="text-mute text-sm mt-2">Processos industriais e residenciais inteligentes.</p>
+      </div>
+      <div class="card-lift rounded-2xl border border-hair bg-card p-6 reveal" data-reveal>
+        <i data-lucide="code-2" class="w-6 h-6 text-electric"></i>
+        <p class="font-display text-lg mt-4">Programação</p>
+        <p class="text-mute text-sm mt-2">Software robusto para aplicações reais.</p>
+      </div>
+      <div class="card-lift rounded-2xl border border-hair bg-card p-6 reveal" data-reveal>
+        <i data-lucide="battery-charging" class="w-6 h-6 text-electric"></i>
+        <p class="font-display text-lg mt-4">Energia</p>
+        <p class="text-mute text-sm mt-2">Eficiência energética e redes inteligentes.</p>
+      </div>
+      <div class="card-lift rounded-2xl border border-hair bg-card p-6 reveal" data-reveal>
+        <i data-lucide="microscope" class="w-6 h-6 text-electric"></i>
+        <p class="font-display text-lg mt-4">Pesquisa</p>
+        <p class="text-mute text-sm mt-2">Artigos científicos e desenvolvimento aplicado.</p>
+      </div>
+      <div class="card-lift rounded-2xl border border-hair bg-card p-6 reveal" data-reveal>
+        <i data-lucide="graduation-cap" class="w-6 h-6 text-electric"></i>
+        <p class="font-display text-lg mt-4">Educação</p>
+        <p class="text-mute text-sm mt-2">Plataformas de ensino técnico e tutoria inteligente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJETOS ================= -->
+<section id="projetos" class="relative py-28">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="flex flex-wrap items-end justify-between gap-6 reveal" data-reveal>
+      <div>
+        <p class="eyebrow">Projetos</p>
+        <h2 class="font-display font-semibold text-3xl md:text-4xl mt-4" data-cms="projetos_titulo">Da ideia ao protótipo funcional</h2>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-14">
+      <article class="card-lift rounded-2xl border border-hair bg-card overflow-hidden reveal" data-reveal data-projeto-key="smarthouse">
+        <div class="proj-img h-48" data-cms-img="proj_smarthouse_img" style="background:linear-gradient(135deg,#0A84FF33,#05050500),#0F1114;">
+          <div class="absolute inset-0 flex items-center justify-center"><i data-lucide="home" class="w-10 h-10 text-electric/70"></i></div>
+        </div>
+        <div class="p-6">
+          <p class="font-display text-lg" data-cms="proj_smarthouse_titulo">Smart House</p>
+          <p class="text-mute text-sm mt-2" data-cms="proj_smarthouse_desc">Automação residencial com controlo remoto e sensores integrados.</p>
+          <button type="button" class="projeto-saber-mais inline-flex items-center gap-1 text-sm text-neon mt-4 group">Saiba mais <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i></button>
+        </div>
+      </article>
+
+      <article class="card-lift rounded-2xl border border-hair bg-card overflow-hidden reveal" data-reveal data-projeto-key="smartcity">
+        <div class="proj-img h-48" data-cms-img="proj_smartcity_img" style="background:linear-gradient(135deg,#FFC10733,#05050500),#0F1114;">
+          <div class="absolute inset-0 flex items-center justify-center"><i data-lucide="building-2" class="w-10 h-10 text-energy/70"></i></div>
+        </div>
+        <div class="p-6">
+          <p class="font-display text-lg" data-cms="proj_smartcity_titulo">Smart City</p>
+          <p class="text-mute text-sm mt-2" data-cms="proj_smartcity_desc">Gestão inteligente de semáforos com painel em tempo real.</p>
+          <button type="button" class="projeto-saber-mais inline-flex items-center gap-1 text-sm text-neon mt-4 group">Saiba mais <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i></button>
+        </div>
+      </article>
+
+      <article class="card-lift rounded-2xl border border-hair bg-card overflow-hidden reveal" data-reveal data-projeto-key="smartkitchen">
+        <div class="proj-img h-48" data-cms-img="proj_smartkitchen_img" style="background:linear-gradient(135deg,#00E5FF33,#05050500),#0F1114;">
+          <div class="absolute inset-0 flex items-center justify-center"><i data-lucide="chef-hat" class="w-10 h-10 text-neon/70"></i></div>
+        </div>
+        <div class="p-6">
+          <p class="font-display text-lg" data-cms="proj_smartkitchen_titulo">Smart Kitchen</p>
+          <p class="text-mute text-sm mt-2" data-cms="proj_smartkitchen_desc">Monitorização inteligente de eletrodomésticos e consumo.</p>
+          <button type="button" class="projeto-saber-mais inline-flex items-center gap-1 text-sm text-neon mt-4 group">Saiba mais <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i></button>
+        </div>
+      </article>
+
+      <article class="card-lift rounded-2xl border border-hair bg-card overflow-hidden reveal" data-reveal data-projeto-key="assistente">
+        <div class="proj-img h-48" data-cms-img="proj_assistente_img" style="background:linear-gradient(135deg,#0A84FF33,#05050500),#0F1114;">
+          <div class="absolute inset-0 flex items-center justify-center"><i data-lucide="message-circle" class="w-10 h-10 text-electric/70"></i></div>
+        </div>
+        <div class="p-6">
+          <p class="font-display text-lg" data-cms="proj_assistente_titulo">Assistente IA</p>
+          <p class="text-mute text-sm mt-2" data-cms="proj_assistente_desc">Tutor virtual conversacional para apoio técnico e educativo.</p>
+          <button type="button" class="projeto-saber-mais inline-flex items-center gap-1 text-sm text-neon mt-4 group">Saiba mais <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i></button>
+        </div>
+      </article>
+
+      <article class="card-lift rounded-2xl border border-hair bg-card overflow-hidden reveal" data-reveal data-projeto-key="manutencao">
+        <div class="proj-img h-48" data-cms-img="proj_manutencao_img" style="background:linear-gradient(135deg,#FFC10733,#05050500),#0F1114;">
+          <div class="absolute inset-0 flex items-center justify-center"><i data-lucide="wrench" class="w-10 h-10 text-energy/70"></i></div>
+        </div>
+        <div class="p-6">
+          <p class="font-display text-lg" data-cms="proj_manutencao_titulo">Sistema de Manutenção Inteligente</p>
+          <p class="text-mute text-sm mt-2" data-cms="proj_manutencao_desc">Diagnóstico preditivo de falhas em equipamentos elétricos.</p>
+          <button type="button" class="projeto-saber-mais inline-flex items-center gap-1 text-sm text-neon mt-4 group">Saiba mais <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i></button>
+        </div>
+      </article>
+
+      <article class="card-lift rounded-2xl border border-hair bg-card overflow-hidden reveal" data-reveal data-projeto-key="eletroqi">
+        <div class="proj-img h-48" data-cms-img="proj_eletroqi_img" style="background:linear-gradient(135deg,#00E5FF33,#05050500),#0F1114;">
+          <div class="absolute inset-0 flex items-center justify-center"><i data-lucide="graduation-cap" class="w-10 h-10 text-neon/70"></i></div>
+        </div>
+        <div class="p-6">
+          <p class="font-display text-lg" data-cms="proj_eletroqi_titulo">EletroQI</p>
+          <p class="text-mute text-sm mt-2" data-cms="proj_eletroqi_desc">Professor virtual inteligente para ensino de eletricidade.</p>
+          <button type="button" class="projeto-saber-mais inline-flex items-center gap-1 text-sm text-neon mt-4 group">Saiba mais <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i></button>
+        </div>
+      </article>
+
+      <div id="projetos-extra-lista" class="contents"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CURSOS ================= -->
+<section id="cursos" class="relative py-28 bg-panel border-y border-hair">
+  <div class="max-w-6xl mx-auto px-6 text-center">
+    <p class="eyebrow reveal" data-reveal>Cursos</p>
+    <h2 class="font-display font-semibold text-3xl md:text-4xl mt-4 reveal" data-reveal data-cms="cursos_titulo">O catálogo está a ser construído</h2>
+    <p class="text-mute mt-4 max-w-xl mx-auto reveal" data-reveal>Estamos a preparar trilhas completas em engenharia, IA e automação. Entra na lista de espera para seres avisado em primeira mão.</p>
+
+    <div class="grid sm:grid-cols-3 gap-5 mt-14 text-left">
+      <div class="rounded-2xl border border-dashed border-hair bg-card/50 p-6 reveal" data-reveal>
+        <i data-lucide="cpu" class="w-6 h-6 text-mute"></i>
+        <p class="font-display text-lg mt-4">Fundamentos de IA</p>
+        <span class="eyebrow mt-2 inline-block">Em breve</span>
+      </div>
+      <div class="rounded-2xl border border-dashed border-hair bg-card/50 p-6 reveal" data-reveal>
+        <i data-lucide="zap" class="w-6 h-6 text-mute"></i>
+        <p class="font-display text-lg mt-4">Circuitos e Potência</p>
+        <span class="eyebrow mt-2 inline-block">Em breve</span>
+      </div>
+      <div class="rounded-2xl border border-dashed border-hair bg-card/50 p-6 reveal" data-reveal>
+        <i data-lucide="bot" class="w-6 h-6 text-mute"></i>
+        <p class="font-display text-lg mt-4">Robótica Aplicada</p>
+        <span class="eyebrow mt-2 inline-block">Em breve</span>
+      </div>
+    </div>
+
+    <div id="cursos-materiais-wrap" class="hidden mt-16 text-left">
+      <p class="eyebrow mb-6">Materiais de apoio já disponíveis</p>
+      <div id="cursos-materiais-lista" class="grid sm:grid-cols-3 gap-5"></div>
+    </div>
+
+    <a href="#newsletter" class="btn-primary inline-block rounded-xl px-7 py-3.5 text-sm mt-12 reveal" data-reveal>Entrar na Lista de Espera</a>
+  </div>
+</section>
+
+<!-- ================= YOUTUBE ================= -->
+<section id="youtube" class="relative py-28 overflow-hidden">
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(255,0,0,0.08),transparent_55%)]"></div>
+  <div class="max-w-6xl mx-auto px-6 relative">
+    <div class="flex flex-wrap items-end justify-between gap-6 reveal" data-reveal>
+      <div>
+        <p class="eyebrow">Canal no YouTube</p>
+        <h2 class="font-display font-semibold text-3xl md:text-4xl mt-4">Engenharia explicada, em vídeo</h2>
+      </div>
+      <a id="youtube-inscreva-link" href="https://youtube.com/@lampmind" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-500 transition rounded-xl px-6 py-3 text-sm font-semibold">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> Inscreva-se
+      </a>
+    </div>
+
+    <div id="youtube-lista" class="grid sm:grid-cols-3 gap-5 mt-14">
+      <p class="text-mute text-sm col-span-full">A carregar vídeos...</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BLOG ================= -->
+<section id="blog" class="relative py-28 bg-panel border-y border-hair">
+  <div class="max-w-6xl mx-auto px-6">
+    <p class="eyebrow reveal" data-reveal>Blog</p>
+    <h2 class="font-display font-semibold text-3xl md:text-4xl mt-4 reveal" data-reveal data-cms="blog_titulo">Ideias, pesquisa e engenharia aplicada</h2>
+
+    <div class="grid md:grid-cols-3 gap-6 mt-14">
+      <article class="card-lift rounded-2xl border border-hair bg-card overflow-hidden reveal" data-reveal>
+        <div class="h-40 relative" data-cms-img="blog1_img" style="background:linear-gradient(135deg,#0A84FF2a,transparent),#0F1114;"></div>
+        <div class="p-6">
+          <span class="eyebrow">Inteligência Artificial</span>
+          <p class="font-display text-lg mt-3" data-cms="blog1_titulo">O papel da IA na manutenção elétrica preditiva</p>
+          <div class="flex items-center gap-3 text-xs text-mute mt-4 font-mono">
+            <span>5 min</span><span>·</span><span>Equipa LampMind</span>
+          </div>
+        </div>
+      </article>
+      <article class="card-lift rounded-2xl border border-hair bg-card overflow-hidden reveal" data-reveal>
+        <div class="h-40 relative" data-cms-img="blog2_img" style="background:linear-gradient(135deg,#FFC1072a,transparent),#0F1114;"></div>
+        <div class="p-6">
+          <span class="eyebrow">Educação</span>
+          <p class="font-display text-lg mt-3" data-cms="blog2_titulo">Como tutores virtuais aceleram a aprendizagem técnica</p>
+          <div class="flex items-center gap-3 text-xs text-mute mt-4 font-mono">
+            <span>4 min</span><span>·</span><span>Equipa LampMind</span>
+          </div>
+        </div>
+      </article>
+      <article class="card-lift rounded-2xl border border-hair bg-card overflow-hidden reveal" data-reveal>
+        <div class="h-40 relative" data-cms-img="blog3_img" style="background:linear-gradient(135deg,#00E5FF2a,transparent),#0F1114;"></div>
+        <div class="p-6">
+          <span class="eyebrow">Energia</span>
+          <p class="font-display text-lg mt-3" data-cms="blog3_titulo">Redes inteligentes: o futuro da distribuição elétrica</p>
+          <div class="flex items-center gap-3 text-xs text-mute mt-4 font-mono">
+            <span>6 min</span><span>·</span><span>Equipa LampMind</span>
+          </div>
+        </div>
+      </article>
+
+      <div id="blog-extra-lista" class="contents"></div>
+    </div>
+  </div>
+</section>
+<!-- ================= COMUNIDADE ================= -->
+<section id="comunidade" class="relative py-28">
+  <div class="max-w-6xl mx-auto px-6">
+    <p class="eyebrow reveal" data-reveal>Comunidade</p>
+    <h2 class="font-display font-semibold text-3xl md:text-4xl mt-4 reveal" data-reveal data-cms="comunidade_titulo">Aprender é melhor em conjunto</h2>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5 mt-14">
+      <div class="card-lift rounded-2xl border border-hair bg-card p-6 text-center reveal" data-reveal>
+        <i data-lucide="message-square" class="w-6 h-6 text-electric mx-auto"></i>
+        <p class="font-display mt-3">Fórum</p>
+      </div>
+      <div class="card-lift rounded-2xl border border-hair bg-card p-6 text-center reveal" data-reveal>
+        <i data-lucide="download" class="w-6 h-6 text-electric mx-auto"></i>
+        <p class="font-display mt-3">Downloads</p>
+      </div>
+      <div class="card-lift rounded-2xl border border-hair bg-card p-6 text-center reveal" data-reveal>
+        <i data-lucide="calendar" class="w-6 h-6 text-electric mx-auto"></i>
+        <p class="font-display mt-3">Eventos</p>
+      </div>
+      <div class="card-lift rounded-2xl border border-hair bg-card p-6 text-center reveal" data-reveal>
+        <i data-lucide="radio" class="w-6 h-6 text-electric mx-auto"></i>
+        <p class="font-display mt-3">Lives</p>
+      </div>
+      <div class="card-lift rounded-2xl border border-hair bg-card p-6 text-center reveal" data-reveal>
+        <i data-lucide="folder-git-2" class="w-6 h-6 text-electric mx-auto"></i>
+        <p class="font-display mt-3">Projetos</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BIBLIOTECA / MATERIAIS ================= -->
+<section id="biblioteca" class="relative py-28 bg-panel border-y border-hair">
+  <div class="max-w-6xl mx-auto px-6">
+    <p class="eyebrow reveal" data-reveal>Biblioteca</p>
+    <h2 class="font-display font-semibold text-3xl md:text-4xl mt-4 reveal" data-reveal>Ebooks, artigos e recursos para descarregar</h2>
+
+    <div id="biblioteca-lista" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-14">
+      <p class="text-mute text-sm col-span-full">A carregar materiais...</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEWSLETTER ================= -->
+<section id="newsletter" class="relative py-24 border-y border-hair overflow-hidden">
+  <div class="absolute inset-0 circuit-grid opacity-40"></div>
+  <div class="max-w-3xl mx-auto px-6 text-center relative reveal" data-reveal>
+    <h2 class="font-display font-semibold text-3xl md:text-4xl">Faça parte da LampMind.</h2>
+    <p class="text-mute mt-4">Novidades sobre projetos, cursos e pesquisa — direto na sua caixa de entrada.</p>
+
+    <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 mt-8 max-w-lg mx-auto">
+      <input required type="text" id="newsletter-nome" placeholder="Nome" class="flex-1 rounded-xl bg-card border border-hair px-4 py-3 text-sm text-ink">
+      <input required type="email" id="newsletter-email" placeholder="Email" class="flex-1 rounded-xl bg-card border border-hair px-4 py-3 text-sm text-ink">
+      <button type="submit" class="btn-primary rounded-xl px-6 py-3 text-sm whitespace-nowrap w-full sm:w-auto shrink-0">Quero Aprender</button>
+    </form>
+    <p id="newsletter-msg" class="text-neon text-sm mt-4 hidden">Obrigado! Em breve receberá novidades da LampMind.</p>
+
+    <button id="abrir-candidatura-btn" type="button" class="text-xs text-mute hover:text-ink underline mt-6">
+      Queres fazer parte da equipa? Preenche o questionário completo →
+    </button>
+    <p id="candidaturas-fechadas-msg" class="text-xs text-mute mt-6 hidden">No momento não estamos a receber candidaturas para a equipa. Volta a verificar em breve!</p>
+  </div>
+</section>
+
+<!-- ================= FEEDBACK E AVALIAÇÃO ================= -->
+<section id="feedback" class="relative py-28">
+  <div class="max-w-3xl mx-auto px-6 text-center">
+    <p class="eyebrow reveal" data-reveal>A tua opinião</p>
+    <h2 class="font-display font-semibold text-3xl md:text-4xl mt-4 reveal" data-reveal>Ajuda-nos a melhorar</h2>
+    <p class="text-mute mt-4 reveal" data-reveal>Gostas do LampMind? Deixa o teu like, ou envia uma reclamação, sugestão ou elogio. Também é aqui que nos dizes qual curso queres que a LampMind traga a seguir.</p>
+
+    <div class="flex items-center justify-center gap-3 mt-8 reveal" data-reveal>
+      <button id="like-btn" class="flex items-center gap-2 rounded-full border border-hair bg-card px-6 py-3 hover:border-energy transition">
+        <i data-lucide="heart" id="like-heart" class="w-5 h-5 text-energy"></i>
+        <span id="like-count" class="font-display hidden">—</span>
+      </button>
+    </div>
+    <p id="like-msg" class="text-xs text-mute mt-3 hidden">Já demonstraste o teu apoio — obrigado!</p>
+
+    <form id="feedback-form" class="mt-10 text-left space-y-4 max-w-lg mx-auto reveal" data-reveal>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <input type="text" id="feedback-nome" placeholder="Nome (opcional)" class="rounded-xl bg-card border border-hair px-4 py-3 text-sm text-ink">
+        <select id="feedback-tipo" class="rounded-xl bg-card border border-hair px-4 py-3 text-sm text-ink">
+          <option value="Pedido de curso">Pedido de curso — diz-nos qual curso queres</option>
+          <option value="Sugestão">Sugestão</option>
+          <option value="Reclamação">Reclamação</option>
+          <option value="Elogio">Elogio</option>
+        </select>
+      </div>
+      <textarea required id="feedback-mensagem" rows="4" placeholder="Ex.: 'Gostava de um curso de Matemática para o 6ª classe' — escreve aqui o curso que precisas ou a tua mensagem..." class="w-full rounded-xl bg-card border border-hair px-4 py-3 text-sm text-ink"></textarea>
+      <button type="submit" class="btn-primary rounded-xl px-6 py-3 text-sm w-full sm:w-auto">Enviar</button>
+      <p id="feedback-msg" class="text-sm hidden"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= CONTATO ================= -->
+<section id="contato" class="relative py-28">
+  <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-14">
+    <div class="reveal" data-reveal>
+      <p class="eyebrow">Contato</p>
+      <h2 class="font-display font-semibold text-3xl md:text-4xl mt-4" data-cms="contato_titulo">Vamos construir algo juntos</h2>
+      <div class="space-y-5 mt-10">
+        <a id="contato-email-link" href="mailto:contato@lampmind.tech" class="flex items-center gap-3 text-mute hover:text-ink transition">
+          <i data-lucide="mail" class="w-5 h-5 text-electric"></i> <span data-cms="contato_email" data-cms-sync-href="mailto:">contato@lampmind.tech</span>
+        </a>
+        <a id="contato-tel-link" href="tel:+258840000000" class="flex items-center gap-3 text-mute hover:text-ink transition">
+          <i data-lucide="phone" class="w-5 h-5 text-electric"></i> <span data-cms="contato_telefone" data-cms-sync-href="tel:">+258 84 000 0000</span>
+        </a>
+        <a id="contato-whatsapp-link" href="https://wa.me/258840000000" target="_blank" rel="noopener" class="flex items-center gap-3 text-mute hover:text-ink transition">
+          <i data-lucide="message-circle" class="w-5 h-5 text-electric"></i> WhatsApp: <span data-cms="contato_whatsapp" data-cms-sync-href="https://wa.me/">+258 84 000 0000</span>
+        </a>
+      </div>
+      <div class="flex gap-4 mt-8">
+        <a href="#" data-social="github" aria-label="GitHub" class="w-10 h-10 rounded-full border border-hair flex items-center justify-center hover:border-electric transition"><svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.605-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.91 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12z"/></svg></a>
+        <a href="#" data-social="linkedin" aria-label="LinkedIn" class="w-10 h-10 rounded-full border border-hair flex items-center justify-center hover:border-electric transition"><svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a href="#" data-social="facebook" aria-label="Facebook" class="w-10 h-10 rounded-full border border-hair flex items-center justify-center hover:border-electric transition"><svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.732-.009c-.211 0-.436.009-.643.033a1.972 1.972 0 0 0-.542.108 1.25 1.25 0 0 0-.615.478c-.187.28-.222.556-.222.858v1.616h2.639l-.359 3.667h-2.28v7.98H9.101z"/></svg></a>
+        <a href="#" data-social="tiktok" aria-label="TikTok" class="w-10 h-10 rounded-full border border-hair flex items-center justify-center hover:border-electric transition"><svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.43 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+        <a href="#" data-social="instagram" aria-label="Instagram" class="w-10 h-10 rounded-full border border-hair flex items-center justify-center hover:border-electric transition"><svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+        <a href="#" data-social="youtube" aria-label="YouTube" class="w-10 h-10 rounded-full border border-hair flex items-center justify-center hover:border-electric transition"><svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-hair overflow-hidden h-72 lg:h-full min-h-[280px] reveal relative" data-reveal data-cms-img="contato_mapa_img"
+         style="background: radial-gradient(circle at 40% 40%, rgba(10,132,255,.18), transparent 60%), #0B0C0E;">
+      <div class="w-full h-full flex items-center justify-center text-mute text-sm gap-2">
+        <i data-lucide="map-pin" class="w-5 h-5 text-electric"></i> <span data-cms="contato_localizacao">Songo, Moçambique</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EQUIPA ================= -->
+<section id="equipe" class="relative py-28 bg-panel border-y border-hair">
+  <div class="max-w-6xl mx-auto px-6">
+    <p class="eyebrow reveal" data-reveal>Equipa</p>
+    <h2 class="font-display font-semibold text-3xl md:text-4xl mt-4 reveal" data-reveal data-cms="equipe_titulo">Quem está por trás da LampMind</h2>
+
+    <!-- CEO / Fundador -->
+    <div class="mt-14 flex flex-col items-center text-center reveal" data-reveal>
+      <div class="w-36 h-36 rounded-full overflow-hidden border-2 border-hair relative bg-card flex items-center justify-center" data-cms-img="ceo_foto">
+        <i data-lucide="user" class="w-12 h-12 text-mute"></i>
+      </div>
+      <p class="font-display text-lg mt-5" data-cms="ceo_cargo">CEO — Aires Lampião</p>
+      <p class="text-mute text-sm mt-1" data-cms="ceo_founded">Founded by Aires Lampião</p>
+    </div>
+
+    <!-- Restantes membros da equipa (geridos pelo admin.html) -->
+    <div id="equipe-lista" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-16">
+      <p class="text-mute text-sm col-span-full text-center">A carregar equipa...</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="relative border-t border-hair py-14">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-md overflow-hidden bg-cover bg-center flex items-center justify-center shrink-0" data-cms-img="site_logo">
+            <svg width="24" height="24" viewBox="0 0 48 48" fill="none">
+              <path d="M27 3 L11 26H21L17 45L37 20H26L27 3Z" fill="#FFC107"/>
+            </svg>
+          </span>
+          <span class="font-display font-semibold" data-cms="site_nome">Lamp<span class="text-gradient">Mind</span></span>
+        </div>
+        <p class="text-mute text-sm mt-2">Inteligência para Criar o Futuro.</p>
+      </div>
+
+      <div class="flex flex-wrap gap-x-8 gap-y-2 text-sm text-mute">
+        <a href="#sobre" class="hover:text-ink transition">Sobre</a>
+        <a href="#projetos" class="hover:text-ink transition">Projetos</a>
+        <a href="#cursos" class="hover:text-ink transition">Cursos</a>
+        <a href="#equipe" class="hover:text-ink transition">Equipa</a>
+        <a href="privacidade.html" class="hover:text-ink transition">Política de Privacidade</a>
+        <a href="termos.html" class="hover:text-ink transition">Termos de Uso</a>
+      </div>
+
+      <div class="flex gap-3">
+        <a href="#" data-social="github" aria-label="GitHub" class="w-9 h-9 rounded-full border border-hair flex items-center justify-center hover:border-electric transition"><svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.605-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.91 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12z"/></svg></a>
+        <a href="#" data-social="linkedin" aria-label="LinkedIn" class="w-9 h-9 rounded-full border border-hair flex items-center justify-center hover:border-electric transition"><svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a href="#" data-social="facebook" aria-label="Facebook" class="w-9 h-9 rounded-full border border-hair flex items-center justify-center hover:border-electric transition"><svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.732-.009c-.211 0-.436.009-.643.033a1.972 1.972 0 0 0-.542.108 1.25 1.25 0 0 0-.615.478c-.187.28-.222.556-.222.858v1.616h2.639l-.359 3.667h-2.28v7.98H9.101z"/></svg></a>
+        <a href="#" data-social="tiktok" aria-label="TikTok" class="w-9 h-9 rounded-full border border-hair flex items-center justify-center hover:border-electric transition"><svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.43 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+        <a href="#" data-social="instagram" aria-label="Instagram" class="w-9 h-9 rounded-full border border-hair flex items-center justify-center hover:border-electric transition"><svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+        <a href="#" data-social="youtube" aria-label="YouTube" class="w-9 h-9 rounded-full border border-hair flex items-center justify-center hover:border-electric transition"><svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+      </div>
+    </div>
+
+    <div class="border-t border-hair mt-10 pt-6 text-center text-xs text-mute font-mono">
+      © 2026 LampMind. Todos os direitos reservados.
+    </div>
+  </div>
+</footer>
+
+<!-- ================= PAINEL DE DETALHES DO PROJETO ================= -->
+<div id="projeto-modal" class="hidden">
+  <div id="projeto-modal-backdrop"></div>
+  <div id="projeto-modal-panel">
+    <button id="projeto-modal-voltar" type="button">
+      <i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar
+    </button>
+
+    <div id="projeto-modal-img"></div>
+    <p id="projeto-modal-titulo" class="font-display text-2xl mt-5"></p>
+    <p id="projeto-modal-desc" class="text-mute text-sm mt-2"></p>
+
+    <p id="projeto-extra-smarthouse" class="projeto-extra hidden text-sm text-mute mt-4" data-cms="proj_smarthouse_extra">Mais informações sobre este projeto em breve.</p>
+    <p id="projeto-extra-smartcity" class="projeto-extra hidden text-sm text-mute mt-4" data-cms="proj_smartcity_extra">Mais informações sobre este projeto em breve.</p>
+    <p id="projeto-extra-smartkitchen" class="projeto-extra hidden text-sm text-mute mt-4" data-cms="proj_smartkitchen_extra">Mais informações sobre este projeto em breve.</p>
+    <p id="projeto-extra-assistente" class="projeto-extra hidden text-sm text-mute mt-4" data-cms="proj_assistente_extra">Mais informações sobre este projeto em breve.</p>
+    <p id="projeto-extra-manutencao" class="projeto-extra hidden text-sm text-mute mt-4" data-cms="proj_manutencao_extra">Mais informações sobre este projeto em breve.</p>
+    <p id="projeto-extra-eletroqi" class="projeto-extra hidden text-sm text-mute mt-4" data-cms="proj_eletroqi_extra">Mais informações sobre este projeto em breve.</p>
+
+    <div class="mt-6">
+      <p class="text-xs text-mute uppercase tracking-wide mb-3">Ficheiros e materiais</p>
+      <div id="projeto-modal-ficheiros" class="text-sm"></div>
+
+      <div id="projeto-modal-upload-wrap" class="hidden">
+        <p class="text-xs text-mute mb-2">Carregar um novo ficheiro para este projeto (qualquer tipo)</p>
+        <input type="file" id="projeto-modal-upload-input" class="w-full text-xs">
+        <p id="projeto-modal-upload-msg" class="text-xs mt-2 hidden"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PAINEL: QUESTIONÁRIO "FAZER PARTE DA EQUIPA" ================= -->
+<div id="candidatura-modal" class="hidden">
+  <div id="candidatura-modal-backdrop"></div>
+  <div id="candidatura-modal-panel">
+    <button id="candidatura-modal-voltar" type="button">
+      <i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar
+    </button>
+
+    <p class="font-display text-2xl mt-5">Faz parte da equipa LampMind</p>
+    <p class="text-mute text-sm mt-2">Conta-nos um pouco sobre ti — a nossa equipa vai analisar a tua candidatura.</p>
+
+    <form id="candidatura-form" class="mt-6 space-y-4 text-left">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <input required type="text" id="cand-nome" placeholder="Nome completo" class="rounded-xl bg-card border border-hair px-4 py-3 text-sm text-ink">
+        <input required type="email" id="cand-email" placeholder="Email" class="rounded-xl bg-card border border-hair px-4 py-3 text-sm text-ink">
+      </div>
+      <input type="tel" id="cand-telefone" placeholder="Telefone / WhatsApp (opcional)" class="w-full rounded-xl bg-card border border-hair px-4 py-3 text-sm text-ink">
+
+      <div class="grid sm:grid-cols-2 gap-4">
+        <input required type="text" id="cand-area" placeholder="Área em que atuas (ex: elétrica, programação)" class="rounded-xl bg-card border border-hair px-4 py-3 text-sm text-ink">
+        <select id="cand-nivel" class="rounded-xl bg-card border border-hair px-4 py-3 text-sm text-ink">
+          <option value="Estudante">Sou estudante</option>
+          <option value="Profissional">Já sou profissional</option>
+          <option value="Ambos">Estudante e a trabalhar</option>
+          <option value="Outro">Outro</option>
+        </select>
+      </div>
+      <input type="text" id="cand-estudo" placeholder="Curso / área de estudo (se aplicável)" class="w-full rounded-xl bg-card border border-hair px-4 py-3 text-sm text-ink">
+      <textarea id="cand-motivacao" rows="3" placeholder="O que te apaixona e porque queres fazer parte da LampMind?" class="w-full rounded-xl bg-card border border-hair px-4 py-3 text-sm text-ink"></textarea>
+      <input type="text" id="cand-conheceu" placeholder="Como conheceste a LampMind?" class="w-full rounded-xl bg-card border border-hair px-4 py-3 text-sm text-ink">
+
+      <button type="submit" class="btn-primary rounded-xl px-6 py-3 text-sm w-full">Enviar candidatura</button>
+      <p id="candidatura-msg" class="text-sm hidden"></p>
+    </form>
+  </div>
+</div>
+
+<!-- ================= PAINEL: LAMPMIND KIDS (CURSO INFANTIL) ================= -->
+<div id="matricula-modal" class="hidden">
+  <div id="matricula-modal-backdrop"></div>
+  <div id="matricula-modal-panel">
+    <button id="matricula-modal-voltar" type="button">
+      <i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar
+    </button>
+
+    <p class="eyebrow mt-5">👶 LampMind Kids · <span class="text-neon">100% Grátis</span></p>
+    <p class="font-display text-2xl mt-2">Curso Básico Infantil (4-6 anos)</p>
+
+    <div class="mt-4 rounded-xl border border-neon/40 bg-card p-4 flex items-center justify-between gap-3 flex-wrap">
+      <p class="text-sm text-mute">Já tens matrícula? Entra e participa na aula. Ainda não tens? Matricula-te grátis logo abaixo. 👇</p>
+      <button type="button" id="matricula-ver-desempenho-btn" class="btn-primary rounded-xl px-4 py-2.5 text-sm shrink-0">🎓 Entrar na aula</button>
+    </div>
+
+    <p class="text-mute text-sm mt-4 leading-relaxed">
+      O Curso Básico Infantil LampMind foi criado para crianças de 4 a 6 anos que estão a iniciar a aprendizagem escolar. O curso integra Matemática e Português, com aulas divertidas e interativas que ajudam a criança a aprender brincando, contando números, reconhecendo animais, letras, cores e palavras simples, desenvolvendo linguagem, raciocínio lógico e confiança para começar a escola. <strong class="text-ink">O curso é gratuito e está aberto — não há nenhum pagamento a fazer.</strong>
+    </p>
+
+    <div class="mt-6 rounded-xl border border-hair p-4">
+      <p class="text-xs uppercase tracking-wide text-mute mb-2">Experimenta antes de matricular</p>
+      <a href="teste-matematica.html" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-sm text-neon">🧮 Teste grátis de Matemática <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+      <p class="text-xs text-mute mt-2">📖 Teste de Português: brevemente</p>
+    </div>
+
+    <!-- Formulário de matrícula (visível antes de matricular) -->
+    <div id="matricula-form-wrap">
+      <p class="font-display text-lg mt-8">Ainda não tens matrícula? Faz aqui (gratuita)</p>
+      <form id="matricula-form" class="mt-3 space-y-3 text-left">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <input required type="text" id="matricula-nome-crianca" placeholder="Nome da criança" class="w-full rounded-xl bg-card border border-hair px-4 py-3 text-sm text-ink">
+          <input required type="text" id="matricula-idade-crianca" placeholder="Idade da criança" class="w-full rounded-xl bg-card border border-hair px-4 py-3 text-sm text-ink">
+        </div>
+        <input required type="text" id="matricula-nome-encarregado" placeholder="Nome do encarregado/responsável" class="w-full rounded-xl bg-card border border-hair px-4 py-3 text-sm text-ink">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <input required type="tel" id="matricula-telefone" placeholder="Telefone (WhatsApp) do encarregado" class="w-full rounded-xl bg-card border border-hair px-4 py-3 text-sm text-ink">
+          <input type="email" id="matricula-email" placeholder="Email (opcional)" class="w-full rounded-xl bg-card border border-hair px-4 py-3 text-sm text-ink">
+        </div>
+        <input type="text" id="matricula-endereco" placeholder="Endereço / localização" class="w-full rounded-xl bg-card border border-hair px-4 py-3 text-sm text-ink">
+        <div>
+          <p class="text-xs text-mute mb-2">A tua criança é obrigada a participar nas duas aulas (Português e Matemática) — escolhe só qual quer começar primeiro:</p>
+          <select id="matricula-curso-inicial" class="w-full rounded-xl bg-card border border-hair px-4 py-3 text-sm text-ink">
+            <option value="portugues">Começar por Português</option>
+            <option value="matematica">Começar por Matemática</option>
+          </select>
+        </div>
+        <textarea id="matricula-observacoes" rows="2" placeholder="Observações (opcional)" class="w-full rounded-xl bg-card border border-hair px-4 py-3 text-sm text-ink"></textarea>
+        <button type="submit" class="btn-primary rounded-xl px-6 py-3 text-sm w-full">Confirmar matrícula gratuita</button>
+        <p id="matricula-msg" class="text-sm hidden"></p>
+      </form>
+    </div>
+
+    <!-- Painel pós-matrícula: acesso imediato às aulas -->
+    <div id="matricula-sucesso-wrap" class="hidden mt-8">
+      <div class="rounded-xl border border-neon/40 bg-card p-5 text-center">
+        <p class="font-display text-lg">🎉 Matrícula confirmada!</p>
+        <p class="text-mute text-sm mt-2">A tua criança já pode entrar e começar as aulas agora mesmo — sem esperar por nenhuma confirmação.</p>
+        <p class="text-xs text-mute mt-3">Lembra-te: é obrigatório participar nas duas aulas (Português e Matemática). Só é possível avançar uma aula por dia, para respeitar o ritmo de aprendizagem.</p>
+        <div class="grid sm:grid-cols-2 gap-3 mt-5">
+          <a id="matricula-ir-portugues" href="escola-portugues.html" class="btn-primary rounded-xl px-4 py-3 text-sm">📖 Começar Português</a>
+          <a id="matricula-ir-matematica" href="sala-matematica.html" class="btn-ghost rounded-xl px-4 py-3 text-sm">🧮 Começar Matemática</a>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-center text-sm text-energy mt-5">🍪✨ Garante já a vaga da tua criança — o acesso é imediato e gratuito!</p>
+    <p class="text-center text-xs text-mute mt-2">Obrigado por confiares na LampMind para acompanhar o crescimento e a aprendizagem do teu pequeno! 💙📚</p>
+  </div>
+</div>
+
+<!-- ================= PAINEL: DESEMPENHO DO ALUNO (login por dados da matrícula) ================= -->
+<div id="desempenho-modal" class="hidden">
+  <div id="desempenho-modal-backdrop"></div>
+  <div id="desempenho-modal-panel">
+    <button id="desempenho-modal-voltar" type="button">
+      <i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar
+    </button>
+
+    <p class="eyebrow mt-5">🎓 LampMind Kids</p>
+    <p class="font-display text-2xl mt-2">Entrar e continuar as aulas</p>
+    <p class="text-mute text-sm mt-3 leading-relaxed">Entra com os dados usados na matrícula para começares ou continuares as aulas de Português e Matemática — e vês também o progresso da tua criança.</p>
+
+    <form id="desempenho-login-form" class="mt-6 space-y-3 text-left">
+      <input required type="text" id="desempenho-nome-crianca" placeholder="Nome da criança (como na matrícula)" class="w-full rounded-xl bg-card border border-hair px-4 py-3 text-sm text-ink">
+      <input required type="tel" id="desempenho-telefone" placeholder="Telefone do encarregado (como na matrícula)" class="w-full rounded-xl bg-card border border-hair px-4 py-3 text-sm text-ink">
+      <button type="submit" class="btn-primary rounded-xl px-6 py-3 text-sm w-full">Entrar</button>
+      <p id="desempenho-login-msg" class="text-sm hidden"></p>
+    </form>
+
+    <div id="desempenho-resultado" class="hidden mt-8 space-y-4 text-left">
+      <div class="rounded-xl border border-hair p-4">
+        <p class="font-display text-base" id="desempenho-nome-titulo">—</p>
+        <p class="text-xs text-mute mt-1" id="desempenho-curso-inicial">—</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-3">
+        <a href="escola-portugues.html" id="desempenho-ir-portugues" class="rounded-xl px-4 py-3 text-sm text-center">Português</a>
+        <a href="sala-matematica.html" id="desempenho-ir-matematica" class="rounded-xl px-4 py-3 text-sm text-center">Matemática</a>
+      </div>
+      <p class="text-xs text-mute">Ao clicares, a aula já abre com os dados da tua criança carregados — é só entrar e participar. Só é possível desbloquear uma aula nova por dia.</p>
+
+      <p class="text-xs uppercase tracking-wide text-mute pt-2">📊 Desempenho</p>
+      <div class="rounded-xl border border-hair p-4">
+        <div class="flex items-center justify-between">
+          <span class="text-sm">📖 Português</span>
+          <span class="text-sm text-neon" id="desempenho-pt-valor">0/30 dias</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-hair mt-2 overflow-hidden"><div id="desempenho-pt-barra" class="h-full bg-electric" style="width:0%"></div></div>
+      </div>
+      <div class="rounded-xl border border-hair p-4">
+        <div class="flex items-center justify-between">
+          <span class="text-sm">🧮 Matemática</span>
+          <span class="text-sm text-neon" id="desempenho-mat-valor">0/30 dias</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-hair mt-2 overflow-hidden"><div id="desempenho-mat-barra" class="h-full bg-energy" style="width:0%"></div></div>
+      </div>
+      <p class="text-xs text-mute" id="desempenho-ultima-aula">—</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CHAT: ASSISTENTE LAMPMIND (IA) ================= -->
+<button id="ia-chat-toggle" aria-label="Falar com o Assistente LampMind">
+  <i data-lucide="bot" class="w-6 h-6"></i>
+</button>
+
+<div id="ia-chat-panel" class="hidden">
+  <div id="ia-chat-header">
+    <div>
+      <p class="font-display text-sm">Assistente LampMind</p>
+      <p class="text-xs" style="opacity:.8">Tira as tuas dúvidas sobre o site</p>
+    </div>
+    <button id="ia-chat-fechar" aria-label="Fechar">✕</button>
+  </div>
+  <div id="ia-chat-mensagens">
+    <div class="ia-msg ia-msg-bot">Olá! Sou o assistente da LampMind. Pergunta-me qualquer curiosidade sobre o site — serviços, cursos, matrícula, contactos — ou conta-me se tiveres alguma reclamação ou problema, que ajudo a encaminhar. Em que posso ajudar? 🙂</div>
+  </div>
+  <div id="ia-chat-limite" class="hidden">
+    <p>Usaste as tuas 5 perguntas de hoje! Volta amanhã para mais, ou explora os serviços do site.</p>
+    <a href="#eletroqi">Ver serviços →</a>
+  </div>
+  <form id="ia-chat-form">
+    <input type="text" id="ia-chat-input" placeholder="Escreve a tua pergunta..." autocomplete="off">
+    <button type="submit" aria-label="Enviar"><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+  </form>
+</div>
+
+<!-- ================= MODO DE EDIÇÃO AO VIVO (só para admin) ================= -->
+<div id="edit-login-modal" class="hidden">
+  <p class="font-display text-lg mb-1">Entrar como admin</p>
+  <p class="text-mute text-xs mb-5">Só a equipa LampMind pode editar o site.</p>
+  <form id="edit-login-form" class="space-y-3">
+    <input required type="email" id="edit-login-email" placeholder="Email" class="w-full rounded-lg px-4 py-2.5 text-sm bg-card border border-hair text-ink">
+    <div class="relative">
+      <input required type="password" id="edit-login-password" placeholder="Senha" class="w-full rounded-lg px-4 py-2.5 text-sm bg-card border border-hair text-ink pr-11">
+      <button type="button" id="edit-login-password-toggle" aria-label="Mostrar senha" class="absolute right-3 top-1/2 -translate-y-1/2 text-mute hover:text-ink">
+        <svg id="edit-login-password-eye" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </div>
+    <button type="submit" class="btn-primary w-full rounded-lg py-2.5 text-sm">Entrar</button>
+    <button type="button" id="edit-login-cancel" class="w-full text-xs text-mute hover:text-ink">Cancelar</button>
+    <p id="edit-login-error" class="text-red-400 text-xs hidden"></p>
+  </form>
+</div>
+
+<div id="edit-toolbar" class="hidden">
+  <div class="flex items-center justify-between">
+    <p class="font-display text-sm">Modo de Edição</p>
+    <button id="edit-close-btn" class="text-mute hover:text-ink text-xs">Sair</button>
+  </div>
+  <p class="text-xs text-mute -mt-2">Clica em qualquer texto sublinhado no site para o editares diretamente.</p>
+
+  <div>
+    <label class="text-xs text-mute block mb-1">Tipo de letra dos títulos</label>
+    <select id="edit-font-select" class="w-full rounded-lg px-3 py-2 text-sm bg-card border border-hair text-ink">
+      <option value="'Space Grotesk',sans-serif">Space Grotesk</option>
+      <option value="'Poppins',sans-serif">Poppins</option>
+      <option value="'Inter',sans-serif">Inter</option>
+    </select>
+  </div>
+
+  <div class="grid grid-cols-3 gap-2">
+    <div>
+      <label class="text-xs text-mute block mb-1">Azul</label>
+      <input type="color" id="edit-cor-electric" value="#0A84FF" class="w-full h-9 rounded-lg bg-card border border-hair">
+    </div>
+    <div>
+      <label class="text-xs text-mute block mb-1">Amarelo</label>
+      <input type="color" id="edit-cor-energy" value="#FFC107" class="w-full h-9 rounded-lg bg-card border border-hair">
+    </div>
+    <div>
+      <label class="text-xs text-mute block mb-1">Ciano</label>
+      <input type="color" id="edit-cor-neon" value="#00E5FF" class="w-full h-9 rounded-lg bg-card border border-hair">
+    </div>
+  </div>
+
+  <button id="edit-save-btn" class="btn-primary w-full rounded-lg py-2.5 text-sm">Guardar alterações</button>
+  <p id="edit-save-msg" class="text-xs hidden"></p>
+</div>
+
+<script>
+  lucide.createIcons();
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* header shrink on scroll */
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 30) header.classList.add('shadow-lg'); else header.classList.remove('shadow-lg');
+  });
+
+  /* mobile menu toggle */
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+  /* scroll reveal */
+  document.querySelectorAll('[data-reveal]').forEach((el, i) => {
+    gsap.to(el, {
+      opacity: 1, y: 0, duration: 0.9, ease: 'power3.out',
+      delay: (i % 4) * 0.06,
+      scrollTrigger: { trigger: el, start: 'top 88%' }
+    });
+  });
+
+  /* hero draw-in sequence */
+  const brainPath = document.getElementById('brainPath');
+  const boltPath = document.getElementById('boltPath');
+  const brainNodes = document.getElementById('brainNodes');
+  const len = brainPath.getTotalLength();
+  brainPath.style.strokeDasharray = len;
+  brainPath.style.strokeDashoffset = len;
+
+  const tl = gsap.timeline({ delay: 0.3 });
+  tl.to(brainPath, { strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut' })
+    .to(brainNodes, { opacity: 1, duration: 0.6 }, '-=0.4')
+    .to(boltPath, { opacity: 1, duration: 0.8, ease: 'power1.out' }, '-=0.3')
+    .to('#brain-bolt', { filter: 'drop-shadow(0 0 18px rgba(10,132,255,.45))', duration: 1 }, '-=0.6');
+
+  gsap.to('#boltPath', { opacity: 0.75, repeat: -1, yoyo: true, duration: 2.4, ease: 'sine.inOut', delay: 3 });
+
+  /* counters */
+  document.querySelectorAll('.counter').forEach(counter => {
+    const target = +counter.dataset.target;
+    ScrollTrigger.create({
+      trigger: counter, start: 'top 90%', once: true,
+      onEnter: () => {
+        gsap.fromTo(counter, { innerText: 0 }, {
+          innerText: target, duration: 1.6, ease: 'power1.out', snap: { innerText: 1 },
+          onUpdate: function () { counter.textContent = Math.floor(counter.innerText) + '+'; }
+        });
+      }
+    });
+  });
+
+  /* ---------- Questionário completo (candidatura à equipa): fechar painel ---------- */
+  const candidaturaModal = document.getElementById('candidatura-modal');
+  document.getElementById('candidatura-modal-voltar').addEventListener('click', () => {
+    candidaturaModal.classList.add('hidden');
+  });
+  document.getElementById('candidatura-modal-backdrop').addEventListener('click', () => {
+    candidaturaModal.classList.add('hidden');
+  });
+
+  /* ---------- Painel LampMind Kids (curso infantil) ---------- */
+  const matriculaModal = document.getElementById('matricula-modal');
+  document.getElementById('curso-kids-abrir-btn').addEventListener('click', () => {
+    matriculaModal.classList.remove('hidden');
+    if (window.lucide) lucide.createIcons();
+  });
+  document.getElementById('matricula-modal-voltar').addEventListener('click', () => {
+    matriculaModal.classList.add('hidden');
+  });
+  document.getElementById('matricula-modal-backdrop').addEventListener('click', () => {
+    matriculaModal.classList.add('hidden');
+  });
+
+  /* ---------- Painel LampMind Kids (desempenho / progresso) ---------- */
+  const desempenhoModal = document.getElementById('desempenho-modal');
+  document.getElementById('matricula-ver-desempenho-btn').addEventListener('click', () => {
+    matriculaModal.classList.add('hidden');
+    desempenhoModal.classList.remove('hidden');
+    if (window.lucide) lucide.createIcons();
+  });
+  document.getElementById('desempenho-modal-voltar').addEventListener('click', () => {
+    desempenhoModal.classList.add('hidden');
+    matriculaModal.classList.remove('hidden');
+  });
+  document.getElementById('desempenho-modal-backdrop').addEventListener('click', () => {
+    desempenhoModal.classList.add('hidden');
+  });
+
+  /* particle background */
+  const canvas = document.getElementById('fx');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+
+  const colors = ['#0A84FF', '#00E5FF', '#FFC107'];
+  for (let i = 0; i < 70; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.6 + 0.4,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: (Math.random() - 0.5) * 0.25,
+      c: colors[Math.floor(Math.random() * colors.length)],
+      a: Math.random() * 0.5 + 0.15
+    });
+  }
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = canvas.width; if (p.x > canvas.width) p.x = 0;
+      if (p.y < 0) p.y = canvas.height; if (p.y > canvas.height) p.y = 0;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.c;
+      ctx.globalAlpha = p.a;
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animate);
+  }
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) animate();
+</script>
+
+<!-- Biblioteca + Personalização (dados carregados via painel admin no Supabase) -->
+<script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+  import { SUPABASE_URL, SUPABASE_ANON_KEY } from './supabase-config.js';
+
+  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const container = document.getElementById('biblioteca-lista');
+
+  function isVideo(url) {
+    return /\.(mp4|webm|mov|m4v)(\?|$)/i.test(url || '');
+  }
+
+  /* ---------- Vídeos do YouTube ---------- */
+  function youtubeThumbUrl(url) {
+    if (!url) return null;
+    const m = url.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{6,})/);
+    return m ? `https://img.youtube.com/vi/${m[1]}/hqdefault.jpg` : null;
+  }
+
+  async function carregarYoutube() {
+    const el = document.getElementById('youtube-lista');
+    try {
+      const { data: linkRow } = await supabase.from('site_content').select('valor').eq('chave', 'youtube_inscreva_link').maybeSingle();
+      if (linkRow && linkRow.valor) {
+        document.getElementById('youtube-inscreva-link').href = linkRow.valor;
+      }
+
+      const { data, error } = await supabase.from('youtube_videos').select('*').order('ordem', { ascending: true }).order('criado_em', { ascending: false });
+      if (error) throw error;
+      if (!data || !data.length) {
+        el.innerHTML = '<p class="text-mute text-sm col-span-full">Em breve, novos vídeos por aqui.</p>';
+        return;
+      }
+      el.innerHTML = '';
+      data.forEach(v => {
+        const thumb = v.thumbnail_url || youtubeThumbUrl(v.url_video);
+        const card = document.createElement(v.url_video ? 'a' : 'div');
+        if (v.url_video) { card.href = v.url_video; card.target = '_blank'; card.rel = 'noopener'; }
+        card.className = 'card-lift rounded-2xl border border-hair bg-card overflow-hidden reveal';
+        card.innerHTML = `
+          <div class="aspect-video bg-[#0d0d0f] flex items-center justify-center bg-cover bg-center" style="${thumb ? `background-image:url('${thumb}')` : ''}">
+            ${thumb ? '' : '<i data-lucide="play-circle" class="w-10 h-10 text-red-500"></i>'}
+          </div>
+          <p class="p-4 text-sm">${v.titulo}</p>
+        `;
+        el.appendChild(card);
+      });
+      if (window.lucide) lucide.createIcons();
+      gsap.to('#youtube-lista .reveal', { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.06 });
+    } catch (err) {
+      el.innerHTML = '<p class="text-mute text-sm col-span-full">Não foi possível carregar os vídeos.</p>';
+    }
+  }
+
+  async function carregarBiblioteca() {
+    try {
+      const { data, error } = await supabase
+        .from('materiais_publico')
+        .select('*')
+        .or('destino.eq.biblioteca,destino.is.null')
+        .order('criado_em', { ascending: false });
+
+      if (error) throw error;
+
+      if (!data || !data.length) {
+        container.innerHTML = '<p class="text-mute text-sm col-span-full">Ainda não há materiais publicados. Em breve!</p>';
+        return;
+      }
+
+      container.innerHTML = '';
+      data.forEach(item => {
+        const pago = item.tipo === 'Pago';
+        const card = document.createElement('div');
+        card.className = 'card-lift rounded-2xl border border-hair bg-card p-6';
+        const preview = isVideo(item.url)
+          ? `<video src="${item.url}" class="w-full rounded-lg mb-4 aspect-video bg-black" controls preload="metadata"></video>`
+          : '';
+        const acao = pago
+          ? `<a href="${item.link_pagamento || '#contato'}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-sm text-energy mt-4">Comprar${item.preco ? ' — ' + item.preco : ''} <i data-lucide="shopping-cart" class="w-4 h-4"></i></a>`
+          : `<a href="${item.url}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-sm text-neon mt-4">Descarregar <i data-lucide="download" class="w-4 h-4"></i></a>`;
+
+        card.innerHTML = `
+          ${preview}
+          <span class="eyebrow">${item.categoria || 'Material'}${pago ? ' · Pago' : ' · Gratuito'}</span>
+          <p class="font-display text-lg mt-3">${item.titulo}</p>
+          <p class="text-mute text-sm mt-2">${item.descricao || ''}</p>
+          ${acao}
+        `;
+        container.appendChild(card);
+      });
+      if (window.lucide) lucide.createIcons();
+    } catch (err) {
+      container.innerHTML = '<p class="text-mute text-sm col-span-full">A biblioteca ainda não está configurada. (Erro: ' + err.message + ')</p>';
+    }
+  }
+
+  const equipeContainer = document.getElementById('equipe-lista');
+
+  /* ---------- Materiais de apoio dos Cursos ---------- */
+  async function carregarCursosMateriais() {
+    const wrap = document.getElementById('cursos-materiais-wrap');
+    const lista = document.getElementById('cursos-materiais-lista');
+    try {
+      const { data, error } = await supabase
+        .from('materiais_publico')
+        .select('*')
+        .eq('destino', 'cursos')
+        .order('criado_em', { ascending: false });
+      if (error) throw error;
+      if (!data || !data.length) { wrap.classList.add('hidden'); return; }
+
+      wrap.classList.remove('hidden');
+      lista.innerHTML = '';
+      data.forEach(item => {
+        const pago = item.tipo === 'Pago';
+        const card = document.createElement('div');
+        card.className = 'card-lift rounded-2xl border border-hair bg-card p-6';
+        const acao = pago
+          ? `<a href="${item.link_pagamento || '#contato'}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-sm text-energy mt-4">Comprar${item.preco ? ' — ' + item.preco : ''} <i data-lucide="shopping-cart" class="w-4 h-4"></i></a>`
+          : `<a href="${item.url}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-sm text-neon mt-4">Descarregar <i data-lucide="download" class="w-4 h-4"></i></a>`;
+        card.innerHTML = `
+          <span class="eyebrow">${item.categoria || 'Material'}${pago ? ' · Pago' : ' · Gratuito'}</span>
+          <p class="font-display text-lg mt-3">${item.titulo}</p>
+          <p class="text-mute text-sm mt-2">${item.descricao || ''}</p>
+          ${acao}
+        `;
+        lista.appendChild(card);
+      });
+      if (window.lucide) lucide.createIcons();
+    } catch (err) {
+      wrap.classList.add('hidden');
+    }
+  }
+
+  async function carregarEquipe() {
+    try {
+      const { data, error } = await supabase
+        .from('equipe')
+        .select('*')
+        .order('criado_em', { ascending: true });
+
+      if (error) throw error;
+
+      if (!data || !data.length) {
+        equipeContainer.innerHTML = '';
+        return;
+      }
+
+      equipeContainer.innerHTML = '';
+      data.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'card-lift rounded-2xl border border-hair bg-card p-6 text-center reveal';
+        card.innerHTML = `
+          <div class="w-24 h-24 rounded-full overflow-hidden mx-auto bg-panel bg-cover bg-center border border-hair" style="background-image:url('${item.foto_url || ''}')"></div>
+          <p class="font-display text-base mt-4">${item.nome}</p>
+          <p class="text-mute text-xs mt-1">${item.cargo || ''}</p>
+        `;
+        equipeContainer.appendChild(card);
+      });
+      gsap.to('#equipe-lista .reveal', { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.06 });
+    } catch (err) {
+      equipeContainer.innerHTML = '';
+    }
+  }
+
+  function hexToRgb(hex) {
+    const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex || '');
+    return m ? `${parseInt(m[1],16)} ${parseInt(m[2],16)} ${parseInt(m[3],16)}` : null;
+  }
+
+  async function aplicarPersonalizacao() {
+    try {
+      const { data, error } = await supabase.from('site_config').select('*').limit(1).single();
+      if (error || !data) return;
+
+      const root = document.documentElement;
+      const c1 = data.cor_electric, c2 = data.cor_energy, c3 = data.cor_neon;
+      if (c1) root.style.setProperty('--electric', c1);
+      if (c2) root.style.setProperty('--energy', c2);
+      if (c3) root.style.setProperty('--neon', c3);
+      if (data.font_display) root.style.setProperty('--font-display', data.font_display);
+
+      const rgb1 = hexToRgb(c1), rgb2 = hexToRgb(c2), rgb3 = hexToRgb(c3);
+      const themeStyle = document.getElementById('dynamic-theme');
+      if (rgb1 || rgb2 || rgb3) {
+        themeStyle.textContent = `
+          ${rgb1 ? `.text-electric,.text-electric\\/70{color:${c1} !important}
+          .border-electric{border-color:${c1} !important}
+          .bg-electric\\/20{background-color:rgb(${rgb1} / .2) !important}` : ''}
+          ${rgb2 ? `.text-energy,.text-energy\\/70{color:${c2} !important}
+          .border-energy\\/30{border-color:rgb(${rgb2} / .3) !important}
+          .bg-energy\\/10{background-color:rgb(${rgb2} / .1) !important}` : ''}
+          ${rgb3 ? `.text-neon,.text-neon\\/70{color:${c3} !important}` : ''}
+        `;
+      }
+
+      if (data.hero_bg_url) {
+        const layer = document.getElementById('hero-bg-layer');
+        layer.style.backgroundImage = `linear-gradient(rgba(5,5,5,.75), rgba(5,5,5,.9)), url('${data.hero_bg_url}')`;
+        layer.style.opacity = '1';
+      }
+
+      const { data: conteudo } = await supabase.from('site_content').select('*');
+      if (conteudo && conteudo.length) {
+        const mapa = {};
+        conteudo.forEach(row => { mapa[row.chave] = row.valor; });
+
+        document.querySelectorAll('[data-cms]').forEach(el => {
+          const key = el.getAttribute('data-cms');
+          if (mapa[key]) {
+            el.textContent = mapa[key];
+            const prefixo = el.getAttribute('data-cms-sync-href');
+            if (prefixo) {
+              const link = el.closest('a');
+              if (link) {
+                if (prefixo === 'tel:') link.href = prefixo + mapa[key].replace(/[^0-9+]/g, '');
+                else if (prefixo === 'https://wa.me/') link.href = prefixo + mapa[key].replace(/[^0-9]/g, '');
+                else link.href = prefixo + mapa[key];
+              }
+            }
+          }
+        });
+
+        document.querySelectorAll('[data-cms-img]').forEach(el => {
+          const key = el.getAttribute('data-cms-img');
+          if (mapa[key]) {
+            el.style.backgroundImage = `url('${mapa[key]}')`;
+            el.style.backgroundSize = 'cover';
+            el.style.backgroundPosition = 'center';
+            Array.from(el.children).forEach(child => { if (!child.classList.contains('img-edit-btn')) child.style.display = 'none'; });
+          }
+        });
+      }
+    } catch (err) {
+      // sem configuração personalizada ainda — mantém o visual padrão
+    }
+  }
+
+  /* ---------- Like ---------- */
+  async function carregarLikes() {
+    const el = document.getElementById('like-count');
+    try {
+      const { count } = await supabase.from('curtidas').select('*', { count: 'exact', head: true });
+      el.textContent = count ?? 0;
+    } catch (err) {
+      el.textContent = '0';
+    }
+  }
+
+  async function atualizarVisibilidadeLikes() {
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      document.getElementById('like-count').classList.toggle('hidden', !session);
+    } catch (err) {
+      // mantém escondido se não for possível confirmar a sessão
+    }
+  }
+
+  const likeBtn = document.getElementById('like-btn');
+  const likeMsg = document.getElementById('like-msg');
+  const likeHeart = document.getElementById('like-heart');
+  if (localStorage.getItem('lampmind_ja_gostou')) {
+    likeBtn.classList.add('opacity-70', 'liked');
+    likeHeart?.classList.add('liked');
+    likeMsg.classList.remove('hidden');
+  }
+
+  likeBtn.addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    if (localStorage.getItem('lampmind_ja_gostou')) {
+      likeMsg.classList.remove('hidden');
+      return;
+    }
+    btn.disabled = true;
+    try {
+      const { error } = await supabase.from('curtidas').insert({});
+      if (error) throw error;
+      localStorage.setItem('lampmind_ja_gostou', '1');
+      btn.classList.add('opacity-70', 'liked');
+      likeHeart?.classList.add('liked', 'pop');
+      likeHeart?.addEventListener('animationend', () => likeHeart.classList.remove('pop'), { once: true });
+      likeMsg.classList.remove('hidden');
+      carregarLikes();
+    } catch (err) {
+      likeMsg.textContent = 'Não foi possível registar o teu like. Tenta novamente.';
+      likeMsg.classList.remove('hidden');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  /* ---------- Feedback (reclamações/sugestões) ---------- */
+  document.getElementById('feedback-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById('feedback-msg');
+    const nome = document.getElementById('feedback-nome').value;
+    const tipo = document.getElementById('feedback-tipo').value;
+    const mensagem = document.getElementById('feedback-mensagem').value;
+
+    const { error } = await supabase.from('feedback').insert({ nome, tipo, mensagem });
+    msg.classList.remove('hidden');
+    if (error) {
+      msg.textContent = 'Erro ao enviar: ' + error.message;
+      msg.className = 'text-sm text-red-400';
+    } else {
+      msg.textContent = 'Obrigado! A tua mensagem foi enviada à equipa LampMind.';
+      msg.className = 'text-sm text-neon';
+      e.target.reset();
+    }
+  });
+
+  /* ---------- Faça parte da LampMind (formulário rápido) ---------- */
+  document.getElementById('newsletter-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const nome = document.getElementById('newsletter-nome').value;
+    const email = document.getElementById('newsletter-email').value;
+    const msg = document.getElementById('newsletter-msg');
+    try {
+      const { error } = await supabase.from('interessados').insert({ nome, email });
+      if (error) throw error;
+      msg.textContent = 'Obrigado! Em breve receberá novidades da LampMind.';
+      msg.className = 'text-neon text-sm mt-4';
+      msg.classList.remove('hidden');
+      e.target.reset();
+    } catch (err) {
+      msg.textContent = 'Não foi possível enviar agora: ' + (err.message || 'erro desconhecido') + '.';
+      msg.className = 'text-red-400 text-sm mt-4';
+      msg.classList.remove('hidden');
+      console.error('Erro ao gravar interessado:', err);
+    }
+  });
+
+  /* ---------- Questionário completo (candidatura à equipa): envio ---------- */
+  document.getElementById('candidatura-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById('candidatura-msg');
+    const payload = {
+      nome: document.getElementById('cand-nome').value,
+      email: document.getElementById('cand-email').value,
+      telefone: document.getElementById('cand-telefone').value,
+      area_atuacao: document.getElementById('cand-area').value,
+      nivel_academico: document.getElementById('cand-nivel').value,
+      area_estudo: document.getElementById('cand-estudo').value,
+      motivacao: document.getElementById('cand-motivacao').value,
+      como_conheceu: document.getElementById('cand-conheceu').value
+    };
+    try {
+      const { error } = await supabase.from('candidaturas').insert(payload);
+      if (error) throw error;
+      msg.textContent = 'Candidatura enviada! A equipa LampMind vai analisar e entrar em contacto.';
+      msg.className = 'text-sm text-neon';
+      msg.classList.remove('hidden');
+      e.target.reset();
+    } catch (err) {
+      msg.textContent = 'Erro ao enviar: ' + err.message;
+      msg.className = 'text-sm text-red-400';
+      msg.classList.remove('hidden');
+    }
+  });
+
+  /* ---------- Questionário completo (candidatura à equipa): abrir painel (verifica se está aberto) ---------- */
+  document.getElementById('abrir-candidatura-btn').addEventListener('click', async () => {
+    const btn = document.getElementById('abrir-candidatura-btn');
+    const fechadaMsg = document.getElementById('candidaturas-fechadas-msg');
+    try {
+      const { data } = await supabase.from('site_content').select('valor').eq('chave', 'candidaturas_abertas').maybeSingle();
+      const aberto = !data || data.valor !== 'false';
+      if (!aberto) {
+        btn.classList.add('hidden');
+        fechadaMsg.classList.remove('hidden');
+        return;
+      }
+    } catch (err) {
+      // se não conseguir verificar, deixa abrir por segurança
+    }
+    document.getElementById('candidatura-modal').classList.remove('hidden');
+    if (window.lucide) lucide.createIcons();
+  });
+
+  /* ---------- Painel de matrícula LampMind Kids: envio (curso gratuito, acesso imediato) ---------- */
+  function LM_primeiroNome(nomeCompleto) {
+    return (nomeCompleto || '').trim().split(/\s+/)[0] || '';
+  }
+
+  function guardarCredenciaisMatricula({ id, nomeCrianca, telefone, cursoInicial }) {
+    const primeiroNome = LM_primeiroNome(nomeCrianca);
+    try {
+      localStorage.setItem('lampmind_matricula_id', id || '');
+      localStorage.setItem('lampmind_matricula_nome_crianca', nomeCrianca || '');
+      localStorage.setItem('lampmind_matricula_telefone', telefone || '');
+      localStorage.setItem('lampmind_matricula_curso_inicial', cursoInicial || '');
+      // a professora chama a criança só pelo primeiro nome durante as aulas
+      localStorage.setItem('lampmind_portugues_student_name', primeiroNome);
+      localStorage.setItem('lampmind_student_name', primeiroNome);
+    } catch (e) { /* localStorage indisponível */ }
+  }
+
+  document.getElementById('matricula-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById('matricula-msg');
+    const nomeCrianca = document.getElementById('matricula-nome-crianca').value;
+    const telefone = document.getElementById('matricula-telefone').value;
+    const cursoInicial = document.getElementById('matricula-curso-inicial').value;
+    try {
+      const { data: novoId, error } = await supabase.rpc('lm_criar_matricula', {
+        p_nome_crianca: nomeCrianca,
+        p_idade_crianca: document.getElementById('matricula-idade-crianca').value,
+        p_nome_encarregado: document.getElementById('matricula-nome-encarregado').value,
+        p_telefone_encarregado: telefone,
+        p_email_encarregado: document.getElementById('matricula-email').value,
+        p_endereco: document.getElementById('matricula-endereco').value,
+        p_observacoes: document.getElementById('matricula-observacoes').value,
+        p_curso_inicial: cursoInicial
+      });
+      if (error) throw error;
+      guardarCredenciaisMatricula({ id: novoId, nomeCrianca, telefone, cursoInicial });
+
+      // mostra o painel de acesso imediato às aulas e esconde o formulário
+      document.getElementById('matricula-form-wrap').classList.add('hidden');
+      const sucessoWrap = document.getElementById('matricula-sucesso-wrap');
+      sucessoWrap.classList.remove('hidden');
+      const btnPrimeiro = cursoInicial === 'matematica'
+        ? document.getElementById('matricula-ir-matematica')
+        : document.getElementById('matricula-ir-portugues');
+      const btnSegundo = cursoInicial === 'matematica'
+        ? document.getElementById('matricula-ir-portugues')
+        : document.getElementById('matricula-ir-matematica');
+      btnPrimeiro.classList.add('btn-primary');
+      btnPrimeiro.classList.remove('btn-ghost');
+      btnSegundo.classList.add('btn-ghost');
+      btnSegundo.classList.remove('btn-primary');
+      sucessoWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } catch (err) {
+      msg.textContent = 'Não foi possível enviar: ' + (err.message || 'erro desconhecido') + '.';
+      msg.className = 'text-sm text-red-400';
+      msg.classList.remove('hidden');
+    }
+  });
+
+  /* ---------- Painel de desempenho: login por dados da matrícula ---------- */
+  document.getElementById('desempenho-login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById('desempenho-login-msg');
+    msg.classList.add('hidden');
+    const nomeCrianca = document.getElementById('desempenho-nome-crianca').value.trim();
+    const telefone = document.getElementById('desempenho-telefone').value.trim();
+    try {
+      const { data, error } = await supabase.rpc('lm_buscar_desempenho', {
+        p_nome_crianca: nomeCrianca,
+        p_telefone: telefone
+      });
+      if (error) throw error;
+      if (!data || !data.length) {
+        msg.textContent = 'Não encontrámos nenhuma matrícula com estes dados. Confere o nome da criança e o telefone usados na matrícula.';
+        msg.className = 'text-sm text-red-400';
+        msg.classList.remove('hidden');
+        document.getElementById('desempenho-resultado').classList.add('hidden');
+        return;
+      }
+      const m = data[0];
+      guardarCredenciaisMatricula({ id: m.id, nomeCrianca: m.nome_crianca, telefone: m.telefone_encarregado, cursoInicial: m.curso_inicial });
+
+      const pt = m.pt_progresso || { daysCompleted: [], completionDates: {} };
+      const mat = m.mat_progresso || { daysCompleted: [], completionDates: {} };
+      const ptDias = (pt.daysCompleted || []).length;
+      const matDias = (mat.daysCompleted || []).length;
+
+      document.getElementById('desempenho-nome-titulo').textContent = LM_primeiroNome(m.nome_crianca);
+      document.getElementById('desempenho-curso-inicial').textContent =
+        `Começou por: ${m.curso_inicial === 'matematica' ? 'Matemática 🧮' : 'Português 📖'}`;
+      document.getElementById('desempenho-pt-valor').textContent = `${ptDias}/30 dias`;
+      document.getElementById('desempenho-pt-barra').style.width = `${(ptDias / 30) * 100}%`;
+      document.getElementById('desempenho-mat-valor').textContent = `${matDias}/30 dias`;
+      document.getElementById('desempenho-mat-barra').style.width = `${(matDias / 30) * 100}%`;
+
+      const todasDatas = [...Object.values(pt.completionDates || {}), ...Object.values(mat.completionDates || {})].sort();
+      const ultima = todasDatas.length ? todasDatas[todasDatas.length - 1] : null;
+      document.getElementById('desempenho-ultima-aula').textContent = ultima
+        ? `Última aula concluída em ${ultima}.`
+        : 'Ainda não concluiu nenhuma aula.';
+
+      // Botões: "Iniciar aulas" se ainda não começou aquela disciplina, "Continuar aula" se já tem progresso.
+      // O curso escolhido como "primeiro" na matrícula fica em destaque.
+      const btnPt = document.getElementById('desempenho-ir-portugues');
+      const btnMat = document.getElementById('desempenho-ir-matematica');
+      btnPt.textContent = ptDias > 0 ? '📖 Continuar aula de Português' : '📖 Iniciar aulas de Português';
+      btnMat.textContent = matDias > 0 ? '🧮 Continuar aula de Matemática' : '🧮 Iniciar aulas de Matemática';
+      const [btnPrimeiro, btnSegundo] = m.curso_inicial === 'matematica' ? [btnMat, btnPt] : [btnPt, btnMat];
+      btnPrimeiro.className = 'btn-primary rounded-xl px-4 py-3 text-sm text-center';
+      btnSegundo.className = 'btn-ghost rounded-xl px-4 py-3 text-sm text-center';
+
+      document.getElementById('desempenho-resultado').classList.remove('hidden');
+      msg.classList.add('hidden');
+    } catch (err) {
+      msg.textContent = 'Não foi possível consultar o desempenho: ' + (err.message || 'erro desconhecido') + '.';
+      msg.className = 'text-sm text-red-400';
+      msg.classList.remove('hidden');
+    }
+  });
+
+  /* ---------- Redes sociais (rodapé e secção de contacto) ---------- */
+  async function aplicarLinksSociais() {
+    try {
+      const { data } = await supabase.from('site_content').select('*').in('chave', [
+        'social_github', 'social_linkedin', 'social_tiktok', 'social_instagram', 'social_facebook', 'youtube_inscreva_link'
+      ]);
+      const mapa = {};
+      (data || []).forEach(r => { mapa[r.chave] = r.valor; });
+
+      const aplicar = (plataforma, chave) => {
+        const valor = mapa[chave];
+        if (!valor) return;
+        document.querySelectorAll(`[data-social="${plataforma}"]`).forEach(el => {
+          el.href = valor;
+          el.target = '_blank';
+          el.rel = 'noopener';
+        });
+      };
+      aplicar('github', 'social_github');
+      aplicar('linkedin', 'social_linkedin');
+      aplicar('tiktok', 'social_tiktok');
+      aplicar('instagram', 'social_instagram');
+      aplicar('facebook', 'social_facebook');
+      aplicar('youtube', 'youtube_inscreva_link');
+    } catch (err) {
+      // mantém os links por preencher se não for possível carregar
+    }
+  }
+
+  async function registarVisita() {
+    try {
+      await supabase.from('visitas').insert({ pagina: 'home' });
+    } catch (err) {
+      // falha silenciosa — não deve afetar a experiência do visitante
+    }
+  }
+
+  /* ---------- Projetos extra (adicionados pelo admin) ---------- */
+  async function carregarProjetosExtra() {
+    const container = document.getElementById('projetos-extra-lista');
+    try {
+      const { data, error } = await supabase
+        .from('projetos_extra')
+        .select('*')
+        .order('criado_em', { ascending: false });
+      if (error) throw error;
+      if (!data || !data.length) { container.innerHTML = ''; return; }
+
+      container.innerHTML = '';
+      data.forEach(item => {
+        const article = document.createElement('article');
+        article.className = 'card-lift rounded-2xl border border-hair bg-card overflow-hidden reveal';
+        article.dataset.projetoExtraId = item.id;
+        article.dataset.titulo = item.titulo;
+        article.dataset.descricao = item.descricao || '';
+        article.dataset.imagem = item.imagem_url || '';
+
+        const imgStyle = item.imagem_url
+          ? `background-image:url('${item.imagem_url}');background-size:cover;background-position:center;`
+          : 'background:linear-gradient(135deg,#0A84FF33,#05050500),#0F1114;';
+
+        article.innerHTML = `
+          <div class="proj-img h-48" style="${imgStyle}">
+            ${item.imagem_url ? '' : '<div class="absolute inset-0 flex items-center justify-center"><i data-lucide="rocket" class="w-10 h-10 text-electric/70"></i></div>'}
+          </div>
+          <div class="p-6">
+            <p class="font-display text-lg">${item.titulo}</p>
+            <p class="text-mute text-sm mt-2">${item.descricao || ''}</p>
+            <button type="button" class="projeto-saber-mais inline-flex items-center gap-1 text-sm text-neon mt-4 group">Saiba mais <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i></button>
+          </div>
+        `;
+        container.appendChild(article);
+      });
+      if (window.lucide) lucide.createIcons();
+      gsap.to('#projetos-extra-lista .reveal', { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.06 });
+    } catch (err) {
+      container.innerHTML = '';
+    }
+  }
+
+  /* ---------- Posts extra do Blog (adicionados pelo admin) ---------- */
+  async function carregarBlogExtra() {
+    const container = document.getElementById('blog-extra-lista');
+    try {
+      const { data, error } = await supabase
+        .from('blog_posts')
+        .select('*')
+        .order('criado_em', { ascending: false });
+      if (error) throw error;
+      if (!data || !data.length) { container.innerHTML = ''; return; }
+
+      container.innerHTML = '';
+      data.forEach(item => {
+        const article = document.createElement('article');
+        article.className = 'card-lift rounded-2xl border border-hair bg-card overflow-hidden reveal';
+        const imgStyle = item.imagem_url
+          ? `background-image:url('${item.imagem_url}');background-size:cover;background-position:center;`
+          : 'background:linear-gradient(135deg,#0A84FF2a,transparent),#0F1114;';
+        article.innerHTML = `
+          <div class="h-40 relative" style="${imgStyle}"></div>
+          <div class="p-6">
+            <span class="eyebrow">${item.categoria || 'Blog'}</span>
+            <p class="font-display text-lg mt-3">${item.titulo}</p>
+            <p class="text-mute text-sm mt-2">${item.resumo || ''}</p>
+            <div class="flex items-center gap-3 text-xs text-mute mt-4 font-mono">
+              <span>${item.tempo_leitura || '—'}</span><span>·</span><span>${item.autor || 'Equipa LampMind'}</span>
+            </div>
+          </div>
+        `;
+        container.appendChild(article);
+      });
+      if (window.lucide) lucide.createIcons();
+      gsap.to('#blog-extra-lista .reveal', { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.06 });
+    } catch (err) {
+      container.innerHTML = '';
+    }
+  }
+
+  /* ---------- Chat: Assistente LampMind (IA) ---------- */
+  const IA_LIMITE = 5;
+  const IA_CHAVE = 'lampmind_ia_perguntas';
+  const iaToggle = document.getElementById('ia-chat-toggle');
+  const iaPanel = document.getElementById('ia-chat-panel');
+  const iaMensagens = document.getElementById('ia-chat-mensagens');
+  const iaForm = document.getElementById('ia-chat-form');
+  const iaInput = document.getElementById('ia-chat-input');
+  const iaLimiteAviso = document.getElementById('ia-chat-limite');
+  let iaHistorico = [];
+  let iaJaRegistado = false;
+
+  function iaContagemAtual() {
+    try {
+      const guardado = JSON.parse(localStorage.getItem(IA_CHAVE) || 'null');
+      const hoje = new Date().toISOString().slice(0, 10);
+      if (!guardado || guardado.data !== hoje) return 0;
+      return guardado.contagem || 0;
+    } catch (err) {
+      return 0;
+    }
+  }
+
+  function iaIncrementarContagem() {
+    const hoje = new Date().toISOString().slice(0, 10);
+    localStorage.setItem(IA_CHAVE, JSON.stringify({ data: hoje, contagem: iaContagemAtual() + 1 }));
+  }
+
+  function iaAplicarEstadoLimite() {
+    // limite diário removido — o chat fica aberto sem restrição
+  }
+
+  iaToggle.addEventListener('click', () => {
+    iaPanel.classList.toggle('hidden');
+    if (window.lucide) lucide.createIcons();
+  });
+  document.getElementById('ia-chat-fechar').addEventListener('click', () => {
+    iaPanel.classList.add('hidden');
+  });
+
+  function iaAdicionarMensagem(texto, autor) {
+    const div = document.createElement('div');
+    div.className = 'ia-msg ' + (autor === 'user' ? 'ia-msg-user' : 'ia-msg-bot');
+    div.textContent = texto;
+    iaMensagens.appendChild(div);
+    iaMensagens.scrollTop = iaMensagens.scrollHeight;
+  }
+
+  iaForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const pergunta = iaInput.value.trim();
+    if (!pergunta) return;
+
+    iaAdicionarMensagem(pergunta, 'user');
+    iaInput.value = '';
+    iaInput.disabled = true;
+    iaIncrementarContagem();
+
+    if (!iaJaRegistado) {
+      iaJaRegistado = true;
+      supabase.from('testes_servico').insert({ servico: 'chat_ia' }).then(() => {}).catch(() => {});
+    }
+
+    const pensando = document.createElement('div');
+    pensando.className = 'ia-msg ia-msg-bot';
+    pensando.textContent = 'A pensar...';
+    iaMensagens.appendChild(pensando);
+    iaMensagens.scrollTop = iaMensagens.scrollHeight;
+
+    iaHistorico.push({ role: 'user', content: pergunta });
+
+    try {
+      const resp = await fetch(`${SUPABASE_URL}/functions/v1/ai-tutor`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mensagens: iaHistorico })
+      });
+      const dados = await resp.json();
+      pensando.remove();
+      if (dados.error === 'cota_esgotada') {
+        iaAdicionarMensagem('Já respondi a muitas perguntas hoje e preciso de descansar até amanhã! 😅 Se for urgente, contacta-nos por WhatsApp na secção de Contacto.', 'bot');
+        iaHistorico.pop();
+        return;
+      }
+      if (!resp.ok || dados.error) throw new Error('Erro ao obter resposta');
+      iaAdicionarMensagem(dados.resposta, 'bot');
+      iaHistorico.push({ role: 'assistant', content: dados.resposta });
+    } catch (err) {
+      pensando.remove();
+      iaAdicionarMensagem('Ups, não consegui responder agora. Tenta novamente daqui a pouco.', 'bot');
+    } finally {
+      iaInput.disabled = false;
+      iaInput.focus();
+      iaAplicarEstadoLimite();
+    }
+  });
+
+  iaAplicarEstadoLimite();
+
+  (async () => {
+    try {
+      const { data } = await supabase.from('site_content').select('valor').eq('chave', 'chat_ia_ativo').maybeSingle();
+      const ativo = !data || data.valor !== 'false';
+      if (!ativo) {
+        iaToggle.style.display = 'none';
+        iaPanel.classList.add('hidden');
+      }
+    } catch (err) {
+      // em caso de erro, mantém o chat visível por defeito
+    }
+  })();
+
+  aplicarPersonalizacao();
+  carregarBiblioteca();
+  carregarCursosMateriais();
+  carregarEquipe();
+  carregarLikes();
+  atualizarVisibilidadeLikes();
+  registarVisita();
+  carregarProjetosExtra();
+  carregarBlogExtra();
+  carregarYoutube();
+  aplicarLinksSociais();
+</script>
+
+<!-- Modo de Edição ao Vivo (login + edição inline + guardar) -->
+<script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+  import { SUPABASE_URL, SUPABASE_ANON_KEY } from './supabase-config.js';
+
+  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  const fabBtns = document.querySelectorAll('.edit-fab-btn');
+  const fabLabels = document.querySelectorAll('.edit-fab-label');
+  const loginModal = document.getElementById('edit-login-modal');
+  const loginForm = document.getElementById('edit-login-form');
+  const loginError = document.getElementById('edit-login-error');
+  const toolbar = document.getElementById('edit-toolbar');
+  const fontSelect = document.getElementById('edit-font-select');
+  const corElectric = document.getElementById('edit-cor-electric');
+  const corEnergy = document.getElementById('edit-cor-energy');
+  const corNeon = document.getElementById('edit-cor-neon');
+  const saveBtn = document.getElementById('edit-save-btn');
+  const saveMsg = document.getElementById('edit-save-msg');
+
+  let logado = false;
+  let editando = false;
+
+  function hexToRgb(hex) {
+    const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex || '');
+    return m ? `${parseInt(m[1],16)} ${parseInt(m[2],16)} ${parseInt(m[3],16)}` : null;
+  }
+
+  function preVisualizarCores() {
+    const root = document.documentElement;
+    const c1 = corElectric.value, c2 = corEnergy.value, c3 = corNeon.value;
+    root.style.setProperty('--electric', c1);
+    root.style.setProperty('--energy', c2);
+    root.style.setProperty('--neon', c3);
+    const rgb1 = hexToRgb(c1), rgb2 = hexToRgb(c2), rgb3 = hexToRgb(c3);
+    document.getElementById('dynamic-theme').textContent = `
+      .text-electric,.text-electric\\/70{color:${c1} !important}
+      .border-electric{border-color:${c1} !important}
+      .bg-electric\\/20{background-color:rgb(${rgb1} / .2) !important}
+      .text-energy,.text-energy\\/70{color:${c2} !important}
+      .border-energy\\/30{border-color:rgb(${rgb2} / .3) !important}
+      .bg-energy\\/10{background-color:rgb(${rgb2} / .1) !important}
+      .text-neon,.text-neon\\/70{color:${c3} !important}
+    `;
+  }
+
+  async function checkSession() {
+    const { data: { session } } = await supabase.auth.getSession();
+    logado = !!session;
+  }
+
+  function ativarEdicao() {
+    editando = true;
+    document.body.classList.add('editing');
+    toolbar.classList.remove('hidden');
+    fabLabels.forEach(l => l.textContent = 'Fechar Edição');
+
+    document.querySelectorAll('[data-cms]').forEach(el => {
+      el.setAttribute('contenteditable', 'true');
+      if (!el.querySelector(':scope > .cms-pencil')) {
+        const badge = document.createElement('span');
+        badge.className = 'cms-pencil';
+        badge.innerHTML = '✎';
+        el.style.position = el.style.position || 'relative';
+        el.appendChild(badge);
+      }
+      const prefixo = el.getAttribute('data-cms-sync-href');
+      if (prefixo && !el.dataset.syncBound) {
+        el.dataset.syncBound = '1';
+        el.addEventListener('input', () => {
+          const link = el.closest('a');
+          if (!link) return;
+          const valor = el.textContent.trim();
+          if (prefixo === 'tel:') link.href = prefixo + valor.replace(/[^0-9+]/g, '');
+          else if (prefixo === 'https://wa.me/') link.href = prefixo + valor.replace(/[^0-9]/g, '');
+          else link.href = prefixo + valor;
+        });
+      }
+    });
+
+    document.querySelectorAll('[data-cms-img]').forEach(el => {
+      if (el.querySelector(':scope > .img-edit-btn')) return;
+      const key = el.getAttribute('data-cms-img');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'img-edit-btn';
+      btn.innerHTML = '<i data-lucide="upload" class="w-4 h-4"></i>';
+      btn.addEventListener('click', (e) => {
+        e.preventDefault(); e.stopPropagation();
+        const input = document.createElement('input');
+        input.type = 'file'; input.accept = 'image/*';
+        input.addEventListener('change', () => {
+          if (input.files[0]) uploadImagemPara(key, el, input.files[0]);
+        });
+        input.click();
+      });
+      el.appendChild(btn);
+      if (window.lucide) lucide.createIcons();
+    });
+  }
+
+  function desativarEdicao() {
+    editando = false;
+    document.body.classList.remove('editing');
+    toolbar.classList.add('hidden');
+    fabLabels.forEach(l => l.textContent = 'Editar Site');
+    document.querySelectorAll('[data-cms]').forEach(el => {
+      el.removeAttribute('contenteditable');
+      el.querySelectorAll(':scope > .cms-pencil').forEach(badge => badge.remove());
+    });
+    document.querySelectorAll('[data-cms-img]').forEach(el => {
+      el.querySelectorAll(':scope > .img-edit-btn').forEach(btn => btn.remove());
+    });
+  }
+
+  async function uploadImagemPara(chave, elemento, file) {
+    try {
+      const path = `site/${chave}-${Date.now()}-${file.name}`;
+      const { error: upErr } = await supabase.storage.from('materiais').upload(path, file);
+      if (upErr) throw upErr;
+      const { data } = supabase.storage.from('materiais').getPublicUrl(path);
+      const url = data.publicUrl;
+
+      elemento.style.backgroundImage = `url('${url}')`;
+      elemento.style.backgroundSize = 'cover';
+      elemento.style.backgroundPosition = 'center';
+      Array.from(elemento.children).forEach(child => { if (!child.classList.contains('img-edit-btn')) child.style.display = 'none'; });
+
+      const { error: saveErr } = await supabase.from('site_content').upsert({ chave, valor: url });
+      if (saveErr) throw saveErr;
+    } catch (err) {
+      alert('Erro ao carregar imagem: ' + err.message);
+    }
+  }
+
+  fabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById('mobile-menu')?.classList.add('hidden');
+      if (!logado) {
+        loginModal.classList.remove('hidden');
+        return;
+      }
+      editando ? desativarEdicao() : ativarEdicao();
+    });
+  });
+
+  document.getElementById('edit-login-password-toggle').addEventListener('click', () => {
+    const input = document.getElementById('edit-login-password');
+    const eye = document.getElementById('edit-login-password-eye');
+    const aVer = input.type === 'password';
+    input.type = aVer ? 'text' : 'password';
+    eye.innerHTML = aVer
+      ? '<path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.86 21.86 0 0 1 5.06-6.06M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 8 11 8a21.9 21.9 0 0 1-3.22 4.51M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>'
+      : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/>';
+  });
+
+  document.getElementById('edit-login-cancel').addEventListener('click', () => {
+    loginModal.classList.add('hidden');
+  });
+
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    loginError.classList.add('hidden');
+    const email = document.getElementById('edit-login-email').value;
+    const password = document.getElementById('edit-login-password').value;
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) {
+      loginError.textContent = 'Credenciais inválidas.';
+      loginError.classList.remove('hidden');
+      return;
+    }
+    logado = true;
+    document.getElementById('like-count').classList.remove('hidden');
+    loginModal.classList.add('hidden');
+    ativarEdicao();
+  });
+
+  corElectric.addEventListener('input', preVisualizarCores);
+  corEnergy.addEventListener('input', preVisualizarCores);
+  corNeon.addEventListener('input', preVisualizarCores);
+
+  fontSelect.addEventListener('change', () => {
+    document.documentElement.style.setProperty('--font-display', fontSelect.value);
+  });
+
+  saveBtn.addEventListener('click', async () => {
+    saveMsg.classList.add('hidden');
+    saveBtn.disabled = true; saveBtn.textContent = 'A guardar...';
+
+    const configPayload = {
+      id: 1,
+      cor_electric: corElectric.value,
+      cor_energy: corEnergy.value,
+      cor_neon: corNeon.value,
+      font_display: fontSelect.value
+    };
+
+    const textosMapa = {};
+    document.querySelectorAll('[data-cms]').forEach(el => {
+      const clone = el.cloneNode(true);
+      clone.querySelectorAll('.cms-pencil').forEach(b => b.remove());
+      textosMapa[el.getAttribute('data-cms')] = clone.innerText.trim();
+    });
+    const textos = Object.entries(textosMapa).map(([chave, valor]) => ({ chave, valor }));
+
+    const { error: errConfig } = await supabase.from('site_config').upsert(configPayload);
+    const { error: errTextos } = await supabase.from('site_content').upsert(textos);
+
+    saveBtn.disabled = false; saveBtn.textContent = 'Guardar alterações';
+    saveMsg.classList.remove('hidden');
+    if (errConfig || errTextos) {
+      saveMsg.textContent = 'Erro ao guardar: ' + (errConfig || errTextos).message;
+      saveMsg.className = 'text-xs text-red-400';
+    } else {
+      saveMsg.textContent = 'Guardado! As alterações já estão no ar.';
+      saveMsg.className = 'text-xs text-neon';
+    }
+  });
+
+  // Carrega valores atuais nos controlos do toolbar (para partir do estado guardado)
+  async function carregarControlosAtuais() {
+    const { data } = await supabase.from('site_config').select('*').limit(1).single();
+    if (!data) return;
+    if (data.cor_electric) corElectric.value = data.cor_electric;
+    if (data.cor_energy) corEnergy.value = data.cor_energy;
+    if (data.cor_neon) corNeon.value = data.cor_neon;
+    if (data.font_display) fontSelect.value = data.font_display;
+  }
+
+  checkSession();
+  carregarControlosAtuais();
+
+  /* ---------- Painel de detalhes do projeto (Saiba mais) ---------- */
+  const projetoModal = document.getElementById('projeto-modal');
+  const projetoModalImg = document.getElementById('projeto-modal-img');
+  const projetoModalTitulo = document.getElementById('projeto-modal-titulo');
+  const projetoModalDesc = document.getElementById('projeto-modal-desc');
+  const projetoModalFicheiros = document.getElementById('projeto-modal-ficheiros');
+  const projetoUploadWrap = document.getElementById('projeto-modal-upload-wrap');
+  const projetoUploadInput = document.getElementById('projeto-modal-upload-input');
+  const projetoUploadMsg = document.getElementById('projeto-modal-upload-msg');
+  let projetoAtual = null;
+
+  function fecharProjetoModal() {
+    projetoModal.classList.add('hidden');
+    projetoAtual = null;
+  }
+
+  async function carregarFicheirosProjeto(key) {
+    projetoModalFicheiros.innerHTML = '<p class="text-mute text-xs">A carregar...</p>';
+    try {
+      const { data, error } = await supabase
+        .from('materiais_publico')
+        .select('*')
+        .eq('destino', `projeto_${key}`)
+        .order('criado_em', { ascending: false });
+      if (error) throw error;
+      if (!data || !data.length) {
+        projetoModalFicheiros.innerHTML = '<p class="text-mute text-xs">Ainda não há ficheiros para este projeto.</p>';
+        return;
+      }
+      projetoModalFicheiros.innerHTML = '';
+      data.forEach(item => {
+        const pago = item.tipo === 'Pago';
+        const row = document.createElement('div');
+        row.className = 'projeto-ficheiro flex items-center justify-between gap-3';
+        row.innerHTML = pago
+          ? `<span class="truncate">${item.titulo} <span class="text-energy">· Pago${item.preco ? ' — ' + item.preco : ''}</span></span>
+             <a href="${item.link_pagamento || '#contato'}" target="_blank" rel="noopener" class="text-energy shrink-0"><i data-lucide="shopping-cart" class="w-4 h-4"></i></a>`
+          : `<span class="truncate">${item.titulo}</span>
+             <a href="${item.url}" target="_blank" rel="noopener" class="text-neon shrink-0"><i data-lucide="download" class="w-4 h-4"></i></a>`;
+        projetoModalFicheiros.appendChild(row);
+      });
+      if (window.lucide) lucide.createIcons();
+    } catch (err) {
+      projetoModalFicheiros.innerHTML = '<p class="text-mute text-xs">Não foi possível carregar os ficheiros.</p>';
+    }
+  }
+
+  function popularProjetoModal({ key, titulo, desc, imgStyle, extraElId }) {
+    projetoAtual = key;
+    projetoModalTitulo.textContent = titulo || '';
+    projetoModalDesc.textContent = desc || '';
+    projetoModalImg.style.cssText = imgStyle || '';
+
+    document.querySelectorAll('.projeto-extra').forEach(p => p.classList.add('hidden'));
+    if (extraElId) {
+      const extraEl = document.getElementById(extraElId);
+      if (extraEl) extraEl.classList.remove('hidden');
+    }
+
+    projetoUploadWrap.classList.toggle('hidden', !logado);
+    projetoUploadMsg.classList.add('hidden');
+    projetoUploadInput.value = '';
+
+    carregarFicheirosProjeto(key);
+    projetoModal.classList.remove('hidden');
+    if (window.lucide) lucide.createIcons();
+  }
+
+  function abrirProjetoModal(key, article) {
+    const tituloEl = article.querySelector(`[data-cms="proj_${key}_titulo"]`);
+    const descEl = article.querySelector(`[data-cms="proj_${key}_desc"]`);
+    const imgEl = article.querySelector(`[data-cms-img="proj_${key}_img"]`);
+    popularProjetoModal({
+      key,
+      titulo: tituloEl ? tituloEl.textContent.trim() : '',
+      desc: descEl ? descEl.textContent.trim() : '',
+      imgStyle: imgEl ? imgEl.style.cssText : '',
+      extraElId: `projeto-extra-${key}`
+    });
+  }
+
+  function abrirProjetoModalDinamico(article) {
+    const key = `custom_${article.dataset.projetoExtraId}`;
+    const imgStyle = article.dataset.imagem
+      ? `background-image:url('${article.dataset.imagem}');background-size:cover;background-position:center;`
+      : 'background:linear-gradient(135deg,#0A84FF33,#05050500),#0F1114;';
+    popularProjetoModal({
+      key,
+      titulo: article.dataset.titulo,
+      desc: article.dataset.descricao,
+      imgStyle
+    });
+  }
+
+  document.getElementById('projetos').addEventListener('click', (e) => {
+    const btn = e.target.closest('.projeto-saber-mais');
+    if (!btn) return;
+    const estaticoEl = btn.closest('[data-projeto-key]');
+    if (estaticoEl) { abrirProjetoModal(estaticoEl.dataset.projetoKey, estaticoEl); return; }
+    const dinamicoEl = btn.closest('[data-projeto-extra-id]');
+    if (dinamicoEl) abrirProjetoModalDinamico(dinamicoEl);
+  });
+
+  document.getElementById('projeto-modal-voltar').addEventListener('click', fecharProjetoModal);
+  document.getElementById('projeto-modal-backdrop').addEventListener('click', fecharProjetoModal);
+
+  projetoUploadInput.addEventListener('change', async () => {
+    if (!projetoUploadInput.files[0] || !projetoAtual) return;
+    const file = projetoUploadInput.files[0];
+    projetoUploadMsg.classList.remove('hidden');
+    projetoUploadMsg.textContent = 'A carregar...';
+    projetoUploadMsg.className = 'text-xs mt-2 text-mute';
+    try {
+      const path = `projetos/${projetoAtual}/${Date.now()}-${file.name}`;
+      const { error: uploadError } = await supabase.storage.from('materiais').upload(path, file);
+      if (uploadError) throw uploadError;
+      const { data: publicUrlData } = supabase.storage.from('materiais').getPublicUrl(path);
+      const { error: insertError } = await supabase.from('materiais').insert({
+        titulo: file.name,
+        categoria: 'Anexo do projeto',
+        tipo: 'Gratuito',
+        destino: `projeto_${projetoAtual}`,
+        url: publicUrlData.publicUrl
+      });
+      if (insertError) throw insertError;
+      projetoUploadMsg.textContent = 'Ficheiro carregado com sucesso!';
+      projetoUploadMsg.className = 'text-xs mt-2 text-neon';
+      projetoUploadInput.value = '';
+      carregarFicheirosProjeto(projetoAtual);
+    } catch (err) {
+      projetoUploadMsg.textContent = 'Erro: ' + err.message;
+      projetoUploadMsg.className = 'text-xs mt-2 text-red-400';
+    }
+  });
+</script>
+
+<!-- Barra de pesquisa do site -->
+<script>
+  const searchToggle = document.getElementById('search-toggle');
+  const searchInput = document.getElementById('search-input');
+  const searchResults = document.getElementById('search-results');
+
+  function fecharPesquisa() {
+    searchInput.classList.add('hidden');
+    searchResults.classList.add('hidden');
+    searchInput.value = '';
+  }
+
+  searchToggle.addEventListener('click', () => {
+    const aberto = !searchInput.classList.contains('hidden');
+    if (aberto) { fecharPesquisa(); return; }
+    searchInput.classList.remove('hidden');
+    searchInput.focus();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#search-toggle') && !e.target.closest('#search-input') && !e.target.closest('#search-results')) {
+      fecharPesquisa();
+    }
+  });
+
+  function normalizar(txt) {
+    return txt.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  searchInput.addEventListener('input', () => {
+    const termo = normalizar(searchInput.value.trim());
+    if (termo.length < 2) { searchResults.classList.add('hidden'); searchResults.innerHTML = ''; return; }
+
+    const secoes = document.querySelectorAll('section[id]');
+    const encontrados = [];
+    secoes.forEach(sec => {
+      const titulo = sec.querySelector('h2, h1');
+      const tituloTexto = titulo ? titulo.textContent.trim() : sec.id;
+      if (normalizar(sec.innerText).includes(termo)) {
+        encontrados.push({ id: sec.id, titulo: tituloTexto });
+      }
+    });
+
+    if (!encontrados.length) {
+      searchResults.innerHTML = '<div class="search-item">Sem resultados.</div>';
+    } else {
+      searchResults.innerHTML = encontrados.map(r =>
+        `<div class="search-item" data-target="${r.id}">${r.titulo}</div>`
+      ).join('');
+      searchResults.querySelectorAll('.search-item[data-target]').forEach(item => {
+        item.addEventListener('click', () => {
+          const alvo = document.getElementById(item.dataset.target);
+          if (alvo) {
+            alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            alvo.style.transition = 'box-shadow .3s ease';
+            alvo.style.boxShadow = 'inset 0 0 0 2px rgba(0,229,255,.5)';
+            setTimeout(() => { alvo.style.boxShadow = 'none'; }, 1500);
+          }
+          fecharPesquisa();
+        });
+      });
+    }
+    searchResults.classList.remove('hidden');
+  });
+
+  searchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') fecharPesquisa();
+  });
+</script>
+</body>
+</html>
