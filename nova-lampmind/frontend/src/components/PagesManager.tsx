@@ -5,6 +5,7 @@ export function PagesManager() {
   const [pages, setPages] = useState<PageRecord[]>([]);
   const [selected, setSelected] = useState<PageRecord | null>(null);
   const [versions, setVersions] = useState<PageVersion[]>([]);
+  const [inspectedVersion, setInspectedVersion] = useState<PageVersion | null>(null);
   const [title, setTitle] = useState('');
   const [text, setText] = useState('');
   const [slug, setSlug] = useState('');
@@ -25,7 +26,7 @@ export function PagesManager() {
   }, []);
   async function choose(page: PageRecord) {
     if (dirty && !window.confirm('Existem alterações por guardar. Abandoná-las?')) return;
-    setSelected(page); setDirty(false); setTitle(page.title);
+    setSelected(page); setInspectedVersion(null); setDirty(false); setTitle(page.title);
     setText(typeof page.content.body === 'string' ? page.content.body : '');
     setVersions(await getPageVersions(page.id));
     setMessage('');
@@ -74,7 +75,13 @@ export function PagesManager() {
         }}>Publicar página</button>
       </div>
       <h4>Versões anteriores</h4>
-      <ul>{versions.map(v => <li key={v.id}>{new Date(v.created_at).toLocaleString('pt-PT')}</li>)}</ul>
+      <ul>{versions.map(v => <li key={v.id}><button type="button" disabled={busy} onClick={() => setInspectedVersion(v)}>Consultar versão de {new Date(v.created_at).toLocaleString('pt-PT')}</button></li>)}</ul>
+      {inspectedVersion && <aside aria-label="Versão histórica" className="lm-version">
+        <h4>Versão de {new Date(inspectedVersion.created_at).toLocaleString('pt-PT')}</h4>
+        <p>Consulta apenas. A versão actual não será modificada.</p>
+        <pre>{JSON.stringify(inspectedVersion.snapshot, null, 2)}</pre>
+        <button type="button" onClick={() => setInspectedVersion(null)}>Fechar histórico</button>
+      </aside>}
     </div>}
     <p role="status">{message}</p>
   </section>;
