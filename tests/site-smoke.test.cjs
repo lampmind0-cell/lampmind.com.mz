@@ -43,7 +43,7 @@ function adminNavigationHarness() {
   }};
   const ui = { adminDemoOpen: false, page: 'home' };
   const window = { scrollTo() {} };
-  const sandbox = { location, history, ui, window, adminIds: ['overview', 'products'], render() {}, notice() {} };
+  const sandbox = { location, history, ui, window, adminIds: ['overview', 'products'], render() {}, notice() {}, lmStoreCatalog() { return []; } };
   vm.runInNewContext(html.slice(start, end), sandbox);
   return { location, ui, window, go: sandbox.go };
 }
@@ -98,19 +98,33 @@ test('scripts de módulo do painel legado passam verificação de sintaxe', () =
   }
 });
 
-test('Biblioteca integra os cinco PDF gratuitos já publicados no Supabase',()=>{
+function unifiedCatalogueHarness(){
  const start=html.indexOf('const lmFreeBooks='); const end=html.indexOf('function academy()',start);
  assert.ok(start>=0&&end>start);
- const context={esc:s=>String(s),icon:()=>''};
+ const context={icon:()=>'',db:{products:[{id:1,name:'Manual Prático de IA',category:'E-books',price:499,active:true},{id:2,name:'Curso de Arduino',category:'Cursos',price:1999,active:true},{id:3,name:'Simulador Eléctrico',category:'Simuladores',price:1299,active:true},{id:7,name:'Produto desactivado',category:'Aplicações',price:99,active:false}]}};
  vm.runInNewContext(html.slice(start,end),context);
- const result=context.library();
- assert.equal((result.match(/Abrir e-book gratuito/g)||[]).length,5);
- assert.equal((result.match(/0 MZN/g)||[]).length,5);
- const links=[...result.matchAll(/href="(https:\/\/[^\"]+\.pdf)"/g)].map(m=>m[1]);
- assert.equal(new Set(links).size,5);
- for(const url of links)assert.match(url,/^https:\/\/fggxyjgwuybzagzzniwx\.supabase\.co\/storage\/v1\/object\/public\/materiais\/[A-Za-z0-9_.-]+\.pdf$/);
- assert.match(html,/\['library','Biblioteca gratuita','graduation'\]/);
- assert.match(html,/data-lm59="library"/);
+ const qStart=html.indexOf('function normalizeCatalogueText('),qEnd=html.indexOf('const priceLabel=',qStart);
+ vm.runInNewContext(html.slice(qStart,qEnd),context);
+ return context;
+}
+test('a Loja única inclui cinco PDF gratuitos e produtos comerciais sem duplicação',()=>{
+ const context=unifiedCatalogueHarness(),items=context.lmStoreCatalog();
+ const free=items.filter(x=>x.priceType==='free');
+ assert.equal(free.length,5);
+ assert.equal(new Set(items.map(x=>x.id)).size,items.length);
+ assert.equal(items.filter(x=>x.priceType==='paid').length,3);
+ assert.equal(items.filter(x=>x.priceType==='quote').length,1);
+ assert.ok(!items.some(x=>x.name==='Produto desactivado'));
+ for(const book of free)assert.match(book.url,/^https:\/\/fggxyjgwuybzagzzniwx\.supabase\.co\/storage\/v1\/object\/public\/materiais\/[A-Za-z0-9_.-]+\.pdf$/);
+ assert.doesNotMatch(html,/\['library','Biblioteca gratuita','graduation'\]/);
+ assert.match(html,/id="lm59-filter-price"/);
+});
+test('pesquisa da Loja combina categoria, preço e texto sem distinguir acentos',()=>{
+ const context=unifiedCatalogueHarness(),items=context.lmStoreCatalog();
+ assert.equal(context.filterCatalogue(items,{query:'',category:'Todos',price:'free'}).length,5);
+ assert.equal(context.filterCatalogue(items,{query:'',category:'E-books',price:'all'}).length,6);
+ assert.equal(context.filterCatalogue(items,{query:'electricos',category:'E-books',price:'free'}).length,1);
+ assert.equal(context.filterCatalogue(items,{query:'inexistente',category:'Todos',price:'all'}).length,0);
 });
 test('aprovação de parceiros não adiciona nem publica produtos',()=>{
  const approval=html.match(/case 'approvePartner':([\s\S]*?)case 'rejectPartner':/)[1];
