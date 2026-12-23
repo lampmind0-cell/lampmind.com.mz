@@ -1,0 +1,7 @@
+# Adaptador RIHA — contrato de teste
+
+Implementação independente de fornecedores, no backend LampMind, com exemplos inspirados na documentação oficial https://riha.co.mz/docs, consultada em 23/12/2026. Nenhum pedido de rede é feito: apenas transporte HTTP simulado e chaves de teste fictícias. Chaves live são recusadas. Não está ligado a rotas públicas.
+
+O contrato suporta criar uma sessão com valor inteiro em centavos de metical, referência única e chave idempotente; valida o domínio de checkout devolvido pelo fornecedor; verifica HMAC e validade temporal de notificações; exige consulta da sessão e respectivo pagamento para confirmar valor, referência, modo e estado; conserva a diferença entre custo e líquido. O redireccionamento do comprador nunca confirma uma compra sozinho. Testes abrangem adulteração, modo live inesperado, montante divergente, pagamento incompleto e URL inválida.
+
+Antes de ligar a um sandbox real: confirmar a elegibilidade e o intermediário financeiro do fornecedor; aprovar conta, obter credenciais de teste no gestor de segredos, verificar domínio de callback, integrar persistência transaccional dos eventos e pedidos, testar duplicados e falhas na aplicação completa e reconciliação. Não reutilizar a chave de teste em produção. A API de levantamento da RIHA diz respeito à conta bancária verificada do comerciante (https://riha.co.mz/docs/levantamentos), não a pagamentos arbitrários de afiliados. A primeira fase reserva comissões em carteira contabilística, paga manualmente mediante validação e nunca movimenta valores simulados.
