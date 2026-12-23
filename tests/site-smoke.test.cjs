@@ -28,3 +28,44 @@ test('scripts JavaScript incorporados compilam sem erros de sintaxe', () => {
 test('o verificador detecta JavaScript inválido', () => {
   assert.throws(() => validateInlineScripts('<script>const = ;</script>'), SyntaxError);
 });
+
+// Exercita as transições de navegação sem ligar a contas reais ou à base de dados.
+function adminNavigationHarness() {
+  const start = html.indexOf('function lmSetAdminRoute(');
+  const end = html.indexOf('function download(', start);
+  assert.ok(start >= 0 && end > start, 'Funções de navegação administrativa em falta');
+  const location = { hash: '', pathname: '/', search: '?lang=pt' };
+  const state = { keep: true };
+  const history = { state, replaceState(nextState, _, url) {
+    assert.equal(nextState, state);
+    location.hash = url.startsWith('#') ? url : '';
+    if (!url.startsWith('#')) assert.equal(url, '/?lang=pt');
+  }};
+  const ui = { adminDemoOpen: false, page: 'home' };
+  const window = { scrollTo() {} };
+  const sandbox = { location, history, ui, window, adminIds: ['overview', 'products'], render() {}, notice() {} };
+  vm.runInNewContext(html.slice(start, end), sandbox);
+  return { location, ui, window, go: sandbox.go };
+}
+test('sessão administrativa mantém #admin na entrada e navegação interna', () => {
+  const { location, ui, window, go } = adminNavigationHarness();
+  assert.equal(window.lmOpenAuthenticatedAdmin('partner'), false);
+  assert.equal(location.hash, '');
+  assert.equal(window.lmOpenAuthenticatedAdmin('admin'), true);
+  assert.equal(location.hash, '#admin');
+  go('products');
+  assert.equal(ui.admin, 'products');
+  assert.equal(location.hash, '#admin');
+  go('home');
+  assert.equal(location.hash, '');
+});
+test('terminar sessão remove #admin e fecha o painel', () => {
+  const { location, ui, window, go } = adminNavigationHarness();
+  window.lmOpenAuthenticatedAdmin('admin');
+  window.lmCloseAdmin();
+  assert.equal(location.hash, '');
+  assert.equal(ui.adminDemoOpen, false);
+  assert.equal(ui.page, 'admin-login');
+  go('products');
+  assert.equal(ui.page, 'admin-login');
+});
