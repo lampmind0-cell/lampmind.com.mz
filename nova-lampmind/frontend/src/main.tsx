@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { VisualEditor, type SiteSettings } from './components/VisualEditor';
 import { AdminLogin } from './components/AdminLogin';
+import { PagesManager } from './components/PagesManager';
 import { supabase } from './lib/supabase';
 import './style.css';
 
@@ -42,6 +43,7 @@ function App() {
       authorized ? <>
         <button type="button" onClick={() => void signOut()}>Terminar sessão</button>
         <VisualEditor onPreview={setPreview} />
+        <PagesManager />
         {preview && <section className="preview" style={{borderColor:preview.accentColor}}>
           <h2>Pré-visualização</h2>
           {preview.logoUrl && <img src={preview.logoUrl} alt="Logótipo pré-visualizado" width="70" />}
