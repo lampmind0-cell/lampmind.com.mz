@@ -1404,11 +1404,16 @@ Equipa LampMind`;
     }
   });
 
+  // Conteúdo de candidaturas é fornecido por terceiros; nunca interpretar como HTML.
+  function lmEscapeCandidateHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  }
+
   async function carregarCandidaturas() {
     const lista = document.getElementById('candidaturas-lista');
     lista.innerHTML = '<p class="text-gray-500">A carregar...</p>';
     const { data, error } = await supabase.from('candidaturas').select('*').order('criado_em', { ascending: false });
-    if (error) { lista.innerHTML = '<p class="text-red-400">Erro ao carregar: ' + error.message + '</p>'; return; }
+    if (error) { lista.innerHTML = '<p class="text-red-400">Erro ao carregar: ' + lmEscapeCandidateHtml(error.message) + '</p>'; return; }
     if (!data.length) { lista.innerHTML = '<p class="text-gray-500">Ainda não há candidaturas.</p>'; return; }
 
     lista.innerHTML = '';
@@ -1418,19 +1423,19 @@ Equipa LampMind`;
       row.innerHTML = `
         <div class="flex items-start justify-between gap-3">
           <div>
-            <p class="font-medium">${item.nome} <span class="text-gray-500 font-normal">· ${item.email}</span></p>
-            ${item.telefone ? `<p class="text-gray-500 text-xs mt-1">${item.telefone}</p>` : ''}
+            <p class="font-medium">${lmEscapeCandidateHtml(item.nome)} <span class="text-gray-500 font-normal">· ${lmEscapeCandidateHtml(item.email)}</span></p>
+            ${item.telefone ? `<p class="text-gray-500 text-xs mt-1">${lmEscapeCandidateHtml(item.telefone)}</p>` : ''}
           </div>
-          <button data-id="${item.id}" class="del-cand-btn btn-danger rounded-lg px-3 py-1.5 text-xs shrink-0">Remover</button>
+          <button data-id="${lmEscapeCandidateHtml(item.id)}" class="del-cand-btn btn-danger rounded-lg px-3 py-1.5 text-xs shrink-0">Remover</button>
         </div>
         <div class="grid sm:grid-cols-2 gap-2 mt-3 text-xs text-gray-400">
-          <p><span class="text-gray-500">Área:</span> ${item.area_atuacao || '—'}</p>
-          <p><span class="text-gray-500">Nível académico:</span> ${item.nivel_academico || '—'}</p>
-          <p><span class="text-gray-500">Estudo:</span> ${item.area_estudo || '—'}</p>
-          <p><span class="text-gray-500">Como conheceu:</span> ${item.como_conheceu || '—'}</p>
+          <p><span class="text-gray-500">Área:</span> ${lmEscapeCandidateHtml(item.area_atuacao || '—')}</p>
+          <p><span class="text-gray-500">Nível académico:</span> ${lmEscapeCandidateHtml(item.nivel_academico || '—')}</p>
+          <p><span class="text-gray-500">Estudo:</span> ${lmEscapeCandidateHtml(item.area_estudo || '—')}</p>
+          <p><span class="text-gray-500">Como conheceu:</span> ${lmEscapeCandidateHtml(item.como_conheceu || '—')}</p>
         </div>
-        ${item.motivacao ? `<p class="text-xs text-gray-400 mt-3"><span class="text-gray-500">Motivação:</span> ${item.motivacao}</p>` : ''}
-        <button data-id="${item.id}" data-nome="${item.nome}" data-email="${item.email}" class="responder-cand-btn mt-3 rounded-lg px-3 py-1.5 text-xs border border-white/10 hover:border-white/30">Responder por email</button>
+        ${item.motivacao ? `<p class="text-xs text-gray-400 mt-3"><span class="text-gray-500">Motivação:</span> ${lmEscapeCandidateHtml(item.motivacao)}</p>` : ''}
+        <button data-id="${lmEscapeCandidateHtml(item.id)}" data-nome="${lmEscapeCandidateHtml(item.nome)}" data-email="${lmEscapeCandidateHtml(item.email)}" class="responder-cand-btn mt-3 rounded-lg px-3 py-1.5 text-xs border border-white/10 hover:border-white/30">Responder por email</button>
       `;
       lista.appendChild(row);
     });

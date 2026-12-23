@@ -69,3 +69,31 @@ test('terminar sessão remove #admin e fecha o painel', () => {
   go('products');
   assert.equal(ui.page, 'admin-login');
 });
+
+const legacyAdmin = fs.readFileSync('admin-legacy.html','utf8');
+test('valores de candidaturas são tratados como texto no painel legado', () => {
+  const start = legacyAdmin.indexOf('function lmEscapeCandidateHtml(');
+  const end = legacyAdmin.indexOf('async function carregarCandidaturas()', start);
+  assert.ok(start >= 0 && end > start);
+  const scope = {};
+  vm.runInNewContext(legacyAdmin.slice(start,end), scope);
+  assert.equal(scope.lmEscapeCandidateHtml(`A & B <foto> "nome" 'email'`),'A &amp; B &lt;foto&gt; &quot;nome&quot; &#39;email&#39;');
+  assert.equal(scope.lmEscapeCandidateHtml(null),'');
+  const rowEnd = legacyAdmin.indexOf("document.querySelectorAll('.responder-cand-btn')",end);
+  const render = legacyAdmin.slice(end,rowEnd);
+  assert.doesNotMatch(render,/\$\{item\.[a-z_]+(?:\s*\|\|[^}]+)?\}/);
+  for (const field of ['nome','email','telefone','id','motivacao','area_atuacao','nivel_academico','area_estudo','como_conheceu']) {
+    assert.ok(render.includes(`lmEscapeCandidateHtml(item.${field}`),`Campo não escapado: ${field}`);
+  }
+  assert.ok(render.includes('lmEscapeCandidateHtml(error.message)'));
+});
+test('scripts de módulo do painel legado passam verificação de sintaxe', () => {
+  const { spawnSync } = require('node:child_process');
+  const modules = [...legacyAdmin.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)]
+    .filter(([,attrs]) => /\btype\s*=\s*["']module["']/i.test(attrs) && !/\bsrc\s*=/i.test(attrs));
+  assert.ok(modules.length > 0);
+  for (const [, , code] of modules) {
+    const check = spawnSync(process.execPath, ['--input-type=module','--check'], {input:code,encoding:'utf8'});
+    assert.equal(check.status, 0, check.stderr || 'Falha na verificação de sintaxe');
+  }
+});
