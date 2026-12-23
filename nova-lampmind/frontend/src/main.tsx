@@ -36,8 +36,8 @@ function App() {
   }
 
   return <main>
-    <header><h1>LampMind · Editor de desenvolvimento</h1>
-      <p>Ambiente isolado, sem publicação automática.</p></header>
+    <header className="brand-header"><img className="brand-logo" src="/brand/lampmind-vector.svg" alt="LampMind — Inteligência para criar o futuro" /><div><h1>LampMind · Editor de desenvolvimento</h1>
+      <p>Ambiente isolado, sem publicação automática.</p></div></header>
     {checking ? <p role="status">A verificar sessão…</p> :
       authorized ? <>
         <button type="button" onClick={() => void signOut()}>Terminar sessão</button>
