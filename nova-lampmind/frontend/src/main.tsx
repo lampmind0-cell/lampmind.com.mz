@@ -26,6 +26,12 @@ function App() {
     void check();
     const subscription = supabase?.auth.onAuthStateChange((_event, session) => {
       if (!session) { setAuthorized(false); setPreview(null); }
+      else if (_event === 'SIGNED_IN' || _event === 'USER_UPDATED') {
+        // Revalidar a autorização após troca de conta ou actualização de sessão.
+        void supabase?.rpc('lm_nova_is_admin').then(({ data, error }) => {
+          if (active) setAuthorized(!error && data === true);
+        });
+      }
     });
     return () => { active = false; subscription?.data.subscription.unsubscribe(); };
   }, []);
