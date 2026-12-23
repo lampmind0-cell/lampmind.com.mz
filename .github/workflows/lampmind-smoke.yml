@@ -1,0 +1,15 @@
+name: LampMind - verificacoes basicas
+on:
+  push:
+    branches: [develop/lampmind-nova-2026-12-23]
+  pull_request:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verificar estrutura e integracoes
+        run: node --test tests/site-smoke.test.cjs
