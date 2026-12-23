@@ -44,7 +44,17 @@
     <a href="index.html" class="inline-flex items-center gap-2 text-xs text-gray-400 hover:text-white transition mb-5">← Voltar ao site</a>
     <p class="font-display text-xl mb-1">Entrar</p>
     <p class="text-sm text-gray-400 mb-6">Acesso restrito à equipa LampMind.</p>
-    <div class="rounded-xl p-4 mb-5" style="background:#10243a;border:1px solid #276391"><p class="font-display text-base mb-2">Primeira configuração da administração</p><p class="text-sm text-gray-300 mb-3">Cria primeiro a tua conta em <a href="/auth.html" class="underline text-cyan-300">Conta LampMind</a>. Depois inicia sessão aqui e introduz o código de activação único para te tornares administrador.</p><label for="bootstrap-code" class="text-xs text-gray-300">Código de activação (apenas na primeira utilização)</label><input id="bootstrap-code" type="password" autocomplete="off" placeholder="Código único de activação" class="w-full rounded-lg px-4 py-3 text-sm mt-2"><button type="button" id="bootstrap-claim" class="btn rounded-lg px-4 py-3 text-sm mt-3">Activar primeira conta administrativa</button><p id="bootstrap-message" class="text-xs mt-3 text-gray-300" role="status"></p></div>
+    <div class="rounded-xl p-4 mb-5" style="background:#10243a;border:1px solid #276391">
+      <p class="font-display text-base mb-2">Activar administração LampMind</p>
+      <p class="text-sm text-gray-300 mb-3">Preenche o email, a palavra-passe e a chave abaixo. Se ainda não tens conta, escolhe <strong>Criar conta e activar</strong>. Se já tens conta, escolhe <strong>Entrar e activar</strong>.</p>
+      <label for="bootstrap-code" class="text-xs text-gray-300">Chave de activação (utilização única)</label>
+      <input id="bootstrap-code" type="password" autocomplete="off" placeholder="Cola a chave de activação" class="w-full rounded-lg px-4 py-3 text-sm mt-2">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">
+        <button type="button" id="bootstrap-register" class="btn rounded-lg px-3 py-3 text-sm">Criar conta e activar</button>
+        <button type="button" id="bootstrap-claim" class="rounded-lg px-3 py-3 text-sm border border-cyan-500 text-cyan-200">Entrar e activar</button>
+      </div>
+      <p id="bootstrap-message" class="text-xs mt-3 text-gray-300" role="status" aria-live="polite"></p>
+    </div>
     <form id="login-form" class="space-y-4">
       <input required type="email" id="login-email" placeholder="Email" class="w-full rounded-lg px-4 py-3 text-sm">
       <div class="relative">
@@ -757,19 +767,37 @@
       : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/>';
   });
 
-  document.getElementById('bootstrap-claim').addEventListener('click',async()=>{
+  async function activarPrimeiroAdmin(criarConta){
     const code=document.getElementById('bootstrap-code').value.trim();
+    const email=document.getElementById('login-email').value.trim();
+    const password=document.getElementById('login-password').value;
     const out=document.getElementById('bootstrap-message');
-    if(!code){out.textContent='Introduz o código de activação único.';return;}
-    const {data:{user}}=await supabase.auth.getUser();
-    if(!user){out.textContent='Primeiro inicia sessão com a tua conta LampMind neste painel.';return;}
-    const {error}=await supabase.rpc('lampmind_claim_first_admin',{bootstrap_token:code});
-    if(error){out.textContent='Não foi possível activar: '+error.message;return;}
-    document.getElementById('bootstrap-code').value='';
-    await supabase.auth.refreshSession();
-    out.textContent='Administração activada. A verificar acesso…';
-    await checkSession();
-  });
+    const btn=document.getElementById(criarConta?'bootstrap-register':'bootstrap-claim');
+    if(!email||!password||!code){out.textContent='Preenche os três campos: email, palavra-passe e chave de activação.';return;}
+    if(password.length<6){out.textContent='A palavra-passe deve ter pelo menos 6 caracteres.';return;}
+    btn.disabled=true;out.textContent='A verificar a conta…';
+    try{
+      if(criarConta){
+        const {data,error}=await supabase.auth.signUp({email,password});
+        if(error)throw error;
+        if(!data.session){out.textContent='Conta criada. Confirma o email através da mensagem enviada e depois usa «Entrar e activar» com os mesmos dados.';return;}
+      }else{
+        const {error}=await supabase.auth.signInWithPassword({email,password});
+        if(error)throw error;
+      }
+      const {data:{user},error:userError}=await supabase.auth.getUser();
+      if(userError||!user)throw new Error('Não foi possível confirmar a sessão.');
+      const {error}=await supabase.rpc('lampmind_claim_first_admin',{bootstrap_token:code});
+      if(error)throw error;
+      await supabase.auth.refreshSession();
+      document.getElementById('bootstrap-code').value='';
+      out.textContent='Conta administrativa activada com sucesso.';
+      await checkSession();
+    }catch(e){out.textContent='Não foi possível activar: '+(e.message||'Erro inesperado')+' Se já tens conta, utiliza «Entrar e activar».';}
+    finally{btn.disabled=false;}
+  }
+  document.getElementById('bootstrap-register').addEventListener('click',()=>activarPrimeiroAdmin(true));
+  document.getElementById('bootstrap-claim').addEventListener('click',()=>activarPrimeiroAdmin(false));
 
   /* ---------- Sessão ---------- */
   async function checkSession() {
