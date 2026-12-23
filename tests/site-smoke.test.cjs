@@ -131,3 +131,22 @@ test('aprovação de parceiros não adiciona nem publica produtos',()=>{
  assert.match(approval,/status='Aprovado'/);
  assert.doesNotMatch(approval,/db\.products|active:true|publish/i);
 });
+
+test('Loja não apresenta cadastro fictício, avaliações inventadas ou compra indisponível como real',()=>{
+ const start=html.indexOf("const KEY='lampmind_store_local_favorites_v1'");const end=html.indexOf('</script>',start);
+ assert.ok(start>=0&&end>start);const store=html.slice(start,end);
+ assert.doesNotMatch(store,/lm59-auth|lm59-review|Publicar comentário de teste|Sessão de teste|Imagem de capa provisória|Pré-visualização · interacções locais/);
+ assert.match(store,/Ainda não disponível para compra/);
+ assert.match(store,/Ainda não existem avaliações verificadas/);
+ assert.match(store,/id="lm59-filter-theme"/);
+ assert.match(store,/aria-modal/);
+ assert.match(store,/closeStore\(\)/);
+});
+test('programas comerciais explicam critérios sem recolher dados pessoais antes da activação',()=>{
+ const start=html.indexOf('function partnersPublic()'),end=html.indexOf('function account()',start);
+ const programmePages=html.slice(start,end);
+ assert.doesNotMatch(programmePages,/partnerForm|affiliateForm|Enviar candidatura|Submeter candidatura/);
+ assert.match(programmePages,/Candidaturas em preparação/);
+ assert.match(programmePages,/não concede direito de publicar produtos/);
+ assert.match(programmePages,/Não existe comissão activa para os e-books gratuitos/);
+});
