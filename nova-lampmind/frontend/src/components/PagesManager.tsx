@@ -24,6 +24,7 @@ export function PagesManager() {
     return () => { alive = false; };
   }, []);
   async function choose(page: PageRecord) {
+    if (dirty && !window.confirm('Existem alterações por guardar. Abandoná-las?')) return;
     setSelected(page); setDirty(false); setTitle(page.title);
     setText(typeof page.content.body === 'string' ? page.content.body : '');
     setVersions(await getPageVersions(page.id));
@@ -45,7 +46,7 @@ export function PagesManager() {
     <p>Gestão de conteúdos com rascunhos e histórico. Não substitui a interface 5.5.</p>
     <form onSubmit={e => { e.preventDefault(); void action(async () => {
       const page = await createDraft(slug, newTitle);
-      setSlug(''); setNewTitle(''); await choose(page); setMessage('Rascunho criado.');
+      setSlug(''); setNewTitle(''); setDirty(false); await choose(page); setMessage('Rascunho criado.');
     }); }}>
       <label>Identificador da nova página<input value={slug} pattern="[a-z0-9-]+" required onChange={e => setSlug(e.target.value)} placeholder="sobre-nos" /></label>
       <label>Título da nova página<input value={newTitle} required onChange={e => setNewTitle(e.target.value)} /></label>
