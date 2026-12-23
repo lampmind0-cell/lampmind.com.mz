@@ -10,6 +10,7 @@ export function PagesManager() {
   const [slug, setSlug] = useState('');
   const [newTitle, setNewTitle] = useState('');
   const [busy, setBusy] = useState(false);
+  const [dirty, setDirty] = useState(false);
   const [message, setMessage] = useState('');
   async function refresh() {
     const items = await listAdminPages();
@@ -23,14 +24,19 @@ export function PagesManager() {
     return () => { alive = false; };
   }, []);
   async function choose(page: PageRecord) {
-    setSelected(page); setTitle(page.title);
+    setSelected(page); setDirty(false); setTitle(page.title);
     setText(typeof page.content.body === 'string' ? page.content.body : '');
     setVersions(await getPageVersions(page.id));
     setMessage('');
   }
   async function action(run: () => Promise<void>) {
     setBusy(true); setMessage('');
-    try { await run(); await refresh(); }
+    try { await run(); const items = await refresh();
+      if (selected) {
+        const updated = items.find(item => item.id === selected.id);
+        if (updated) { setSelected(updated); setVersions(await getPageVersions(updated.id)); }
+      }
+    }
     catch (e) { setMessage(e instanceof Error ? e.message : 'Erro inesperado.'); }
     finally { setBusy(false); }
   }
@@ -52,14 +58,16 @@ export function PagesManager() {
       </li>)}</ul>}
     {selected && <div>
       <h3>Editar: {selected.slug}</h3>
-      <label>Título<input value={title} onChange={e => setTitle(e.target.value)} /></label>
-      <label>Conteúdo<textarea rows={6} value={text} onChange={e => setText(e.target.value)} /></label>
+      <label>Título<input value={title} onChange={e => {setTitle(e.target.value); setDirty(true);}} /></label>
+      <label>Conteúdo<textarea rows={6} value={text} onChange={e => {setText(e.target.value); setDirty(true);}} /></label>
       <div className="lm-editor__actions">
         <button type="button" disabled={busy} onClick={() => void action(async () => {
           await saveDraft(selected.id, title, {...selected.content, body: text});
+          setDirty(false);
           setMessage('Rascunho guardado. Ainda não publicado.');
         })}>Guardar rascunho</button>
         <button type="button" disabled={busy} onClick={() => {
+          if (dirty) { setMessage('Guarda primeiro as alterações do rascunho antes de publicar.'); return; }
           if (!window.confirm('Publicar esta página? A alteração ficará visível aos visitantes.')) return;
           void action(async () => { await publishPage(selected.id); setMessage('Página publicada.'); });
         }}>Publicar página</button>
