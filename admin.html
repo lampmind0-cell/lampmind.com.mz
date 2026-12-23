@@ -44,6 +44,7 @@
     <a href="index.html" class="inline-flex items-center gap-2 text-xs text-gray-400 hover:text-white transition mb-5">← Voltar ao site</a>
     <p class="font-display text-xl mb-1">Entrar</p>
     <p class="text-sm text-gray-400 mb-6">Acesso restrito à equipa LampMind.</p>
+    <div class="rounded-xl p-4 mb-5" style="background:#10243a;border:1px solid #276391"><p class="font-display text-base mb-2">Primeira configuração da administração</p><p class="text-sm text-gray-300 mb-3">Cria primeiro a tua conta em <a href="/auth.html" class="underline text-cyan-300">Conta LampMind</a>. Depois inicia sessão aqui e introduz o código de activação único para te tornares administrador.</p><label for="bootstrap-code" class="text-xs text-gray-300">Código de activação (apenas na primeira utilização)</label><input id="bootstrap-code" type="password" autocomplete="off" placeholder="Código único de activação" class="w-full rounded-lg px-4 py-3 text-sm mt-2"><button type="button" id="bootstrap-claim" class="btn rounded-lg px-4 py-3 text-sm mt-3">Activar primeira conta administrativa</button><p id="bootstrap-message" class="text-xs mt-3 text-gray-300" role="status"></p></div>
     <form id="login-form" class="space-y-4">
       <input required type="email" id="login-email" placeholder="Email" class="w-full rounded-lg px-4 py-3 text-sm">
       <div class="relative">
@@ -754,6 +755,20 @@
     eye.innerHTML = aVer
       ? '<path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.86 21.86 0 0 1 5.06-6.06M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 8 11 8a21.9 21.9 0 0 1-3.22 4.51M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>'
       : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/>';
+  });
+
+  document.getElementById('bootstrap-claim').addEventListener('click',async()=>{
+    const code=document.getElementById('bootstrap-code').value.trim();
+    const out=document.getElementById('bootstrap-message');
+    if(!code){out.textContent='Introduz o código de activação único.';return;}
+    const {data:{user}}=await supabase.auth.getUser();
+    if(!user){out.textContent='Primeiro inicia sessão com a tua conta LampMind neste painel.';return;}
+    const {error}=await supabase.rpc('lampmind_claim_first_admin',{bootstrap_token:code});
+    if(error){out.textContent='Não foi possível activar: '+error.message;return;}
+    document.getElementById('bootstrap-code').value='';
+    await supabase.auth.refreshSession();
+    out.textContent='Administração activada. A verificar acesso…';
+    await checkSession();
   });
 
   /* ---------- Sessão ---------- */
