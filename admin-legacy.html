@@ -9,13 +9,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-  :root{ --bg:#050505; --card:#0F1114; --hair:rgba(255,255,255,.08); --electric:#0A84FF; --energy:#FFC107; --neon:#00E5FF; }
-  html,body{ background:var(--bg); color:#F4F5F7; font-family:'Inter',sans-serif; min-height:100vh; }
+  :root{ --bg:#f4f8fd; --card:#ffffff; --hair:rgba(23,58,88,.13); --electric:#145da0; --energy:#FFC107; --neon:#287bc5; }
+  html,body{ background:var(--bg); color:#173a58; font-family:'Inter',sans-serif; min-height:100vh; }
   .font-display{ font-family:'Space Grotesk',sans-serif; }
-  input,textarea,select{ background:var(--card); border:1px solid var(--hair); color:#F4F5F7; }
+  input,textarea,select{ background:var(--card); border:1px solid var(--hair); color:#173a58; }
   input:focus,textarea:focus,select:focus{ outline:2px solid var(--neon); outline-offset:1px; }
   input[type="color"]{ padding:4px; height:44px; cursor:pointer; }
-  .btn{ background:linear-gradient(100deg,var(--electric),#1c66ff); font-weight:600; transition:transform .3s ease; }
+  .btn{ background:linear-gradient(100deg,var(--electric),#1767aa); font-weight:600; transition:transform .3s ease; }
   .btn:hover{ transform:translateY(-2px); }
   .btn-danger{ background:#3a1414; color:#ff8b8b; }
   .card{ background:var(--card); border:1px solid var(--hair); }
@@ -27,8 +27,8 @@
   .cons-msg-ia-label{ font-size:11px; font-weight:600; opacity:.6; margin-bottom:4px; }
   .cons-msg-erro{ background:rgba(220,38,38,0.12); border:1px solid rgba(220,38,38,0.35); color:#fca5a5; }
   .cons-msg-meta{ font-size:11px; color:#6b7280; align-self:center; }
-  .tab{ color:#8A93A3; border-bottom:2px solid transparent; padding-bottom:10px; cursor:pointer; }
-  .tab.active{ color:#F4F5F7; border-color:var(--electric); }
+  .tab{ color:#486984; border-bottom:2px solid transparent; padding-bottom:10px; cursor:pointer; }
+  .tab.active{ color:#173a58; border-color:var(--electric); }
 
   /* LampMind 7.0 — apenas o ecrã de credenciais; o painel mantém o tema original. */
   body:has(#login-box:not(.hidden)){background:#f4f8fd;color:#173c60;}
@@ -47,6 +47,10 @@
   #login-box #bootstrap-claim{border:1px solid #a8c9e8;color:#1766ad;background:white;}
   #login-box #bootstrap-message,#login-box #recover-message{color:#506d89;}
   @media(max-width:600px){#login-box{padding:23px;}body:has(#login-box:not(.hidden))>div.max-w-3xl{padding:18px 14px;}}
+
+:root{color-scheme:light}
+
+.btn{color:white}.text-gray-300,.text-gray-400,.text-gray-500{color:#486984!important}.bg-white\/5,.bg-white\/10{background:#e8f1fa!important}.border-white\/5,.border-white\/10,.border-white\/20,.border-white\/30{border-color:#cdddec!important}.cons-msg-user{background:#e1effb;color:#173a58}
 </style>
 </head>
 <body class="antialiased">
