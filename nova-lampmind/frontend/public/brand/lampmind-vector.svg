@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">LampMind</title><desc id="desc">Identidade LampMind: raio dourado, cérebro com circuitos azuis e contorno circular azul e dourado.</desc>
+<defs><linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#007bff"/><stop offset=".5" stop-color="#11baff"/><stop offset="1" stop-color="#ffca0b"/></linearGradient><linearGradient id="bolt" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#ffe66b"/><stop offset=".5" stop-color="#ffb000"/><stop offset="1" stop-color="#ffdf19"/></linearGradient></defs>
+<circle cx="256" cy="256" r="247" fill="#020305" stroke="url(#ring)" stroke-width="9"/>
+<path d="M260 55 137 231h80l-25 145 122-179h-82z" fill="url(#bolt)" stroke="#fff1a5" stroke-width="3" stroke-linejoin="round"/>
+<path d="M290 140v-30c0-26 20-45 46-45 20 0 36 11 43 28 35-3 60 21 59 51 30 10 40 40 28 65 19 30 7 61-20 75 3 29-19 54-47 56-14 29-47 39-72 22-27 12-57-4-57-31 0-18 8-31 22-42" fill="none" stroke="#008bff" stroke-width="7" stroke-linecap="round"/>
+<g fill="none" stroke="#03a9ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M317 95v76l-30 40v83l-32 34"/><path d="M354 122l-38 42v62l-39 45"/><path d="M385 165h-31l-44 47"/><path d="M408 216h-62l-30 31"/><path d="M391 268h-53l-32 35"/><path d="M345 326l-25-20"/></g>
+<g fill="#020305" stroke="#03a9ff" stroke-width="5"><circle cx="317" cy="95" r="9"/><circle cx="354" cy="122" r="9"/><circle cx="385" cy="165" r="9"/><circle cx="408" cy="216" r="9"/><circle cx="391" cy="268" r="9"/><circle cx="255" cy="328" r="7"/></g>
+<text x="256" y="419" font-family="Arial,Helvetica,sans-serif" font-size="65" font-weight="700" text-anchor="middle" fill="#fff">Lamp<tspan fill="#058aff">Mind</tspan></text>
+<text x="256" y="455" font-family="Arial,Helvetica,sans-serif" font-size="12" letter-spacing="3" text-anchor="middle" fill="#ffc600">INTELIGÊNCIA PARA CRIAR O FUTURO</text>
+</svg>
