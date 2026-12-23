@@ -170,3 +170,30 @@ test('Donna distingue os quatro perfis e não apresenta operações indisponíve
  locationHash='#admin';assert.match(context.answer('Qual a receita?'),/Não apresento saldos/);
  assert.doesNotMatch(html.slice(start,end),/localStorage|db\.|read\(\)|Control Center demonstrativo|Resumo da demonstração/);
 });
+
+
+test('Definições públicas guardam preferências e não mostram dados de ensaio administrativos',()=>{
+ const start=html.indexOf('function globalSettings()'),end=html.indexOf('const lmAdminClient=',start);
+ const context={pref:()=>({})};
+ vm.runInNewContext(html.slice(start,end),context);
+ const page=context.globalSettings();
+ assert.match(page,/Guardar preferências/);
+ assert.match(page,/id="pref-donna"/);
+ assert.match(page,/id="pref-notify"/);
+ assert.doesNotMatch(page,/backupImport|exportBackup|Pré-visualização internacional|Manual Prático de IA|Modo demonstração/);
+ assert.equal((page.match(/type="checkbox"/g)||[]).length,2);
+});
+test('cópia de segurança de ensaio está reservada às Definições administrativas',()=>{
+ const start=html.indexOf('function lmCanManageLocalBackup()'),end=html.indexOf('function action(act,id)',start);
+ const ui={adminDemoOpen:false,page:'admin',admin:'settings'};
+ const context={ui};
+ vm.runInNewContext(html.slice(start,end),context);
+ assert.equal(context.lmCanManageLocalBackup(),false);
+ ui.adminDemoOpen=true;ui.page='preferences';assert.equal(context.lmCanManageLocalBackup(),false);
+ ui.page='admin';ui.admin='products';assert.equal(context.lmCanManageLocalBackup(),false);
+ ui.admin='settings';assert.equal(context.lmCanManageLocalBackup(),true);
+ assert.equal((html.match(/case 'exportBackup':/g)||[]).length,1);
+ assert.match(html,/case 'exportBackup':\{if\(!lmCanManageLocalBackup\(\)\)/);
+ assert.match(html,/format:'lampmind-backup',version:1/);
+ assert.match(html,/if\(!lmCanManageLocalBackup\(\)\)return;if\(!confirm\('Restaurar esta cópia/);
+});
