@@ -1,0 +1,9 @@
+# Simulação financeira LampMind (MZN)
+
+O endpoint POST /api/payments/sandbox/economics/quote está disponível apenas com o simulador local autorizado e para o fundador sintético. Não inicia transferências nem altera o saldo ou o catálogo. Não é um motor fiscal, nem determina impostos devidos.
+
+Todas as quantias são expressas em centavos inteiros de MZN; percentagens em pontos-base (100 = 1%). O preço bruto diminui da taxa de cobrança, IVA incluído quando aplicável, provisão de imposto do vendedor, reserva de reembolsos e custos directos. Só então se calculam as participações do afiliado e parceiro, ficando a diferença para o fundador. Cada participação mostra valor bruto, retenção, taxa de saída, arredondamento e valor líquido. Uma taxa aplicada sobre o montante enviado pode ser calculada no modo on_sent_amount para manter a despesa no orçamento. O valor retido pelo fisco deve ser separado da receita LampMind e a reserva de reembolso não é despesa realizada.
+
+Os parâmetros de impostos e comissões são hipóteses introduzidas pelo administrador, não regras activas nem tarifas contractuais. IVA e outras obrigações não devem ser somados indiscriminadamente; o regime fiscal, a base tributável, as retenções e o tratamento das actividades mistas devem ser validados antes de activar dinheiro real. Ver Lei 9/2025 (ISPC), 10/2025 (IVA) e 11/2025 (IRPS), Boletim da República I Série 248 de 29/12/2025.
+
+Exemplo exclusivamente ilustrativo: 1.000 MT, taxa de cobrança 6%, provisão de imposto 15%, reserva de reembolso 2%, comissão de afiliado 15% do montante distribuível, sem custo directo nem parceiro; saída 1% sobre a quantia enviada. O afiliado recebe 114,36 MT e o fundador 648,02 MT, antes de outras despesas e de qualquer retenção específica do afiliado. Os montantes e a taxa de saída são hipóteses; a retenção real não foi determinada.

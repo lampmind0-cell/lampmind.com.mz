@@ -6,6 +6,7 @@ from typing import Literal
 from uuid import uuid4
 from fastapi import APIRouter, Header, HTTPException, Request, Depends
 from pydantic import BaseModel, ConfigDict, Field
+from app.unit_economics import EconomicsInput, quote as economics_quote
 
 ACTORS = {"test-client":"client","test-client-b":"client","test-affiliate":"affiliate","test-partner":"partner","test-founder":"founder"}
 CATALOG = {"test-product": (10000, "test-partner", 8000, "test-affiliate", 500)}
@@ -87,6 +88,13 @@ def build_router(enabled=None, auth_secret=None, webhook_secret=None, min_withdr
         item=items.get(rid)
         if item is None or (item["actor_id"]!=actor and ACTORS[actor]!="founder"): raise HTTPException(404,"Not found")
         return item
+    @router.post("/economics/quote")
+    def quote_economics(body:EconomicsInput,actor:str=Depends(auth)):
+        role(actor,"founder")
+        try:
+            return economics_quote(body)
+        except ValueError:
+            raise HTTPException(422,"Invalid simulation: costs exceed sale or payout")
     @router.post("/orders",status_code=201)
     def create_order(body:OrderIn, actor:str=Depends(auth), key:str=Header(alias="Idempotency-Key", min_length=8,max_length=128)):
         role(actor,"client")
