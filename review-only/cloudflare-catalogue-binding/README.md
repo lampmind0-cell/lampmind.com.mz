@@ -1,0 +1,5 @@
+# LampMind Cloudflare AI – isolated binding validation
+
+Review only. Never import or deploy these files via production Pages. No credentials. Model @cf/ibm-granite/granite-4.0-h-micro, server-selected curated FAQ identifier, 32 output tokens, 16 neurons reserved. Exact Worker preview three-file baseline preserved; apply only to its separate D1 with owner authorization. One private scheduler smoke path has no HTTP endpoint and is guarded by an expiring singleton. A timeout or missing usage holds the reservation, no retries. Production, legacy Worker and customer content untouched. The owner intends a later authenticated Pages adapter with D1/AI bindings and real founder access; that is not public yet. 
+
+Local tests (Node 24): node verify-cloudflare-binding-smoke.mjs; node verify-cloudflare-catalogue.mjs; node verify-cloudflare-private-adapter.mjs. These passed 6+11+6. Synthetic fixtures, no billed inference. The isolated hosted trial is separately measured. No deployment from this Git branch.
