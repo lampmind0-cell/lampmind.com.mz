@@ -6,6 +6,10 @@ import hmac
 import ipaddress
 import os
 import re
+
+STAGE_URL = "https://rcmzqvcdiaiiwxkgnwqt.supabase.co"
+STAGE_HOST = "staging-guest-reviews.lampmind.pages.dev"
+TEST_SECRET = "1x0000000000000000000000000000000AA"
 from uuid import UUID
 
 import httpx
@@ -27,13 +31,16 @@ class Settings:
     turnstile_secret: str
     rate_secret: str
     hostnames: frozenset[str]
+    test_mode: bool = False
 
     def ready(self):
-        return bool(re.fullmatch(r"https://[a-z0-9]{20}\.supabase\.co",self.project_url)
-            and len(self.service_key)>=32 and len(self.turnstile_secret)>=24
+        return bool(self.project_url == STAGE_URL
+            and ((self.test_mode and self.turnstile_secret == TEST_SECRET and not self.service_key) or
+                 (not self.test_mode and len(self.service_key)>=32 and len(self.turnstile_secret)>=24
+                  and not re.fullmatch(r"[123]x0+AA",self.turnstile_secret)))
             and len(self.rate_secret)>=32 and self.service_key!=self.rate_secret
             and self.turnstile_secret!=self.rate_secret
-            and self.hostnames and all(re.fullmatch(r"[a-z0-9.-]+",h) and "." in h for h in self.hostnames))
+            and self.hostnames == frozenset({STAGE_HOST}))
 
     @classmethod
     def from_staging_env(cls):
@@ -43,11 +50,15 @@ class Settings:
         return cls(os.getenv("LM_REVIEWS_SUPABASE_URL",""),
             os.getenv("LM_REVIEWS_SERVICE_KEY",""),os.getenv("LM_REVIEWS_TURNSTILE_SECRET",""),
             os.getenv("LM_REVIEWS_RATE_SECRET",""),
-            frozenset(h.strip().lower() for h in os.getenv("LM_REVIEWS_HOSTNAMES","").split(",") if h.strip()))
+            frozenset(h.strip().lower() for h in os.getenv("LM_REVIEWS_HOSTNAMES","").split(",") if h.strip()),
+            os.getenv("LM_REVIEWS_TEST_MODE")=="1")
 
 def daily_rate_key(secret: str, client_ip: str, now:datetime | None=None):
     """Do not log or persist the raw address. Day must agree with SQL UTC date."""
-    addr=str(ipaddress.ip_address(client_ip))
+    ip=ipaddress.ip_address(client_ip)
+    if isinstance(ip,ipaddress.IPv6Address) and ip.ipv4_mapped:
+        ip=ip.ipv4_mapped
+    addr=str(ipaddress.ip_network(f'{ip}/64',strict=False).network_address) if ip.version==6 else str(ip)
     day=(now or datetime.now(timezone.utc)).astimezone(timezone.utc).date().isoformat()
     return hmac.new(secret.encode(),f"lampmind-review:{day}:{addr}".encode(),hashlib.sha256).hexdigest()
 
@@ -59,6 +70,10 @@ def build_review_router(settings: Settings | None=None, *, transport=None):
     async def submit(payload:ReviewIn,request:Request):
         if not ready:
             raise HTTPException(503,"Avaliações temporariamente indisponíveis.")
+        if request.headers.get("origin") != "https://" + STAGE_HOST:
+            raise HTTPException(403,"Não foi possível validar o pedido.")
+        if payload.comment and (len(payload.comment)<5 or re.search(r"(<|>|https?://|www\.|@|(?:[0-9][ +().-]*){6}[0-9])",payload.comment,re.I)):
+            raise HTTPException(422,"Não foi possível aceitar a avaliação.")
         # ASGI must receive the vetted client IP from the trusted ingress;
         # never parse arbitrary request X-Forwarded-For/CF-Connecting-IP here.
         try:
@@ -71,7 +86,14 @@ def build_review_router(settings: Settings | None=None, *, transport=None):
                     data={"secret":settings.turnstile_secret,"response":payload.token})
                 verification.raise_for_status()
                 verified=verification.json()
-                if not isinstance(verified,dict) or verified.get("success") is not True or verified.get("action")!="product_review" or verified.get("hostname") not in settings.hostnames:
+                if not isinstance(verified,dict) or verified.get("success") is not True:
+                    raise ValueError()
+                if settings.test_mode:
+                    # Official dummy keys return example.com and no action; never allow a DB write.
+                    if verified.get("hostname") != "example.com" or verified.get("action") is not None:
+                        raise ValueError()
+                    return {"status":"test_only","message":"Verificação de ensaio concluída; nenhuma avaliação foi guardada."}
+                if verified.get("action")!="product_review" or verified.get("hostname")!=STAGE_HOST:
                     raise ValueError()
             except (ValueError,httpx.HTTPError):
                 raise HTTPException(403,"Não foi possível validar o pedido.") from None
