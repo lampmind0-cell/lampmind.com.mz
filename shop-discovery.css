@@ -95,3 +95,16 @@
 #lm58-root .lm-shop-product-preview{display:block;width:100%;height:100%;object-fit:contain;box-sizing:border-box;padding:7px;filter:none}
 @media(max-width:680px){.top .lm-search-wrap{grid-row:2;grid-column:1/-1;width:100%!important;max-width:none!important;min-width:0}.top .header-search{width:100%!important;max-width:none!important}}
 .lm-academy-simulation{min-height:44px;margin-top:8px;background:#eaf4ff!important;color:#155b9d!important;border:1px solid #c7dded!important}
+/* Phone text remains readable without clipping or sacrificing full product names. */
+#lm58-root .lm59-card .lm-card-badge{left:auto;right:7px}
+@media(max-width:680px){
+ #lm58-root .lm59-card .lm58-cardbody h3{font-size:14px!important;line-height:1.35!important}
+ #lm58-root .lm59-card .lm58-cardbody p{font-size:12px;line-height:1.5!important}
+ #lm58-root .lm59-card .lm58-cardbody small{font-size:11px;line-height:1.35}
+ #lm58-root .lm59-card .lm59-price{font-size:15px!important;line-height:1.35!important}
+ #lm58-root .lm59-book-action a{font-size:12px;line-height:1.3;min-height:44px}
+ #lm58-root .lm-shop-categories-grid button span{font-size:12px}
+ #lm58-root .lm-shop-categories-grid button small{font-size:11px}
+ #lm58-root .lm-shop-categories-grid button{min-height:54px!important}
+ .bottom button{font-size:12px!important}
+}
