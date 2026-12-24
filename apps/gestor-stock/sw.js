@@ -2,7 +2,7 @@
 const EXPECTED_PATH='/apps/gestor-stock/';
 const ROOT = new URL(self.registration.scope);
 const PREFIX = 'lampmind-free-gestor-stock-';
-const CACHE = PREFIX+'v1.0.1';
+const CACHE = PREFIX+'v1.0.2';
 const FILES = ["./", "./logo.png", "./icon-192.png", "./icon-512.png", "./manifest.webmanifest", "./pwa.js", "./app.js", "./core.js", "./style.css"];
 const ALLOWED = new Set(FILES.map(p=>new URL(p,ROOT).href));
 const scoped = ROOT.origin===self.location.origin && ROOT.pathname===EXPECTED_PATH;
