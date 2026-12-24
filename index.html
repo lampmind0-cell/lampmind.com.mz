@@ -61,6 +61,47 @@ html[data-lampmind-theme="light"] body{background:#eaf2f9;color:#163651}html[dat
 @media(max-width:980px){.lm-explore-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.lm-explore-grid{grid-template-columns:1fr}.lm-explore-heading,.lm-explore-bottom{align-items:start;flex-direction:column}.lm-explore-card-art{height:112px}.lm-explore-jump{display:none}.lm-explore-consult{width:100%}}
 @media(prefers-reduced-motion:reduce){.lm-explore-card{transition:none}}
+
+/* Apresentação clara da identidade: o ficheiro oficial permanece intacto. */
+.sidebar .brand.brand-lockup{
+  box-sizing:border-box;display:flex;align-items:center;gap:12px;min-width:0;
+  padding:13px 10px;margin:0 0 21px;
+  background:linear-gradient(142deg,#ffffff 16%,#edf5ff 100%);border:1px solid #dce9f7;border-radius:13px;
+  box-shadow:0 4px 14px rgba(19,74,124,.055);letter-spacing:0
+}
+.sidebar .brand-lockup .lampmind-mark,.top .top-brand .lampmind-mark{
+  display:block;object-fit:contain;object-position:center;aspect-ratio:1/1;border-radius:50%;
+  flex:none;filter:none;outline:3px solid #fff;
+  box-shadow:0 0 0 4px #dce9f7,0 4px 12px rgba(24,74,120,.10)
+}
+.sidebar .brand-lockup .lampmind-mark{width:53px;height:53px}
+.sidebar .brand-lockup .brand-copy{
+  display:flex;flex:1 1 auto;flex-direction:column;gap:4px;min-width:0;
+  font-size:18px;line-height:1.05;font-weight:850;letter-spacing:.025em;color:#12365d
+}
+.sidebar .brand-lockup .brand-copy .tiny{
+  max-width:154px;line-height:1.35;letter-spacing:0;font-size:10.5px;font-weight:550;color:#526d85!important
+}
+.top .top-brand{display:flex;align-items:center;gap:11px;min-width:0;padding:3px 2px}
+.top .top-brand .lampmind-mark{width:39px;height:39px}
+.top .top-brand strong{
+  display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.08;
+  font-size:20px;font-weight:820;letter-spacing:.01em;color:#12365d!important
+}
+.top .top-brand strong .version-label{display:block;font-size:10.5px!important;line-height:1.3;color:#526d85!important;font-weight:550!important;letter-spacing:0}
+@media(max-width:750px){
+  .sidebar .brand.brand-lockup{padding:12px 10px;gap:11px}
+  .sidebar .brand-lockup .lampmind-mark{width:51px;height:51px}
+  .top .top-brand strong{font-size:18px}
+  .top .top-brand .lampmind-mark{width:36px;height:36px}
+  .top .top-brand strong .version-label{font-size:10px!important}
+}
+@media(max-width:360px){
+  .top .top-brand{gap:9px}
+  .top .top-brand strong{font-size:17px}
+  .top .top-brand .lampmind-mark{width:32px;height:32px}
+  .top .top-brand strong .version-label{font-size:9.5px!important;white-space:normal!important}
+}
 </style><style id="donna-style">
 #donna-fab{position:fixed;right:22px;bottom:24px;z-index:10002;border:2px solid #7acbff;border-radius:100px;box-shadow:0 10px 35px #0009;background:linear-gradient(135deg,#1474d7,#183f78);display:flex;gap:10px;align-items:center;padding:13px 18px;font-weight:800}#donna-fab .pulse{width:10px;height:10px;background:#92f0ca;border-radius:50%;box-shadow:0 0 0 5px #92f0ca22}#donna-panel{position:fixed;right:18px;bottom:92px;z-index:10001;width:min(390px,calc(100vw - 24px));height:min(590px,calc(100dvh - 120px));display:none;flex-direction:column;background:#102840;border:1px solid #39709b;border-radius:19px;overflow:hidden;box-shadow:0 22px 65px #000b}#donna-panel.open{display:flex}.donna-head{background:#205884;padding:15px;display:flex;align-items:center;gap:10px}.donna-head strong{display:block}.donna-head small{display:block;color:#d2e8fa;font-size:11px;margin-top:3px}.donna-head button{margin-left:auto;padding:5px 9px}.donna-body{padding:14px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:10px}.donna-bubble{font-size:13px;line-height:1.5;white-space:pre-wrap;max-width:90%;padding:11px 13px;border-radius:14px;background:#204765;align-self:flex-start}.donna-bubble.user{background:#286cad;align-self:flex-end}.donna-bottom{padding:11px;border-top:1px solid #355b79;background:#112d49}.donna-quick{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}.donna-quick button{padding:6px 8px;font-size:11px;background:#204a70}.donna-input{display:flex;gap:7px}.donna-input input{min-width:0;flex:1}.donna-input button{padding:8px 13px}.donna-note{color:#a5c5de;font-size:10px;padding:5px 0 0}.donna-avatar{background:#3684c6;border-radius:50%;padding:9px;font-size:19px}@media(max-width:640px){#donna-fab{bottom:78px;right:13px;padding:11px 14px}#donna-panel{bottom:136px;right:10px;height:min(530px,calc(100dvh - 150px))}}
 </style><style id="lampmind-header-actions-clarity">
