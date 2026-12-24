@@ -1,0 +1,42 @@
+/* Real product imagery and two silent, locally hosted demonstrations. */
+.main .lm65-real-highlights{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);min-height:0;background:white;box-shadow:0 12px 28px #124c8012}
+.main .lm65-real-highlights .lm65-copy{padding:clamp(20px,3vw,40px)!important;gap:12px;min-width:0;background:linear-gradient(135deg,#fff,#edf6ff)}
+.main .lm65-real-highlights .lm65-copy h2{font-size:clamp(25px,3.4vw,43px);line-height:1.1;letter-spacing:-.035em}
+.main .lm65-real-highlights .lm65-copy p{font-size:clamp(14px,1.25vw,16px);line-height:1.55}
+.main .lm65-real-highlights .lm65-media{display:flex;flex-direction:column;justify-content:center;padding:16px;min-height:0;background:radial-gradient(circle at 83% 25%,#2478b3 0%,#103e69 36%,#09213d 90%);overflow:hidden}
+.main .lm65-real-highlights .lm65-media:after{display:none}
+.lm65-visual{position:relative;isolation:isolate;width:100%;aspect-ratio:1.72;min-height:0;overflow:hidden;border-radius:12px}
+.lm65-visual.is-video{aspect-ratio:16/9;background:#102132;border:1px solid #537994;display:flex;align-items:center;justify-content:center}
+.main .lm65-real-highlights .lm65-visual video{position:absolute;width:100%;height:100%;object-fit:contain;inset:0}
+.lm65-media-caption{font-size:12px;line-height:1.35;color:#eef8ff;text-align:center;font-weight:650;margin:8px 0 0}
+.lm65-credit{font-size:10px;color:#e0effd;text-align:center;margin-top:3px}
+.lm65-credit a{color:#edf8ff!important;text-decoration:underline}
+.lm65-screen{position:absolute;border-radius:12px;overflow:hidden;border:2px solid #e6f0ff;background:#fff;box-shadow:0 16px 36px #06152680;transform-origin:center}
+.lm65-screen-0{width:76%;height:83%;left:3%;top:8%;transform:rotate(-3deg)}
+.lm65-screen-1{width:45%;height:58%;right:1%;bottom:6%;transform:rotate(4deg)}
+.main .lm65-real-highlights .lm65-screen img{position:static;width:100%;height:100%;object-fit:contain;display:block}
+.lm65-visual.is-books .lm65-screen{background:#0b0e17;border-color:#eaf1fb;width:53%;height:65%}
+.lm65-visual.is-books .lm65-screen-0{left:1%;top:5%;transform:rotate(-8deg)}
+.lm65-visual.is-books .lm65-screen-1{right:1%;top:7%;bottom:auto;transform:rotate(8deg)}
+.lm65-visual.is-books .lm65-screen-2{left:24%;bottom:2%;transform:rotate(-1deg)}
+.main .lm65-real-highlights .lm65-video-toggle{position:absolute;right:10px;bottom:10px;z-index:3;min-height:44px;padding:8px 12px;background:#fff!important;color:#14598e!important;border:1px solid #c7dce9!important;border-radius:9px;font-size:13px;font-weight:750}
+.main .lm65-real-highlights .lm65-nav{position:relative;grid-column:1/-1;bottom:auto;left:auto;right:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:8px 12px;background:#f7fbff;border-top:1px solid #dae8f6;pointer-events:auto!important}
+.main .lm65-real-highlights .lm65-arrow{width:44px!important;height:44px!important;box-shadow:none}
+.main .lm65-real-highlights .lm65-dots{gap:3px}
+.main .lm65-real-highlights .lm65-dot{width:24px;height:44px;min-width:24px;background:transparent!important;border:0!important;border-radius:5px!important;position:relative;padding:0!important}
+.main .lm65-real-highlights .lm65-dot::after{content:"";position:absolute;left:7px;right:7px;top:18px;height:8px;border-radius:8px;background:#acc8df}
+.main .lm65-real-highlights .lm65-dot[aria-current=true]::after{left:3px;right:3px;background:#1764ae}
+.main .lm65-real-highlights .lm65-pause{min-height:44px;padding:8px 12px;border:1px solid #cadff1!important;background:#fff!important;color:#135d9c!important;font-size:12px;font-weight:700}
+.lm65-slide-status{color:#426583;font-size:12px;font-weight:700}
+@media(max-width:760px){
+ .main .lm65-real-highlights{grid-template-columns:1fr}
+ .main .lm65-real-highlights .lm65-copy{padding:18px!important;gap:8px}
+ .main .lm65-real-highlights .lm65-media{grid-row:1;padding:10px;min-height:0}
+ .main .lm65-real-highlights .lm65-copy h2{font-size:clamp(24px,6.5vw,31px);line-height:1.18}
+ .main .lm65-real-highlights .lm65-nav{gap:5px;padding:5px}
+ .lm65-media-caption{font-size:11px}.lm65-credit{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.main .lm65-real-highlights .lm65-pause{display:none!important}}
+.main .lm65-real-highlights .lm65-nav{position:relative!important;inset:auto!important;display:flex!important;z-index:3!important}
+.main .lm65-real-highlights .lm65-arrow{position:static!important;inset:auto!important;transform:none!important}
+.main .lm65-real-highlights .lm65-dots{position:static!important;inset:auto!important;transform:none!important;gap:3px!important}

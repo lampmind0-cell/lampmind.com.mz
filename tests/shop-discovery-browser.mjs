@@ -5,8 +5,8 @@ import path from 'node:path';
 import http from 'node:http';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const root=path.resolve(import.meta.dirname,'..');
-const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.webp':'image/webp','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.json':'application/json'};
-const server=http.createServer((req,res)=>{let file=path.resolve(root,'.'+new URL(req.url,'http://localhost').pathname);if(fs.statSync(file,{throwIfNoEntry:false})?.isDirectory())file=path.join(file,'index.html');if(!file.startsWith(root+'/')||!fs.existsSync(file)){res.writeHead(404);return res.end()}res.setHeader('Content-Type',types[path.extname(file)]||'application/octet-stream');fs.createReadStream(file).pipe(res)});
+const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.webp':'image/webp','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.json':'application/json','.mp4':'video/mp4'};
+const server=http.createServer((req,res)=>{let file=path.resolve(root,'.'+new URL(req.url,'http://localhost').pathname);if(fs.statSync(file,{throwIfNoEntry:false})?.isDirectory())file=path.join(file,'index.html');if(!file.startsWith(root+'/')||!fs.existsSync(file)){res.writeHead(404);return res.end()}res.setHeader('Content-Type',types[path.extname(file)]||'application/octet-stream');const range=req.headers.range;if(range&&path.extname(file)==='.mp4'){const size=fs.statSync(file).size,match=/bytes=(\d+)-(\d*)/.exec(range);if(match){const start=+match[1],end=match[2]?Math.min(+match[2],size-1):size-1;res.writeHead(206,{'Content-Range':`bytes ${start}-${end}/${size}`,'Accept-Ranges':'bytes','Content-Length':end-start+1});return fs.createReadStream(file,{start,end}).pipe(res)}}fs.createReadStream(file).pipe(res)});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
 let checks=0;const check=(v,msg)=>{assert.ok(v,msg);checks++};let b;
 try{
@@ -18,6 +18,42 @@ try{
  await p.goto(base+'/#inicio');
  const home=p.locator('.lm-journey');
  check(await home.isVisible(),'home entry visible '+w);
+ const carousel=p.locator('.lm65-real-highlights');
+ check(await carousel.isVisible(),'highlights visible '+w);
+ check(await carousel.locator('.lm65-dot').count()===5,'5 slides '+w);
+ check(await carousel.locator('.lm65-screen img').count()===2,'authentic slideshow images '+w);
+ check(await carousel.locator('.lm65-nav').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'carousel controls fit '+w);
+ check(!await carousel.locator('.lm65-pause').isVisible(),'reduced motion respects preference '+w);
+ await carousel.locator('[data-index="1"]').click();
+ check(await carousel.locator('video').count()===1,'rotor video element '+w);
+ check(await carousel.locator('video').evaluate(v=>!v.getAttribute('src')&&v.muted&&v.preload==='none'),'deferred silent rotor '+w);
+ check(await carousel.getByRole('link',{name:'Modelo: MEDIAWITTROCK'}).count()===1,'copyright attribution '+w);
+ check(await carousel.getByText('Animação Blender · protótipo visual',{exact:true}).isVisible(),'clear rotor prototyping '+w);
+ await carousel.locator('[data-index="2"]').click();
+ check(await carousel.locator('video').evaluate(v=>!v.getAttribute('src')&&v.muted),'deferred silent editor '+w);
+ check(await carousel.getByText('Demonstração real · editor local, sem publicação',{exact:true}).isVisible(),'clear editor demo '+w);
+ if(w===390||w===1440){
+  await carousel.scrollIntoViewIfNeeded(); await p.waitForTimeout(180);
+  await p.screenshot({path:path.join(root,'highlight-editor-'+w+'.png')});
+  await carousel.locator('.lm65-video-toggle').click();
+  await p.waitForFunction(()=>{const v=document.querySelector('.lm65-real-highlights video');return v?.currentTime>0&&!v.paused},null,{timeout:12000});
+  check(await carousel.locator('video').evaluate(v=>v.currentTime>0&&!v.paused&&v.muted),'actual silent editor playback '+w);
+  await carousel.locator('.lm65-video-toggle').click();
+  check(await carousel.locator('video').evaluate(v=>v.paused),'manual pause video '+w);
+  await carousel.locator('[data-index="1"]').click();
+  await p.screenshot({path:path.join(root,'highlight-rotor-'+w+'.png')});
+  await carousel.locator('.lm65-video-toggle').click();
+  await p.waitForFunction(()=>{const v=document.querySelector('.lm65-real-highlights video');return v?.currentTime>0&&!v.paused},null,{timeout:12000});
+  check(await carousel.locator('video').evaluate(v=>v.currentTime>0&&!v.paused&&v.muted),'actual silent rotor playback '+w);
+ }
+ await carousel.locator('[data-index="3"]').click();
+ check(await carousel.locator('.lm65-screen img').count()===3,'book covers on slide '+w);
+ await carousel.locator('[data-direction="1"]').click();
+ check(await carousel.getByText('APLICAÇÕES LAMPMIND',{exact:true}).isVisible(),'manual next slide '+w);
+ await carousel.locator('[data-direction="-1"]').click();
+ check(await carousel.getByText('BIBLIOTECA DIGITAL',{exact:true}).isVisible(),'manual previous slide '+w);
+ await carousel.locator('[data-index="0"]').click();
+ await p.evaluate(()=>window.scrollTo(0,0));
  check(await home.getByRole('button').count()===3,'three routes '+w);
  const overflow=async()=>await p.evaluate(()=>Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)<=innerWidth+1);
  check(await overflow(),'home overflow '+w);
@@ -26,7 +62,7 @@ try{
   check(await p.locator('#lm-global-search-results').isVisible(),'global search '+q+' '+w);
   check(pattern.test(await p.locator('#lm-global-search-results').innerText()),'relevant destinations '+q+' '+w);
  }
- await p.getByRole('searchbox',{name:'Pesquisar na LampMind'}).press('Escape');
+ await p.getByRole('searchbox',{name:'Pesquisar na LampMind'}).press('Escape');await p.evaluate(()=>document.activeElement?.blur())
  await p.screenshot({path:path.join(root,'home-'+w+'.png')});
  await home.getByRole('button',{name:/Comprar/}).click();
  const shop=p.locator('#lm58-root');
@@ -116,5 +152,18 @@ try{
  check(errors.length===0, 'no page errors: '+errors.join(';'));
  await p.close(); console.log('PASS '+w+'x'+h);
  }
+ const auto=await b.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+ await auto.route('**/*',r=>r.request().url().startsWith(base)||r.request().url().startsWith('data:')?r.continue():r.abort());
+ await auto.goto(base+'/#inicio');const autoHero=auto.locator('.lm65-real-highlights');await autoHero.scrollIntoViewIfNeeded();await auto.mouse.move(1,1);
+ check(await autoHero.locator('.lm65-pause').isVisible(),'visible carousel pause');
+ check(await autoHero.locator('[data-index="0"]').getAttribute('aria-current')==='true','initial slide');
+ await auto.waitForFunction(()=>document.querySelector('.lm65-real-highlights [data-index="1"]')?.getAttribute('aria-current')==='true',null,{timeout:11000});
+ check(await autoHero.locator('[data-index="1"]').getAttribute('aria-current')==='true','autoplay advanced while visible');
+ await autoHero.locator('.lm65-pause').click();check(await autoHero.locator('.lm65-pause').getAttribute('aria-pressed')==='true','carousel pause set');
+ await auto.mouse.move(1,1);await auto.evaluate(()=>document.activeElement?.blur());await auto.waitForTimeout(8100);
+ check(await autoHero.locator('[data-index="1"]').getAttribute('aria-current')==='true','autoplay remains paused on blur');
+ await autoHero.locator('.lm65-pause').click();check(await autoHero.locator('.lm65-pause').getAttribute('aria-pressed')==='false','carousel resume');
+ await autoHero.locator('[data-index="2"]').click();check(await autoHero.locator('[data-index="2"]').getAttribute('aria-current')==='true','manual navigation works after resume');
+ await auto.close();console.log('PASS normal motion: autoplay, persistent pause, resume');
  console.log('PASS '+checks+' checks');
 }finally{await b?.close();server.close()}
