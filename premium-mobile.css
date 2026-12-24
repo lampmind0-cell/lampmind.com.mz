@@ -53,7 +53,7 @@
 }
 @media(max-width:340px){.main .lm65-real-highlights{grid-template-columns:1fr!important}.main .lm65-real-highlights .lm65-visual,.main .lm65-real-highlights .lm65-visual.is-video{aspect-ratio:2.4;max-height:110px}.main .lm-explore-grid{grid-template-columns:1fr!important}}
 /* Donna: constrain both persisted/dragged and default panel against the visual viewport, including pinch zoom. */
-html #donna-panel{box-sizing:border-box!important;width:min(440px,calc(var(--lm-viewport-width,100vw) * .90),calc(var(--lm-viewport-width,100vw) - var(--lm-safe-left,0px) - var(--lm-safe-right,0px) - 16px))!important;max-width:calc(var(--lm-viewport-width,100vw) - var(--lm-safe-left,0px) - var(--lm-safe-right,0px) - 16px)!important;height:min(600px,calc((var(--lm-viewport-height,100dvh) - var(--lm-nav-clearance,0px)) * .74),calc(var(--lm-viewport-height,100dvh) - var(--lm-nav-clearance,0px) - var(--lm-safe-top,0px) - var(--lm-safe-bottom,0px) - 16px))!important;max-height:calc(var(--lm-viewport-height,100dvh) - var(--lm-nav-clearance,0px) - var(--lm-safe-top,0px) - var(--lm-safe-bottom,0px) - 16px)!important;min-height:0!important;overflow:hidden!important;display:none}
+html #donna-panel{box-sizing:border-box!important;width:min(440px,calc(var(--lm-donna-width,100vw) * .90),calc(var(--lm-donna-width,100vw) - var(--lm-safe-left,0px) - var(--lm-safe-right,0px) - 16px))!important;max-width:calc(var(--lm-donna-width,100vw) - var(--lm-safe-left,0px) - var(--lm-safe-right,0px) - 16px)!important;height:min(600px,calc((var(--lm-donna-height,100dvh) - var(--lm-nav-clearance,0px)) * .74),calc(var(--lm-donna-height,100dvh) - var(--lm-nav-clearance,0px) - var(--lm-safe-top,0px) - var(--lm-safe-bottom,0px) - 16px))!important;max-height:calc(var(--lm-donna-height,100dvh) - var(--lm-nav-clearance,0px) - var(--lm-safe-top,0px) - var(--lm-safe-bottom,0px) - 16px)!important;min-height:0!important;overflow:hidden!important;display:none}
 html #donna-panel.open{display:flex!important;flex-direction:column!important}
 html #donna-panel:not(.donna-positioned){left:auto!important;right:12px!important;bottom:calc(var(--lm-nav-clearance,0px) + 70px)!important}
 html #donna-panel .donna-head{min-height:48px!important;padding:6px 8px!important;flex:0 0 auto!important;gap:5px}
@@ -84,7 +84,7 @@ html.lm-compact-viewport #donna-panel .donna-quick,html.lm-compact-viewport #don
 html.lm-compact-viewport #donna-panel .donna-avatar{display:none!important}
 /* Preserve the same normal size after opening, dragging or restoring position.
    At keyboard or pinch zoom height, favour reachable controls and inner scrolling. */
-html.lm-compact-viewport #donna-panel{height:min(440px,calc((var(--lm-viewport-height,100dvh) - var(--lm-nav-clearance,0px)) * .86),calc(var(--lm-viewport-height,100dvh) - var(--lm-nav-clearance,0px) - var(--lm-safe-top,0px) - var(--lm-safe-bottom,0px) - 16px))!important}
+html.lm-compact-viewport #donna-panel{height:min(440px,calc((var(--lm-donna-height,100dvh) - var(--lm-nav-clearance,0px)) * .86),calc(var(--lm-donna-height,100dvh) - var(--lm-nav-clearance,0px) - var(--lm-safe-top,0px) - var(--lm-safe-bottom,0px) - 16px))!important}
 html #donna-panel .donna-head>div{min-width:0!important}
 html #donna-panel .donna-input{min-width:0!important}
 html #donna-panel #donna-text{min-width:0!important}
@@ -93,3 +93,7 @@ html #donna-panel #donna-text{min-width:0!important}
 html.lm-compact-viewport #donna-panel .donna-bottom{flex:0 0 auto!important;max-height:none!important;overflow:visible!important}
 html.lm-compact-viewport #donna-panel .donna-grip,html.lm-compact-viewport #donna-panel .donna-grip>div{min-width:0!important;overflow:hidden!important}
 html.lm-compact-viewport #donna-panel .donna-head strong,html.lm-compact-viewport #donna-panel .donna-head small{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+/* Pinch zoom affects the document, not Donna's on-screen window or floating button. */
+html #donna-fab,html #donna-panel,html #donna-fab.donna-positioned,html #donna-panel.donna-positioned{transform:scale(var(--lm-donna-inverse-scale,1))!important;transform-origin:top left!important;transition:none!important}
+html #donna-fab{max-width:calc(var(--lm-donna-width,100vw) - 16px)!important}
+html #donna-panel #donna-text{font-size:16px!important}
