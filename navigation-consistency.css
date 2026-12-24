@@ -1,0 +1,13 @@
+/* Route back control (not modal Close). Retains existing navigation targets. */
+.lm-nav-back, #lm58-root .lm58-head button.lm-nav-back{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:76px;flex:0 0 auto;white-space:nowrap;padding:8px 12px;border:1px solid #c7ddec!important;border-radius:9px!important;background:#eef6fd!important;color:#175a93!important;font-size:13px;font-weight:750;line-height:1.2;text-decoration:none!important}
+.lm-nav-back:hover,#lm58-root .lm58-head button.lm-nav-back:hover{background:#dceeff!important;color:#124a79!important}
+.lm-nav-back:focus-visible{outline:3px solid #2378c3;outline-offset:2px}
+.lm-nav-back svg{width:17px;height:17px;flex:none}
+#lm58-root .lm58-head button.lm-nav-back{order:-1}
+#lm58-root .lm58-head{justify-content:flex-start}
+#lm58-root .lm58-head .lm-shop-brand{flex:1}
+@media(max-width:680px){
+ header.site,header.top:has(.lm-nav-back){flex-wrap:wrap}
+ header.site .lm-nav-back,header.top:has(.lm-nav-back) .lm-nav-back{margin-right:2px}
+ .wb-header-links{flex-wrap:wrap}
+}
