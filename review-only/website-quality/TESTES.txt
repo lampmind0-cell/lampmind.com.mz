@@ -1,0 +1,20 @@
+✔ commerce editable schema, renderer, prompt and roundtrip (3.154023ms)
+✔ course editable schema, renderer, prompt and roundtrip (0.45903ms)
+✔ engineering editable schema, renderer, prompt and roundtrip (0.31291ms)
+✔ service editable schema, renderer, prompt and roundtrip (0.409335ms)
+✔ model cannot inject HTML, URLs, imagery, claims, keys, duplicates or CTA (0.514564ms)
+✔ public brief only, no attachment or personal info (0.315434ms)
+✔ static checks reject empty alt and invalid H1 (0.467643ms)
+✔ all theme colors meet 4.5 text contrast (0.343978ms)
+✔ router QA must not assert source verification from static plan (0.211708ms)
+✔ real rendered responsive preview desktop tablet and mobile, 4 objectives (1084.875176ms)
+✔ navigation policy distinguishes Voltar from modal Fechar (0.663678ms)
+✔ local image actual decode and ratio preserved across widths (790.587617ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2472.010276
