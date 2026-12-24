@@ -1,0 +1,43 @@
+✔ chatbot mock generation (20.109058ms)
+✔ website mock generation (1.717333ms)
+✔ document mock generation (1.452784ms)
+✔ slides mock generation (1.520537ms)
+✔ image no usage leaves hold and no image delivered (3.324849ms)
+✔ image malformed output metered and denied (0.83082ms)
+✔ image model review only inventory (0.220462ms)
+✔ second competent free model ONLY if draft quality insufficient (1.255548ms)
+✔ no second call if initial high quality (1.326254ms)
+✔ economy never reviews even if needed (1.401817ms)
+✔ quality gate privacy failure stop no review (0.979843ms)
+✔ no paid fallback even if CF unavailable and Claude approved (0.67801ms)
+✔ preflight fallback eligible model, no duplicate dispatch (0.876538ms)
+✔ verified Gemini sole eligible and fixed URL; one vault read after ledger (6.267734ms)
+✔ Gemini missing consent no dispatch (1.271421ms)
+✔ Gemini forbidden EU/free route (0.834745ms)
+✔ provider error 3036 uncertain no account rotation and no paid fallback (0.77154ms)
+✔ refusal billed but no fallback (0.957901ms)
+✔ missing or overrun usage retained (2.588893ms)
+✔ quota stale and no paid fallback (0.721976ms)
+✔ quota must be account-wide and free (1.117731ms)
+✔ quote expires (0.892082ms)
+✔ quote cannot change brief, actor or amount (0.811911ms)
+✔ caller cannot pass model hint / endpoint / credit cost / secret (0.406001ms)
+✔ PII, inactive session and unapproved inputs (0.450638ms)
+✔ no credits means reservation denied before vault lookup (0.561364ms)
+✔ review cost above package stops second stage (1.519355ms)
+✔ same id concurrent replay one dispatch and no second charge (0.881516ms)
+✔ one remaining shared budget allows only one concurrent reservation (1.194176ms)
+✔ client A exhausted package cannot consume client B wallet (2.301756ms)
+✔ non-mock mode fails closed (0.584099ms)
+✔ review result failing gate not delivered (1.060375ms)
+✔ quote records bounded maximum provider cost and no actual charge (0.413301ms)
+✔ image verified mock JPEG reaches human review-ready metadata only (1.588229ms)
+✔ image timeout keeps reservation; no fallback (3.881667ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 214.012992
