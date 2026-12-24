@@ -1,0 +1,103 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import fs from 'node:fs';
+import path from 'node:path';
+import http from 'node:http';
+const {chromium}=createRequire(import.meta.url)('playwright');
+const root=path.resolve(import.meta.dirname,'..');
+const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.webp':'image/webp','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.json':'application/json'};
+const server=http.createServer((req,res)=>{let file=path.resolve(root,'.'+new URL(req.url,'http://localhost').pathname);if(fs.statSync(file,{throwIfNoEntry:false})?.isDirectory())file=path.join(file,'index.html');if(!file.startsWith(root+'/')||!fs.existsSync(file)){res.writeHead(404);return res.end()}res.setHeader('Content-Type',types[path.extname(file)]||'application/octet-stream');fs.createReadStream(file).pipe(res)});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
+let checks=0;const check=(v,msg)=>{assert.ok(v,msg);checks++};let b;
+try{
+ b=await chromium.launch({executablePath:'/tmp/chromium',headless:true,args:['--no-sandbox']});
+ for(const [w,h] of [[360,780],[390,844],[768,1024],[820,1180],[1280,900],[1440,900]]){
+ const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:1,isMobile:w<=390,hasTouch:w<=820,reducedMotion:'reduce'});
+ const errors=[];p.on('pageerror',e=>errors.push(String(e)));
+ await p.route('**/*',r=>r.request().url().startsWith(base)||r.request().url().startsWith('data:')?r.continue():r.abort());
+ await p.goto(base+'/#inicio');
+ const home=p.locator('.lm-journey');
+ check(await home.isVisible(),'home entry visible '+w);
+ check(await home.getByRole('button').count()===3,'three routes '+w);
+ const overflow=async()=>await p.evaluate(()=>Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)<=innerWidth+1);
+ check(await overflow(),'home overflow '+w);
+ await p.screenshot({path:path.join(root,'home-'+w+'.png')});
+ await home.getByRole('button',{name:/Comprar/}).click();
+ const shop=p.locator('#lm58-root');
+ await shop.waitFor({state:'visible'});
+ check(await p.locator('#lm59-catalog-grid article').count()===14,'all 14 '+w);
+ check(await p.evaluate(()=>window.lmPublicCatalogue().filter(p=>p.priceType==='free').length)===8,'eight free '+w);
+ check(await p.locator('#lm59-catalog-grid a[href*="go.hotmart.com"]').count()===2,'two Hotmart '+w);
+ check(await p.locator('#lm59-catalog-grid a[href*="supabase.co/storage"]').count()===5,'five ebooks '+w);
+ check(await p.locator('#lm59-catalog-grid a[href^="/apps/"]').count()===3,'three apps '+w);
+ check(await p.locator('#lm59-catalog-grid img.lm-book-image').count()===5,'five real book covers '+w);
+ check(await p.locator('#lm59-catalog-grid img.lm-shop-product-preview').count()===5,'five local authentic app/editor thumbnails '+w);
+ check(await shop.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'shop overflow '+w);
+ check(await p.locator('#lm59-catalog-grid article').evaluateAll(els=>els.every(x=>x.scrollWidth<=x.clientWidth+1 && x.scrollHeight<=x.clientHeight+1)),'cards no clipping '+w);
+ await p.mouse.move(1,1);await p.screenshot({path:path.join(root,'shop-'+w+'.png')});
+ if(w===390){await shop.evaluate(el=>{el.scrollTop=310});await p.screenshot({path:path.join(root,'shop-products-390.png')});await shop.evaluate(el=>{el.scrollTop=0})}
+ await shop.getByRole('button',{name:/Só gratuitos/}).click();
+ check(await p.locator('#lm59-catalog-grid article').count()===8,'free chip '+w);
+ check(await shop.getByRole('button',{name:/Só gratuitos/}).getAttribute('aria-pressed')==='true','free aria '+w);
+ await shop.locator('[data-shop-category="E-books"]').click();
+ check(await p.locator('#lm59-catalog-grid article').count()===5,'category + free '+w);
+ check(await shop.locator('[data-shop-category="E-books"]').getAttribute('aria-pressed')==='true','category aria '+w);
+ await shop.getByRole('searchbox').fill('ladder');
+ check(await p.locator('#lm59-catalog-grid article').count()===1,'search '+w);
+ await shop.getByRole('button',{name:'Limpar',exact:true}).click();
+ check(await p.locator('#lm59-catalog-grid article').count()===14,'reset '+w);
+ await shop.locator('summary').click();
+ await shop.locator('#lm59-filter-price').selectOption('external');
+ check(await p.locator('#lm59-catalog-grid article').count()===2,'advanced external '+w);
+ await shop.getByRole('button',{name:'Limpar',exact:true}).click();
+ check(await p.locator('#lm59-catalog-grid article').count()===14,'advanced reset '+w);
+ if(w===1440){
+ const ids=await p.locator('#lm59-catalog-grid [data-id]').evaluateAll(a=>a.map(el=>el.dataset.id));
+ for(const id of ids){
+ await p.locator('#lm59-catalog-grid [data-id="'+id+'"]').click();
+ check(p.url().endsWith('#produto-'+id),'all detail routes '+id);
+ const links=await shop.locator('a[href]').evaluateAll(a=>a.map(el=>el.getAttribute('href')));
+ for(const href of links.filter(h=>h.startsWith('/')||h.startsWith('./'))){const response=await p.request.get(new URL(href,base).toString());check(response.ok(),'local resource '+href)}
+ await shop.locator('[data-lm59="catalog"]').click();
+ }
+ check(await p.locator('#lm59-catalog-grid article').count()===14,'all details return');
+ }
+ await shop.getByRole('button',{name:/Ver detalhes de Programação Ladder/}).click();
+ check(await shop.getByRole('heading',{name:/Programação Ladder/}).isVisible(),'detail route '+w);
+ check(await shop.locator('a[href*="supabase.co/storage"]').count()===1,'detail link unchanged '+w);
+ await p.goBack();
+ check(await p.locator('#lm59-catalog-grid article').count()===14,'browser back '+w);
+ await p.keyboard.press('Escape');
+ await p.waitForFunction(()=>!document.getElementById('lm58-root').classList.contains('lm58-open'));
+ check(await home.isVisible(),'close/back home '+w);
+ await home.getByRole('button',{name:/Criar com IA/}).click();check(p.url().endsWith('#studio'),'home create route '+w);
+ await p.goto(base+'/#inicio');
+ await home.getByRole('button',{name:/Aprender e simular/}).click();check(p.url().endsWith('#academia'),'home learning route '+w);
+ await p.getByRole('button',{name:'Explorar simuladores e ferramentas de cálculo'}).click();check(p.url().endsWith('#simuladores'),'academy simulation route '+w);
+ await p.goto(base+'/#inicio');
+ if(w<=390){
+ check(await p.locator('.bottom').isVisible(),'bottom nav mobile '+w);
+ await p.locator('.bottom [data-nav="academy"]').click();
+ check(p.url().endsWith('#academia'),'mobile learn navigation '+w);
+ await p.locator('.bottom [data-nav="home"]').click();
+ check(p.url().endsWith('#inicio'),'mobile home nav '+w);
+ check(await p.locator('#donna-fab').isVisible(),'Donna still visible '+w);
+ const fab=p.locator('#donna-fab');const before=await fab.boundingBox();
+ check(before.y+before.height<=h-56,'Donna above bottom nav '+w);
+ const client=await p.context().newCDPSession(p);
+ const x=Math.round(before.x+before.width/2),y=Math.round(before.y+before.height/2);
+ await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+ await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x-95,y:y-150}]});
+ await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+ const after=await fab.boundingBox();
+ check(after.x<before.x-50&&after.y<before.y-100,'Donna dragged touch '+w);
+ check(after.width===before.width&&after.height===before.height,'Donna no stretch '+w);
+ check(!await p.locator('#donna-panel').evaluate(el=>el.classList.contains('open')),'no accidental panel during drag '+w);
+ await fab.tap();check(await p.locator('#donna-panel').evaluate(el=>el.classList.contains('open')),'Donna tap opens '+w);await p.locator('#donna-close').tap();
+ check(!await p.locator('#donna-panel').evaluate(el=>el.classList.contains('open')),'Donna closes '+w);
+ }
+ check(errors.length===0, 'no page errors: '+errors.join(';'));
+ await p.close(); console.log('PASS '+w+'x'+h);
+ }
+ console.log('PASS '+checks+' checks');
+}finally{await b?.close();server.close()}
