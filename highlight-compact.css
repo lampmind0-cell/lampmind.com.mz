@@ -1,0 +1,103 @@
+/* Home responsive sizing; media remains uncropped, navigation remains finger-friendly. */
+.lm-public-footer{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin:20px 0 12px;padding:18px 0;border-top:1px solid #d4e2ef;color:#486680;font-size:12px;line-height:1.5}
+.lm-public-footer strong{color:#17466d;font-size:13px}
+.lm-public-footer p{margin:4px 0 0;max-width:650px;line-height:1.5}
+.lm-public-footer a{color:#145b98!important;text-decoration:underline}
+.lm-footer-access{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.main .lm-public-footer #lm-motion-toggle{min-height:44px;background:#fff!important;color:#155b9d!important;border:1px solid #c9ddef!important;border-radius:8px;font-size:13px;padding:8px 12px}
+.main .lm65-real-highlights .lm65-nav{padding:4px 10px;gap:8px}
+.main .lm65-real-highlights .lm65-media{min-width:0}
+.main .lm65-real-highlights .lm65-visual.is-video video{object-fit:contain!important}
+@media(max-width:1050px) and (min-width:681px){
+ .main .lm-journey{padding:16px;margin-bottom:12px}
+ .main .lm-journey-title h1{font-size:29px;line-height:1.15}
+ .main .lm-journey-title p{font-size:14px;margin:5px 0 10px}
+ .main .lm-journey .lm-journey-card{min-height:67px;padding:8px;gap:7px}
+ .main .lm-journey-icon{width:34px;height:34px;flex-basis:34px}
+ .main .lm-journey-icon svg{width:20px;height:20px}
+ .main .lm-journey-card strong{font-size:14px}
+ .main .lm-journey-card small{font-size:11px}
+ .main .lm-journey-arrow{font-size:20px}
+ .main .lm65-real-highlights{grid-template-columns:minmax(0,.94fr) minmax(0,1.16fr)}
+ .main .lm65-real-highlights .lm65-copy{padding:16px!important;gap:8px}
+ .main .lm65-real-highlights .lm65-copy h2{font-size:clamp(24px,3.4vw,32px);line-height:1.15}
+ .main .lm65-real-highlights .lm65-copy p{font-size:14px;line-height:1.45}
+ .main .lm65-real-highlights .lm65-media{padding:10px}
+ .main .lm65-real-highlights .lm65-visual{aspect-ratio:1.95}
+ .main .lm65-real-highlights .lm65-visual.is-video{aspect-ratio:16/9}
+}
+@media(max-width:680px){
+ .main .lm-journey{padding:10px;margin-bottom:10px;border-radius:14px}
+ .main .lm-journey-title h1{font-size:23px;line-height:1.17;margin:5px 0 4px}
+ .main .lm-journey-title p{font-size:13px;line-height:1.4;margin:0 0 8px}
+ .main .lm-journey-kicker{font-size:10px;letter-spacing:.09em}
+ .main .lm-journey-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .main .lm-journey .lm-journey-card{display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;min-height:80px;padding:6px 4px;border-radius:10px}
+ .main .lm-journey-icon{width:31px;height:31px;flex:0 0 31px;border-radius:8px}
+ .main .lm-journey-icon svg{width:19px;height:19px}
+ .main .lm-journey-card>span:nth-child(2){flex:0 1 auto;min-height:28px;display:grid;place-items:center}
+ .main .lm-journey-card strong{font-size:12px;line-height:1.2;overflow-wrap:normal}
+ .main .lm-journey-card small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+ .main .lm-journey-arrow{display:none}
+ .main .lm65-real-highlights{grid-template-columns:1fr;border-radius:14px;margin:0 0 14px}
+ .main .lm65-real-highlights .lm65-media{padding:8px;min-height:0}
+ .main .lm65-real-highlights .lm65-visual,.main .lm65-real-highlights .lm65-visual.is-video{aspect-ratio:2.15;max-height:178px}
+ .main .lm65-real-highlights .lm65-copy{padding:12px!important;gap:7px}
+ .main .lm65-real-highlights .lm65-copy h2{font-size:clamp(22px,5.7vw,25px);line-height:1.14;letter-spacing:-.025em}
+ .main .lm65-real-highlights .lm65-copy p{font-size:14px;line-height:1.4}
+ .main .lm65-real-highlights .lm65-kicker{font-size:10px;letter-spacing:.10em}
+ .main .lm65-real-highlights .lm65-cta{font-size:13px;min-height:44px;padding:9px 14px}
+ .main .lm65-real-highlights .lm65-nav{padding:2px 5px;gap:4px}
+ .main .lm65-real-highlights .lm65-dot{width:22px;min-width:22px}
+ .main .lm65-real-highlights .lm65-slide-status{font-size:11px}
+ .lm-public-footer{font-size:12px;margin-bottom:65px;padding:12px 0}
+}
+.lm-journey-short{display:none}
+@media(max-width:680px){
+ .lm-journey-wide{display:none}.lm-journey-short{display:inline}
+ .main .lm-journey .lm-journey-card{min-height:72px}
+ .main .lm65-real-highlights .lm65-visual,.main .lm65-real-highlights .lm65-visual.is-video{aspect-ratio:2.3;max-height:166px}
+ .main .lm65-real-highlights .lm65-nav{justify-content:flex-start;padding:2px 9px;gap:3px}
+ .main .lm65-real-highlights .lm65-dot{width:20px;min-width:20px}
+ .main .lm65-real-highlights .lm65-slide-status{display:none}
+}
+@media(max-width:380px){
+ .main .lm-journey{padding:8px}
+ .main .lm-journey .lm-journey-card{min-height:65px;gap:3px;padding:4px}
+ .main .lm-journey-icon{width:29px;height:29px;flex-basis:29px}
+ .main .lm-journey-card>span:nth-child(2){min-height:26px}
+ .main .lm65-real-highlights .lm65-copy{padding:10px!important}
+}
+/* Home's six discovery cards: compact tablet grid and phone list, not desktop-sized tiles. */
+@media(max-width:1050px){
+ .main .lm-explore-heading{margin:0 0 12px;gap:10px}
+ .main .lm-explore-heading h2{font-size:clamp(22px,3.1vw,29px);line-height:1.18;margin:5px 0 6px}
+ .main .lm-explore-heading p{font-size:14px;line-height:1.45}
+ .main .lm-explore-grid{gap:10px}
+ .main .lm-explore-card{border-radius:13px}
+ .main .lm-explore-card-art{height:76px}
+ .main .lm-explore-card-art .lm-explore-symbol{transform:scale(.82)}
+ .main .lm-explore-card-body{padding:12px}
+ .main .lm-explore-card-body h3{font-size:17px;line-height:1.24;margin:6px 0}
+ .main .lm-explore-card-body p{font-size:13px;line-height:1.45;margin:0 0 6px}
+ .main .lm-explore-category{font-size:10px;color:#2d6495!important;letter-spacing:.085em}
+ .main .lm-explore-link{min-height:44px;color:#145b9d!important;font-size:13px;gap:5px}
+ .main .lm-explore-bottom{margin-top:12px;padding:13px;gap:9px}
+}
+@media(max-width:680px){
+ .main .lm-explore-grid{grid-template-columns:1fr!important;gap:8px}
+ .main .lm-explore-card{display:grid!important;grid-template-columns:64px minmax(0,1fr);align-items:stretch}
+ .main .lm-explore-card-art{height:auto;min-height:100%;border-radius:0;align-items:center}
+ .main .lm-explore-card-art .lm-explore-orb{display:none}
+ .main .lm-explore-card-art .lm-explore-symbol{transform:none;width:42px;height:42px;display:grid;place-items:center}
+ .main .lm-explore-card-art .lm-explore-symbol svg{width:29px;height:29px}
+ .main .lm-explore-card-body{padding:9px 10px;gap:0;min-width:0}
+ .main .lm-explore-card-body h3{font-size:16px;line-height:1.2;margin:4px 0}
+ .main .lm-explore-card-body p{font-size:13px;line-height:1.4;margin:0 0 2px}
+ .main .lm-explore-category{font-size:10px;letter-spacing:.06em;line-height:1.25}
+ .main .lm-explore-link{min-height:44px;padding:4px 0!important;font-size:13px}
+ .main .lm-explore-heading{padding:0;margin-bottom:9px}
+ .main .lm-explore-heading h2{font-size:22px;line-height:1.16}
+ .main .lm-explore-heading p{font-size:13px;line-height:1.43}
+ .main .lm-explore-bottom{padding:11px;margin-top:10px}
+}
