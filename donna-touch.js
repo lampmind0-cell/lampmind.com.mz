@@ -30,7 +30,7 @@
  function remember(k,el){const r=el.getBoundingClientRect();const p={x:r.left,y:r.top};positions.set(k,p);try{const all=read();all[k]=p;localStorage.setItem(KEY,JSON.stringify(all))}catch{}}
  const saved=read();
  for(const [k] of els){const pos=saved[k];if(pos&&Number.isFinite(pos.x)&&Number.isFinite(pos.y))positions.set(k,{x:pos.x,y:pos.y})}
- function reflow(){updateViewport();for(const [k,el] of els){if(!visible(el))continue;const pos=positions.get(k);if(pos){place(el,pos.x,pos.y);continue;}if(el.classList.contains('donna-positioned')){const r=el.getBoundingClientRect();place(el,r.left,r.top);}}}
+ function reflow(){updateViewport();for(const [k,el] of els){if(!visible(el))continue;const pos=positions.get(k);if(pos){place(el,pos.x,pos.y);continue;}if(el.classList.contains('donna-positioned')||k==='panel'){const r=el.getBoundingClientRect();place(el,r.left,r.top);}}}
  // Hidden panel has no measurable dimensions. Position it only when actually open.
  let wasOpen=panel.classList.contains('open');const observer=new MutationObserver(()=>{const open=panel.classList.contains('open');if(open&&!wasOpen)reflow();wasOpen=open});
  observer.observe(panel,{attributes:true,attributeFilter:['class']});
@@ -39,7 +39,7 @@
  addEventListener('load',schedule,{once:true});
  addEventListener('resize',schedule,{passive:true});
  addEventListener('orientationchange',schedule,{passive:true});
- window.visualViewport?.addEventListener('load',schedule,{once:true});
+ window.visualViewport?.addEventListener('resize',schedule,{passive:true});
  addEventListener('resize',schedule,{passive:true});
  window.visualViewport?.addEventListener('scroll',schedule,{passive:true});
  function attach(el,handle,k){
