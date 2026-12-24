@@ -1,0 +1,38 @@
+PASS config missing, prod or unexpected origin fail closed before any provider
+PASS no session, forged cookie, wrong Origin rejected
+PASS role from app_metadata, exact founder ID, factor enrollment, official user verification and expiration
+PASS login cookie HttpOnly/Secure/SameSite, no returned tokens, AAL1 blocked and AAL2 verified
+PASS AAL2 local fallback when AI OFF, rejects free text/tenant override; no provider call
+PASS one authenticated mock generation and atomic cap deny parallel second
+PASS login throttle D1, IP only digest, no unauthorized Supabase calls after cap
+PASS logout clears cookie, no unverified answer on expired signed session
+TOTAL 8 studio auth/ledger local contract checks
+PASS 360 IA bloqueada sem sessão, login separado
+PASS 360 FAQ local existente funciona sem rede/conta
+PASS 360 AAL1 não permite IA
+PASS 360 palavra-passe limpa após submit
+PASS 360 AAL2 fixture permite consulta
+PASS 360 sessão de teste HttpOnly Secure Strict
+PASS 360 resposta fixture rotulada simulação, não IA real
+PASS 360 facto oficial separado
+PASS 360 quota esgotada fallback francês honesto
+PASS 360 máximo 1 fixture, sem segunda chamada
+PASS 360 logout bloqueia nova consulta
+PASS 360 layout sem overflow
+PASS 360 nenhuma ligação externa do navegador
+PASS 360 sem erro JavaScript
+PASS 1366 IA bloqueada sem sessão, login separado
+PASS 1366 FAQ local existente funciona sem rede/conta
+PASS 1366 AAL1 não permite IA
+PASS 1366 palavra-passe limpa após submit
+PASS 1366 AAL2 fixture permite consulta
+PASS 1366 sessão de teste HttpOnly Secure Strict
+PASS 1366 resposta fixture rotulada simulação, não IA real
+PASS 1366 facto oficial separado
+PASS 1366 quota esgotada fallback francês honesto
+PASS 1366 máximo 1 fixture, sem segunda chamada
+PASS 1366 logout bloqueia nova consulta
+PASS 1366 layout sem overflow
+PASS 1366 nenhuma ligação externa do navegador
+PASS 1366 sem erro JavaScript
+TOTAL 28 actual Chromium HTTP browser checks (mock identity and AI only)

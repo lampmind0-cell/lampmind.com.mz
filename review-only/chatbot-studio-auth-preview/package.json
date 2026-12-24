@@ -1,0 +1,1 @@
+{"name":"lampmind-chatbot-studio-auth-preview","version":"1.0.0","private":true,"type":"module","scripts":{"test:contract":"node verify-studio-preview-auth.mjs","test:browser":"node verify-studio-preview-browser.mjs","test":"npm run test:contract && npm run test:browser"},"devDependencies":{"playwright":"1.62.1"}}
