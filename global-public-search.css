@@ -1,0 +1,5 @@
+.lm-search-group-heading{padding:8px 10px 4px;font-size:11px;letter-spacing:.04em;font-weight:700;color:#235782;text-transform:uppercase;background:#edf5fc;border-radius:6px}
+.lm-search-result:focus-visible,.lm-donna-guide-link:focus-visible{outline:3px solid #177dc4;outline-offset:-2px}
+.lm-donna-guide{display:grid;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid #ccdef0}
+.lm-donna-guide>strong{font-size:11px;color:#355b7c;text-transform:uppercase;letter-spacing:.04em}
+.lm-donna-guide-link{font-size:12px;text-align:left;white-space:normal;overflow-wrap:anywhere;padding:8px 10px!important;background:#fff!important;color:#18568d!important;border:1px solid #c8def1!important;border-radius:8px;min-height:36px;cursor:pointer}
