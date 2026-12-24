@@ -15,7 +15,7 @@ export function validateDraft(kind,data){
  }
  if(kind==='chatbot'){for(const [k,max] of Object.entries({language:8,greeting_en:400,greeting_fr:400,greeting_es:400})){if(!Object.hasOwn(data,k))continue;if(typeof data[k]!=='string'||data[k].length>max)throw Error('Campo de idioma ou saudação inválido.');if(k==='language'&&!['auto','pt','en','fr','es'].includes(data[k]))throw Error('Idioma inválido.');clean[k]=data[k];}}
  if(!clean.name.trim()||(kind==='website'&&!clean.summary.trim())||(kind==='chatbot'&&(clean.name.trim().length<2||!clean.greeting.trim())))throw Error('Preenche os campos obrigatórios.');
- if(kind==='website'&&(!['negocio','portfolio','educacao'].includes(clean.type)||!['azul','verde','violeta'].includes(clean.theme)))throw Error('Tipo de website ou paleta inválidos.');
+ if(kind==='website'&&(!['negocio','portfolio','educacao'].includes(clean.type)||!['azul','verde','violeta','terracota','bordeaux','editorial','corporativo','salvia','industrial'].includes(clean.theme)))throw Error('Tipo de website ou paleta inválidos.');
  return clean;
 }
 export function encodeDraft(kind,data){return JSON.stringify({format:'lampmind-studio-project',version:1,kind,data:validateDraft(kind,data)},null,2)}
