@@ -1,3 +1,4 @@
+import {renderGallery,templateProject} from './website-gallery.mjs';
 import {themes} from './website-generator.mjs';
 import {readLocalReference} from './reference-files.mjs';
 import {decodeVisual,encodeVisual,makeProject,validateProject,editProject,moveSection,addSection,removeSection,selectionMetadata,visualHTML,imageData} from './website-visual-state.mjs';
@@ -29,7 +30,18 @@ function render(){if(!project)return;const c=$('visual-canvas'),{accent,ink,bg}=
  $('clear-image').disabled=!(s?s.image:project.logo);$('visual-layout').hidden=false;$('website-preview').srcdoc=visualHTML(project);$('website-export').disabled=false;$('undo').disabled=!past.length;$('redo').disabled=!future.length;$('add-section').disabled=$('add-cards').disabled=project.sections.length>=12;selectionMetadata(project,selected);
 }
 function commit(q){q=validateProject(q);if(project&&encodeVisual(q)===encodeVisual(project))return;if(project){past.push(project);if(past.length>20)past.shift()}project=q;future=[];render();persist();report('Website actualizado. Podes continuar a editar ou descarregar o HTML. Nenhum site foi publicado.')}
-function load(q){project=validateProject(q);clearRefs();selected='brand';past=[];future=[];form.elements.name.value=project.brand;form.elements.theme.value=project.theme;form.elements.type.value=project.type;form.elements.summary.value=project.sections.find(s=>s.kind==='hero')?.body||project.sections[0].body;form.elements.offer.value=project.sections.find(s=>s.kind==='cards')?.body||'';render();persist()}
+let galleryBusy=false;
+renderGallery($('template-gallery'),guard(async(id,button)=>{
+ if(galleryBusy)return;
+ if(project&&!confirm('Usar este modelo substitui o projecto aberto. Podes desfazer. Continuar?'))return;
+ galleryBusy=true;button.disabled=true;$('gallery-status').textContent='A preparar modelo…';
+ try{const q=await templateProject(id);selected='brand';commit(q);
+ form.elements.name.value=q.brand;form.elements.theme.value=q.theme;form.elements.type.value=q.type;form.elements.summary.value=q.sections[0].body;form.elements.offer.value=q.sections[1].body;
+ $('gallery-status').textContent='Modelo carregado. Personaliza os textos, as cores e a fotografia.';$('visual-layout').scrollIntoView({block:'start'});$('visual-canvas').querySelector('button')?.focus({preventScroll:true});
+ }catch(err){$('gallery-status').textContent=err.message;throw err}finally{galleryBusy=false;button.disabled=false}
+}));
+function syncForm(){form.elements.name.value=project.brand;form.elements.theme.value=project.theme;form.elements.type.value=project.type;form.elements.summary.value=project.sections.find(s=>s.kind==='hero')?.body||project.sections[0].body;form.elements.offer.value=project.sections.find(s=>s.kind==='cards')?.body||''}
+function load(q){project=validateProject(q);clearRefs();selected='brand';past=[];future=[];syncForm();render();persist()}
 form.addEventListener('submit',guard(e=>{e.preventDefault();if(project&&!confirm('Criar a partir dos campos iniciais substitui as secções actuais. Continuar?'))return;const q=makeProject(data());if(project){clearRefs();refStatus('As referências do projecto anterior foram retiradas.')}commit(q);selected='brand';render()}));
 form.addEventListener('input',()=>{if(project)report('Campos iniciais alterados. Para manter as secções existentes, usa o editor visual. Criar website substitui o modelo.')});
 for(const f of ['brand','theme','title','body','alt','cta','target'])$('edit-'+f).addEventListener('change',guard(e=>commit(editProject(project,selected,f,e.target.value))));
@@ -39,8 +51,8 @@ $('move-up').addEventListener('click',guard(()=>commit(moveSection(project,selec
 $('move-down').addEventListener('click',guard(()=>commit(moveSection(project,selected,1))));
 $('remove-section').addEventListener('click',guard(()=>{if(confirm('Remover a secção seleccionada? Podes desfazer.'))commit(removeSection(project,selected))}));
 for(const [id,kind] of [['add-section','text'],['add-cards','cards']])$(id).addEventListener('click',guard(()=>{const q=addSection(project,kind);selected=q.sections.at(-1).id;commit(q)}));
-$('undo').addEventListener('click',()=>{if(!past.length)return;future.push(project);project=past.pop();render();persist();report('Alteração desfeita.')});
-$('redo').addEventListener('click',()=>{if(!future.length)return;past.push(project);project=future.pop();render();persist();report('Alteração refeita.')});
+$('undo').addEventListener('click',()=>{if(!past.length)return;future.push(project);project=past.pop();syncForm();render();persist();report('Alteração desfeita.')});
+$('redo').addEventListener('click',()=>{if(!future.length)return;past.push(project);project=future.pop();syncForm();render();persist();report('Alteração refeita.')});
 for(const b of document.querySelectorAll('[data-width]'))b.addEventListener('click',()=>$('website-preview').style.width=b.dataset.width);
 function download(content,type,name){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 $('website-export').addEventListener('click',guard(()=>download(visualHTML(project),'text/html;charset=utf-8','lampmind-website.html')));

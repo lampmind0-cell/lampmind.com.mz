@@ -1,5 +1,5 @@
 // Reusable local website renderer. No model/provider, network or publishing.
-export const themes=Object.freeze({azul:{accent:'#115bb4',ink:'#17344d',bg:'#f1f7fc'},verde:{accent:'#17653a',ink:'#163d28',bg:'#edf9f2'},violeta:{accent:'#6741ad',ink:'#31274c',bg:'#f6f2fd'}});
+export const themes=Object.freeze({azul:{accent:'#115bb4',ink:'#17344d',bg:'#f1f7fc'},verde:{accent:'#17653a',ink:'#163d28',bg:'#edf9f2'},violeta:{accent:'#6741ad',ink:'#31274c',bg:'#f6f2fd'},terracota:{accent:'#943e2d',ink:'#412c22',bg:'#fbf3e8'},bordeaux:{accent:'#633328',ink:'#35271d',bg:'#fbf5e7'},editorial:{accent:'#343433',ink:'#292724',bg:'#f4f1eb'},corporativo:{accent:'#294a53',ink:'#18333c',bg:'#eef5f5'},salvia:{accent:'#346055',ink:'#213f37',bg:'#eff6ec'},industrial:{accent:'#243449',ink:'#243449',bg:'#f3f3ef'}});
 const formats=Object.freeze({negocio:'Serviços',portfolio:'Projectos',educacao:'Recursos'});
 const clean=(v,max)=>String(v??'').trim().slice(0,max);
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
