@@ -8,8 +8,9 @@ const categoryLabels=Object.freeze({support:"Atendimento e perguntas frequentes"
 const levelLabels=Object.freeze({faq:"FAQ configurado",knowledge:"Assistente especializado",ai:"Assistente com IA generativa",automation:"Automação e integrações"});
 const channelLabels=Object.freeze({website:"Website",link:"Link dedicado",qr:"Código QR",whatsapp:"WhatsApp Business",instagram:"Instagram / Messenger",telegram:"Telegram"});
 const extraLabels=Object.freeze({content:"Textos e conteúdos",design:"Design personalizado",seo:"SEO adicional",integrations:"Integrações avançadas"});
-const domainLabels=Object.freeze({undecided:"A decidir",owned:"Domínio próprio existente",independent:"Domínio adquirido directamente pelo cliente",lampmind:"Subdomínio LampMind (futuro)",custom:"Domínio personalizado pago"});
-const hostingLabels=Object.freeze({undecided:"A decidir",owned:"Alojamento do cliente",free:"Alojamento gratuito quando adequado",managed:"Alojamento gerido",local:"Protótipo local sem publicação"});
+const domainLabels=Object.freeze({undecided:"A decidir",owned:"Domínio próprio existente",lampmind:"Endereço LampMind (publicação futura)",custom:"Domínio personalizado gerido pela LampMind"});
+const countryLabels=Object.freeze({other:"Outro país / a confirmar",angola:"Angola",portugal:"Portugal",brasil:"Brasil","south-africa":"África do Sul","cabo-verde":"Cabo Verde",uk:"Reino Unido",usa:"Estados Unidos"});
+const hostingLabels=Object.freeze({undecided:"A decidir",owned:"Alojamento existente do cliente",free:"Publicação estática gratuita na LampMind (futura)",managed:"Alojamento independente gerido (pago)",local:"Protótipo local sem publicação"});
 const label=(obj,value,fallback)=>Object.prototype.hasOwnProperty.call(obj,value)?value:fallback;
 const money=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" MZN";
 const quoted="A cotar";
@@ -20,10 +21,13 @@ function normalized(input={}) {
  const scope=scopeOptions[webStatus].find(s=>s.id===input.webScope)||scopeOptions[webStatus][0];
  const channels=Array.from(new Set(Array.isArray(input.channels)?input.channels:[])).filter(v=>Object.prototype.hasOwnProperty.call(channelLabels,v));
  const extras=Array.from(new Set(Array.isArray(input.extras)?input.extras:[])).filter(v=>Object.prototype.hasOwnProperty.call(extraLabels,v));
- return {service,market:input.market==="international"?"international":"moz",webStatus,webScope:scope.id,domain:label(domainLabels,input.domain,"undecided"),chatCategory:label(categoryLabels,input.chatCategory,"support"),chatLevel:label(levelLabels,input.chatLevel,"faq"),channels,hosting:label(hostingLabels,input.hosting,"undecided"),maintenance:input.maintenance==="yes"?"yes":"none",extras};
+ return {service,market:input.market==="international"?"international":"moz",country:label(countryLabels,input.country,"other"),webStatus,webScope:scope.id,domain:label(domainLabels,input.domain,"undecided"),chatCategory:label(categoryLabels,input.chatCategory,"support"),chatLevel:label(levelLabels,input.chatLevel,"faq"),channels,hosting:label(hostingLabels,input.hosting,"undecided"),hostingCycle:input.hostingCycle==="annual"?"annual":"monthly",maintenance:input.maintenance==="yes"?"yes":"none",extras};
 }
 export function estimate(input={}) {
  const s=normalized(input);const hasWeb=s.service!=="chatbot",hasChat=s.service!=="website";
+ const hasDomain=hasWeb||(hasChat&&s.channels.some(c=>c==="link"||c==="qr"));
+ const country=s.market==="international"?countryLabels[s.country]:"Moçambique";
+ const freeCandidate=s.hosting==="free"&&hasWeb&&s.webStatus==="new"&&["page","five"].includes(s.webScope)&&!s.extras.includes("integrations")&&(!hasChat||(s.chatLevel==="faq"&&s.channels.every(c=>["website","link","qr"].includes(c))));
  const initial=[],recurring=[],usage=[],pending=[],flags=[];
  let known=0,initialQuote=false,monthlyQuote=false,annualQuote=false;
  function addBase(name,price){
@@ -36,21 +40,24 @@ export function estimate(input={}) {
   addBase(scope.label,scope.price);
   if(scope.price===null)pending.push("Âmbito do website e condições técnicas, antes de fixar o preço.");
   else pending.push("Confirmação da dimensão, conteúdos, revisão e âmbito do website.");
+ }
+ if(hasDomain){
   if(s.domain==="custom"){
-   recurring.push(item("Domínio próprio · registo e renovação anuais",quoted+" (anual)"));
-   annualQuote=true;pending.push("Extensão, disponibilidade, titularidade em nome do cliente, registo inicial e preço de renovação anual do domínio próprio. Compra pela LampMind apenas após aprovação e pagamento autorizado. Registo não efectuado.");
+   addExtra("Registo inicial de domínio gerido","Extensão, disponibilidade, preço de primeiro registo, titularidade em nome do cliente e fornecedor autorizado a confirmar. A compra só ocorre após aprovação, pagamento liquidado e fundos disponíveis; nenhum domínio reservado.");
+   recurring.push(item("Domínio próprio · renovação anual",quoted+" (anual, LampMind)"));
+   annualQuote=true;
+   pending.push("Preço de renovação anual distinto do preço do primeiro registo. Sem renovação automática sem autorização.");
   }else if(s.domain==="owned"){
-   recurring.push(item("Renovação do domínio existente","Fornecedor do cliente (anual)"));
-   pending.push("Acesso autorizado e renovação do domínio mantidos pelo cliente; montante segundo o contrato existente.");
-  }else if(s.domain==="independent"){
-   recurring.push(item("Registo e renovação do domínio pelo cliente","Fornecedor escolhido pelo cliente (anual)"));
-   annualQuote=true;pending.push("O cliente escolhe o fornecedor e adquire o domínio directamente em seu nome. Preço de registo e renovação anual do fornecedor a confirmar; não é cobrado pela LampMind.");
+   addExtra("Configuração / migração do domínio existente","Acesso DNS autorizado, titularidade preservada; manutenção do contrato actual até eventual migração acordada.");
+   recurring.push(item("Renovação do domínio existente","Contrato do cliente até migração"));
+   pending.push("Confirmar encargos já contratados; a gestão ou transferência futura à LampMind depende de autorização e cotação.");
   }else if(s.domain==="lampmind"){
-   recurring.push(item("Subdomínio LampMind","Futuro · incluído no plano básico só quando disponível"));
-   annualQuote=true;pending.push("A disponibilidade efectiva do subdomínio LampMind e condições do plano básico ainda precisam de confirmação. Não existe registo reservado.");
-   flags.push("Subdomínio LampMind é uma opção futura, não um endereço disponível neste momento.");
+   recurring.push(item("Endereço LampMind","Futuro · incluído na publicação estática só quando disponível"));
+   annualQuote=true;pending.push("A disponibilidade da publicação na plataforma própria ainda precisa de validação. Não existe endereço reservado, domínio personalizado incluído ou conta de alojamento revendida.");
+   flags.push("Endereço LampMind é uma opção de publicação futura, não um endereço disponível neste momento.");
+   if(s.hosting!=="free"&&s.hosting!=="undecided")flags.push("A atribuição futura de endereço LampMind pertence à publicação na plataforma própria; confirma a compatibilidade com o alojamento escolhido.");
   }else{
-   recurring.push(item("Endereço e domínio","A definir (anual, se aplicável)"));annualQuote=true;pending.push("Escolher tipo de endereço e confirmar eventual custo anual.");
+   recurring.push(item("Endereço e domínio","A definir (registo inicial / anual, se aplicável)"));annualQuote=true;pending.push("Escolher tipo de endereço e confirmar custo de registo inicial e eventual custo anual.");
   }
  }
  if(hasChat){
@@ -81,21 +88,28 @@ export function estimate(input={}) {
   }
  }
  if(s.hosting==="owned"){
-  recurring.push(item("Alojamento existente","Fornecedor do cliente"));
-  usage.push("Recursos e limites segundo o contrato de alojamento do cliente; reavaliar se o projecto ultrapassar a capacidade.");
+  addExtra("Configuração em alojamento existente","Avaliar recursos, acesso autorizado, migração e preço da configuração; contrato do fornecedor permanece até eventual alteração acordada.");
+  recurring.push(item("Alojamento existente","Contrato do cliente até migração"));
+  usage.push("Recursos e limites segundo o contrato de alojamento existente; nenhum novo fornecedor contratado neste plano.");
  }else if(s.hosting==="free"){
-  recurring.push(item("Alojamento gratuito elegível","A confirmar"));monthlyQuote=true;
-  pending.push("Confirmar se o projecto se enquadra num alojamento gratuito e o que acontece se exceder os limites.");
-  usage.push("Armazenamento, tráfego, limites de pedidos e funcionalidades dependem da plataforma gratuita; sem promessa de capacidade ilimitada.");
+  recurring.push(item("Publicação estática gratuita na LampMind",freeCandidate?"0 MZN/mês proposto · se aprovada":"Elegibilidade a confirmar"));
+  monthlyQuote=!freeCandidate||monthlyQuote;
+  pending.push("Publicação gratuita dentro da plataforma própria, futura e com capacidade partilhada: elegibilidade, disponibilidade, limites propostos e conteúdo autorizado precisam de confirmação.");
+  usage.push("Limites propostos para a publicação estática: 1 publicação por cliente, até 5 páginas, 10 MiB no total, 2 MiB por ficheiro. Não inclui base de dados, funções de servidor, e-mail, pagamentos, manutenção, conta de fornecedor para o cliente nem código arbitrário.");
+  usage.push("Sem disponibilidade contratual, garantia de capacidade ilimitada ou prazo vitalício. Se ultrapassados os limites, proposta alternativa antes de qualquer mudança, sem cobrança automática.");
+  if(!freeCandidate)flags.push("A combinação escolhida não pode ser assumida como publicação estática gratuita; o âmbito ou funções dinâmicas seleccionadas exigem análise e possível solução independente cotada.");
+  if(hasDomain&&(s.domain==="owned"||s.domain==="custom"))flags.push("O domínio próprio não é incluído nesta publicação gratuita. A ligação a domínio próprio exige solução elegível/autorizada; não é garantida pela opção gratuita.");
  }else if(s.hosting==="managed"){
-  recurring.push(item("Alojamento gerido",quoted+" (mensal, proposta)"));monthlyQuote=true;
-  usage.push("Capacidade de alojamento e limites de tráfego, armazenamento e utilização por mês: a definir no orçamento.");
+  addExtra("Preparação e configuração do alojamento pago","Fornecedor de alojamento independente autorizado para gestão de clientes, capacidade, preço e configuração a confirmar. Só contratar depois de aprovação, pagamento liquidado e fundos disponíveis.");
+  recurring.push(item("Alojamento independente gerido",quoted+(s.hostingCycle==="annual"?" (anual, LampMind)":" (mensal, LampMind)")));
+  if(s.hostingCycle==="annual")annualQuote=true;else monthlyQuote=true;
+  usage.push("Capacidade de alojamento, limites de tráfego e armazenamento, periodicidade e termos do fornecedor autorizado: a definir na proposta.");
  }else if(s.hosting==="local"){
   recurring.push(item("Alojamento","Sem publicação (protótipo local)"));
   usage.push("Protótipo local: não inclui publicação online, domínio activo ou serviço de alojamento.");
-  if((hasWeb&&s.domain!=="undecided")||(hasChat&&s.channels.length)){flags.push("Escolheste um protótipo local: qualquer endereço, instalação no website ou canal público só poderá existir após novo acordo de publicação.");pending.push("Resolver a opção de publicação antes de activar domínio ou qualquer canal público.");}
+  if((hasDomain&&s.domain!=="undecided")||(hasChat&&s.channels.length)){flags.push("Escolheste um protótipo local: qualquer endereço, instalação no website ou canal público só poderá existir após acordo de publicação.");pending.push("Resolver a opção de publicação antes de activar domínio ou qualquer canal público.");}
  }else{
-  recurring.push(item("Alojamento","A definir (mensal, se aplicável)"));monthlyQuote=true;usage.push("A capacidade e os limites de alojamento serão definidos na proposta.");
+  recurring.push(item("Alojamento","A definir (mensal ou anual, se aplicável)"));monthlyQuote=true;usage.push("A capacidade, elegibilidade e periodicidade do alojamento serão definidas na proposta.");
  }
  if(s.maintenance==="yes"){
   recurring.push(item("Manutenção opcional",quoted+" (mensal)"));monthlyQuote=true;pending.push("Frequência, suporte, actualizações e preço da manutenção recorrente.");
@@ -104,27 +118,28 @@ export function estimate(input={}) {
   addExtra(extraLabels[e],extraLabels[e]+": requisitos adicionais e valor a confirmar.");
   if(e==="integrations"){monthlyQuote=true;recurring.push(item("Serviços externos das integrações","A cotar se aplicável"));usage.push("Integrações externas: regras, limites, disponibilidade e custos de utilização a confirmar.");}
  }
- pending.push("Confirmação por escrito de encargos de terceiros, impostos aplicáveis, prazos, entregas, suporte e valor total. Não há renovação automática sem autorização.");
+ pending.push("Encargos do fornecedor discriminados na proposta da LampMind, impostos aplicáveis, prazos, entregas, suporte e valor total a confirmar por escrito. Sem renovação automática, cobrança de excedentes ou mudança de plano sem autorização.");
  const initialTotal=known?"Desde "+money(known)+(initialQuote?" + cotação":""):"Sob orçamento";
  let initialNote=initialQuote?(known?"Parcela de referência conhecida; os itens a cotar ainda não estão incluídos no total.":"Ainda não existem valores de referência aplicáveis a este âmbito."):"Preço de entrada de referência, não preço final. Encargos adicionais e impostos serão confirmados no orçamento.";
  if(s.market==="international"){initialNote+=" Referências locais em MZN, sem conversão; moeda, preço final e condições internacionais a confirmar na proposta.";pending.push("Proposta internacional: acordar moeda, condições comerciais, impostos e encargos aplicáveis; não há pagamento multimoeda neste planeamento.");}
- const monthlyTotal=monthlyQuote?"A confirmar":"Sem mensalidade LampMind seleccionada";
- const monthlyNote=monthlyQuote?"Valor mensal ou por utilização a cotar.":"Não inclui contratos mantidos directamente com terceiros, se existirem.";
- const annualTotal=annualQuote?"A confirmar":hasWeb&&s.domain==="owned"?"Fornecedor do cliente":"Sem custo anual seleccionado";
- const annualNote=annualQuote?"Registo, renovação ou disponibilidade a confirmar.":"Outros encargos de terceiros, quando aplicáveis, serão discriminados.";
- const billing=s.service==="both"?"É possível propor uma factura única mediante acordo escrito de cobrança e regras aplicáveis. As parcelas inicial, mensal, anual e eventuais custos de utilização continuam discriminadas.":"Facturação e periodicidade a acordar por escrito. Se houver mais de um serviço, pode ser proposta factura conjunta, sem misturar encargos nem esconder parcelas.";
- const context=serviceLabels[s.service]+(s.market==="international"?" · Cliente internacional":" · Moçambique")+(hasWeb?" · "+(s.webStatus==="new"?"Criação":"Melhoria"):"")+(hasChat?" · "+categoryLabels[s.chatCategory]:"");
- return {state:s,hasWeb,hasChat,context,known,initialQuote,monthlyQuote,annualQuote,initialTotal,initialNote,monthlyTotal,monthlyNote,annualTotal,annualNote,initial,recurring,usage,pending,flags,billing};
+ const monthlyTotal=monthlyQuote?"A confirmar":freeCandidate?"0 MZN proposto (se aprovada)":"Sem mensalidade LampMind seleccionada";
+ const monthlyNote=monthlyQuote?"O valor mensal ou por utilização será discriminado antes da contratação.":freeCandidate?"Apenas publicação estática elegível e futura.":"Contratos existentes do cliente mantêm-se até migração acordada.";
+ const annualTotal=annualQuote?"A confirmar":hasDomain&&s.domain==="owned"?"Contrato existente":"Sem custo anual seleccionado";
+ const annualNote=annualQuote?"Renovação de domínio, alojamento anual ou disponibilidade a confirmar.":"Custos já existentes permanecem no contrato do cliente até migração autorizada.";
+ const billing="Nos serviços geridos, o cliente paga apenas à LampMind pelos encargos acordados, sem cobrança separada pelo fornecedor. "+(s.service==="both"?"É possível propor uma factura única mediante acordo escrito e regras aplicáveis.":"Facturação e periodicidade a acordar por escrito.")+" As parcelas inicial, mensal, anual e por utilização continuam discriminadas.";
+ const fundsGate="A aquisição e activação de serviços pagos só pode começar após proposta aprovada, pagamento efectivamente liquidado, fundos disponíveis e confirmação do preço/disponibilidade do fornecedor autorizado. Sem pré-financiamento pela LampMind; se condições mudarem, nova autorização ou devolução conforme acordado. A automatização ainda não está operacional e este plano não recolhe dados de cartão, não recebe dinheiro nem activa serviços.";
+ const context=serviceLabels[s.service]+" · "+(s.market==="international"?"Internacional: "+country:country)+(hasWeb?" · "+(s.webStatus==="new"?"Criação":"Melhoria"):"")+(hasChat?" · "+categoryLabels[s.chatCategory]:"");
+ return {state:s,hasWeb,hasChat,hasDomain,country,freeCandidate,fundsGate,context,known,initialQuote,monthlyQuote,annualQuote,initialTotal,initialNote,monthlyTotal,monthlyNote,annualTotal,annualNote,initial,recurring,usage,pending,flags,billing};
 }
 export function report(e){
  const lines=a=>a.map(x=>"- "+x.name+": "+x.value).join("\n");
- return ["LAMPMIND | RESUMO DO PLANO", e.context,"Planeamento local, sem compromisso. Não é encomenda, proposta vinculativa ou factura.","","INVESTIMENTO INICIAL: "+e.initialTotal,e.initialNote,lines(e.initial),"","MENSAL: "+e.monthlyTotal,e.monthlyNote,"ANUAL: "+e.annualTotal,e.annualNote,lines(e.recurring),"","LIMITES E UTILIZAÇÕES",textList(e.usage),"","OPÇÕES E CONDIÇÕES",e.hasWeb?"Website: "+(e.state.webStatus==="new"?"Novo":"Existente"):"Website: não seleccionado",e.hasWeb?"Domínio: "+domainLabels[e.state.domain]:"",e.hasChat?"Chatbot: "+levelLabels[e.state.chatLevel]:"",e.hasChat?"Canais: "+(e.state.channels.map(c=>channelLabels[c]).join(", ")||"Por definir"):"","Alojamento: "+hostingLabels[e.state.hosting],textList(e.flags),"","POR CONFIRMAR NO ORÇAMENTO",textList(e.pending),"",e.billing,"Não há renovação automática sem autorização. Nenhuma conta, domínio ou integração foi criada. Nenhuma informação foi enviada à LampMind."].join("\n");
+ return ["LAMPMIND | RESUMO DO PLANO", e.context,"Planeamento local, sem compromisso. Não é encomenda, proposta vinculativa ou factura.","","INVESTIMENTO INICIAL: "+e.initialTotal,e.initialNote,lines(e.initial),"","MENSAL: "+e.monthlyTotal,e.monthlyNote,"ANUAL: "+e.annualTotal,e.annualNote,lines(e.recurring),"","LIMITES E UTILIZAÇÕES",textList(e.usage),"","OPÇÕES E CONDIÇÕES",e.hasWeb?"Website: "+(e.state.webStatus==="new"?"Novo":"Existente"):"Website: não seleccionado",e.hasDomain?"Domínio: "+domainLabels[e.state.domain]:"",e.hasChat?"Chatbot: "+levelLabels[e.state.chatLevel]:"",e.hasChat?"Canais: "+(e.state.channels.map(c=>channelLabels[c]).join(", ")||"Por definir"):"","Alojamento: "+hostingLabels[e.state.hosting],textList(e.flags),"","POR CONFIRMAR NO ORÇAMENTO",textList(e.pending),"",e.billing,e.fundsGate,"Não há renovação automática sem autorização. Nenhuma conta, domínio ou integração foi criada. Nenhuma informação foi enviada à LampMind."].join("\n");
 }
 function mount(){
  const $=id=>document.getElementById(id), f=$("planner"),scope=$("web-scope");
  const entries=name=>Array.from(f.querySelectorAll('input[name="'+name+'"]:checked'),x=>x.value);
  const val=name=>new FormData(f).get(name);
- const read=()=>({service:val("service"),market:val("market"),webStatus:val("webStatus"),webScope:val("webScope"),domain:val("domain"),chatCategory:val("chatCategory"),chatLevel:val("chatLevel"),channels:entries("channel"),hosting:val("hosting"),maintenance:val("maintenance"),extras:entries("extra")});
+ const read=()=>({service:val("service"),market:val("market"),country:val("country"),webStatus:val("webStatus"),webScope:val("webScope"),domain:val("domain"),chatCategory:val("chatCategory"),chatLevel:val("chatLevel"),channels:entries("channel"),hosting:val("hosting"),hostingCycle:val("hostingCycle"),maintenance:val("maintenance"),extras:entries("extra")});
  const txt=(id,value)=>{$(id).textContent=value};
  function list(id,items){const el=$(id);el.replaceChildren(...items.map(value=>{const x=document.createElement("li");x.textContent=value;return x}))}
  function dl(id,items){const el=$(id);el.replaceChildren(...items.map(({name,value})=>{const div=document.createElement("div"), dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=name;dd.textContent=value;div.append(dt,dd);return div}))}
@@ -135,7 +150,7 @@ function mount(){
  let latest;
  function render(){
   latest=estimate(read());
-  $("website-panel").hidden=!latest.hasWeb;$("chatbot-panel").hidden=!latest.hasChat;txt("chatbot-step",latest.hasWeb?"03":"02");txt("hosting-step",latest.hasWeb&&latest.hasChat?"04":"03");
+   $("country-panel").hidden=latest.state.market!=="international";$("website-panel").hidden=!latest.hasWeb;$("chatbot-panel").hidden=!latest.hasChat;$("domain-panel").hidden=!latest.hasDomain;$("hosting-cycle-panel").hidden=latest.state.hosting!=="managed";$("free-limits").hidden=latest.state.hosting!=="free";txt("chatbot-step",latest.hasWeb?"03":"02");txt("hosting-step",latest.hasWeb&&latest.hasChat?"04":"03");txt("activation-step",latest.hasWeb&&latest.hasChat?"05":"04");
   txt("summary-context",latest.context);txt("initial-total",latest.initialTotal);txt("initial-note",latest.initialNote);
   txt("monthly-total",latest.monthlyTotal);txt("annual-total",latest.annualTotal);
   txt("monthly-note",latest.monthlyNote);txt("annual-note",latest.annualNote);txt("billing-note",latest.billing);
