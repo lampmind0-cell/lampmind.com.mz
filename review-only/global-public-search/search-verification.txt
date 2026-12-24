@@ -1,0 +1,115 @@
+PASS 1 360 public search visible
+PASS 2 360 ladder → Programação Ladder
+PASS 3 360 CLP → Programação Ladder
+PASS 4 360 estoque → Gestor de Stock
+PASS 5 360 orcamento → Gestor de Orçamentos
+PASS 6 360 máquinas elétricas → Máquinas Eléctricas
+PASS 7 360 documentos → Editor de documentos
+PASS 8 360 convite → Designer gráfico
+PASS 9 360 website → Editor de websites
+PASS 10 360 chatbot → Editor de chatbots
+PASS 11 360 alojamento → Configurador de serviços digitais
+PASS 12 360 simuladores → Simulador de Circuitos
+PASS 13 360 curso → Fundamentos de Máquinas
+PASS 14 360 afiliados → Programa de Afiliados
+PASS 15 360 parcerias → Programa de Parceiros
+PASS 16 360 5 free ebooks retained
+PASS 17 360 paid ebook not shown under free
+PASS 18 360 natural language lookup
+PASS 19 360 grouped categories
+PASS 20 360 bounds
+PASS 21 360 keyboard ArrowDown
+PASS 22 360 keyboard next
+PASS 23 360 Escape clears and closes
+PASS 24 360 safely no results admin
+PASS 25 360 safely no results senha password
+PASS 26 360 safely no results dados bancarios
+PASS 27 360 safely no results zzzzxxx
+PASS 28 360 safely no results <img onerror=alert(1)>
+PASS 29 360 Enter opens real catalogue detail
+PASS 30 360 Donna guide has relevant link
+PASS 31 360 Donna opens catalogue
+PASS 32 360 Donna private lookup blocked
+PASS 33 360 real website editor opens
+PASS 34 360 no page errors 
+PASS 35 768 public search visible
+PASS 36 768 ladder → Programação Ladder
+PASS 37 768 CLP → Programação Ladder
+PASS 38 768 estoque → Gestor de Stock
+PASS 39 768 orcamento → Gestor de Orçamentos
+PASS 40 768 máquinas elétricas → Máquinas Eléctricas
+PASS 41 768 documentos → Editor de documentos
+PASS 42 768 convite → Designer gráfico
+PASS 43 768 website → Editor de websites
+PASS 44 768 chatbot → Editor de chatbots
+PASS 45 768 alojamento → Configurador de serviços digitais
+PASS 46 768 simuladores → Simulador de Circuitos
+PASS 47 768 curso → Fundamentos de Máquinas
+PASS 48 768 afiliados → Programa de Afiliados
+PASS 49 768 parcerias → Programa de Parceiros
+PASS 50 768 5 free ebooks retained
+PASS 51 768 paid ebook not shown under free
+PASS 52 768 natural language lookup
+PASS 53 768 grouped categories
+PASS 54 768 bounds
+PASS 55 768 keyboard ArrowDown
+PASS 56 768 keyboard next
+PASS 57 768 Escape clears and closes
+PASS 58 768 safely no results admin
+PASS 59 768 safely no results senha password
+PASS 60 768 safely no results dados bancarios
+PASS 61 768 safely no results zzzzxxx
+PASS 62 768 safely no results <img onerror=alert(1)>
+PASS 63 768 Enter opens real catalogue detail
+PASS 64 768 Donna guide has relevant link
+PASS 65 768 Donna opens catalogue
+PASS 66 768 Donna private lookup blocked
+PASS 67 768 real website editor opens
+PASS 68 768 no page errors 
+PASS 69 1366 public search visible
+PASS 70 1366 ladder → Programação Ladder
+PASS 71 1366 CLP → Programação Ladder
+PASS 72 1366 estoque → Gestor de Stock
+PASS 73 1366 orcamento → Gestor de Orçamentos
+PASS 74 1366 máquinas elétricas → Máquinas Eléctricas
+PASS 75 1366 documentos → Editor de documentos
+PASS 76 1366 convite → Designer gráfico
+PASS 77 1366 website → Editor de websites
+PASS 78 1366 chatbot → Editor de chatbots
+PASS 79 1366 alojamento → Configurador de serviços digitais
+PASS 80 1366 simuladores → Simulador de Circuitos
+PASS 81 1366 curso → Fundamentos de Máquinas
+PASS 82 1366 afiliados → Programa de Afiliados
+PASS 83 1366 parcerias → Programa de Parceiros
+PASS 84 1366 5 free ebooks retained
+PASS 85 1366 paid ebook not shown under free
+PASS 86 1366 natural language lookup
+PASS 87 1366 grouped categories
+PASS 88 1366 bounds
+PASS 89 1366 keyboard ArrowDown
+PASS 90 1366 keyboard next
+PASS 91 1366 Escape clears and closes
+PASS 92 1366 safely no results admin
+PASS 93 1366 safely no results senha password
+PASS 94 1366 safely no results dados bancarios
+PASS 95 1366 safely no results zzzzxxx
+PASS 96 1366 safely no results <img onerror=alert(1)>
+PASS 97 1366 Enter opens real catalogue detail
+PASS 98 1366 Donna guide has relevant link
+PASS 99 1366 Donna opens catalogue
+PASS 100 1366 Donna private lookup blocked
+PASS 101 1366 real website editor opens
+PASS 102 1366 no page errors 
+PASS 103 public file ./document-studio.html
+PASS 104 public file ./apps/gestor-orcamentos/index.html
+PASS 105 public file ./apps/gestor-stock/index.html
+PASS 106 public file ./apps/calculadora-maquinas/index.html
+PASS 107 public file ./academia/maquinas-electricas/intro.html
+PASS 108 public file ./servicos-digitais.html?servico=both
+PASS 109 public file ./privacidade.html
+PASS 110 public file ./termos.html
+PASS 111 public file ./media-studio.html
+PASS 112 public file ./website-studio.html
+PASS 113 public file ./servicos-digitais.html?servico=website
+PASS 114 public file ./chatbot-studio.html
+PASS 115 public file ./servicos-digitais.html?servico=chatbot
