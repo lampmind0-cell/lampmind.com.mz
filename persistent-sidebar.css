@@ -1,0 +1,15 @@
+/* Desktop navigation stays in the shell when a catalogue or account route is open. */
+@media(min-width:1051px){
+ .top .mobilebtn{display:inline-flex!important;align-items:center;justify-content:center;min-width:44px;min-height:44px;flex:0 0 44px}
+ .top .mobilebtn svg{width:18px;height:18px}
+ body.lm-desktop-sidebar-collapsed .shell>.sidebar{display:none!important}
+ body.lm-store-docked #lm-main-content{visibility:hidden!important;pointer-events:none!important}
+ body.lm-store-docked #lm58-root.lm58-open{position:fixed!important;inset:var(--lm-dock-top,85px) 0 0 var(--lm-dock-left,255px)!important;max-width:none!important;width:auto!important;z-index:18!important;overflow-y:auto!important;overscroll-behavior:contain}
+ body.lm-store-docked .shell>.sidebar{position:sticky;top:0;z-index:19}
+ body.lm-store-docked .top{position:relative;z-index:19}
+ body.lm-store-docked .lm-global-search{position:relative;z-index:21}
+ body.lm-store-docked #lm58-root .lm58-shell{max-width:1260px;padding:14px clamp(10px,2vw,24px) 60px}
+ body.lm-store-docked #lm58-root .lm59-content{max-width:100%;padding:8px 0}
+ body.lm-store-docked #lm58-root #lm59-catalog-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+}
+@media(min-width:1051px){body.lm-store-docked.lm-desktop-sidebar-collapsed #lm58-root.lm58-open{left:0!important}}

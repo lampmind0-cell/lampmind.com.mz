@@ -12,4 +12,4 @@ geradas por IA nem substituições dos documentos originais. 960×540 WebP.
   originais, ilustração temática, não fotografias nem capa original de PDF.
   As capas originais dos cinco PDFs continuam em assets/ebooks e nos detalhes.
 - Logótipo original autorizado LampMind, mantido com a proporção original.
-- Não modificámos Aprenda CLP Fazendo (afiliado externo) nem o simulador pendente.
+- O simulador pendente mantém a sua apresentação anterior.
