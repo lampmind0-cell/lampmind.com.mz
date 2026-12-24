@@ -1,0 +1,15 @@
+✔ actual HTTP auth, CSRF, consent, proposal, generation, settled hold, scope read (92.120214ms)
+✔ two simultaneous HTTP requests one actor remaining and B separate (26.077025ms)
+✔ concurrent replay exact one dispatch (11.323198ms)
+✔ review if needed exactly two distinct models (10.809976ms)
+✔ 3036 ambiguity freezes provider and no paid or repeat fallback (11.01153ms)
+✔ shared account remaining capacity only one request among actors (9.293446ms)
+✔ browser actual form desktop and mobile (989.55623ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1763.65137

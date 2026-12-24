@@ -95,7 +95,7 @@ async function run(input,context,deps){
  if(!await verifyQuote(input,c,q,now))return safe('quote_invalid_or_expired');
  const mid=pick(input.service,c,deps,'draft',now,null);
  if(!mid)return fallback(input.service,'no_verified_free_model');
- if(!deps.ledger.start({tenant:c.tenant,actor:c.actor,pipelineId:input.requestId}))return safe('duplicate_request');
+ if(!await deps.ledger.start({tenant:c.tenant,actor:c.actor,pipelineId:input.requestId}))return safe('duplicate_request');
  if(input.service==='image')return imageMock(input,c,q,deps,mid);
  let calls=0;
  async function stage(role,model,prompt) {
