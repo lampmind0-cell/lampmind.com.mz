@@ -21,6 +21,12 @@ try{
  check(await home.getByRole('button').count()===3,'three routes '+w);
  const overflow=async()=>await p.evaluate(()=>Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)<=innerWidth+1);
  check(await overflow(),'home overflow '+w);
+ for(const [q,pattern] of [['chatbot',/Chatbot/i],['motor',/Máquinas|Motores/i],['Ladder',/Ladder/i]]){
+  await p.getByRole('searchbox',{name:'Pesquisar na LampMind'}).fill(q);
+  check(await p.locator('#lm-global-search-results').isVisible(),'global search '+q+' '+w);
+  check(pattern.test(await p.locator('#lm-global-search-results').innerText()),'relevant destinations '+q+' '+w);
+ }
+ await p.getByRole('searchbox',{name:'Pesquisar na LampMind'}).press('Escape');
  await p.screenshot({path:path.join(root,'home-'+w+'.png')});
  await home.getByRole('button',{name:/Comprar/}).click();
  const shop=p.locator('#lm58-root');
@@ -64,9 +70,11 @@ try{
  }
  await shop.getByRole('button',{name:/Ver detalhes de Programação Ladder/}).click();
  check(await shop.getByRole('heading',{name:/Programação Ladder/}).isVisible(),'detail route '+w);
+ check(await shop.getByRole('button',{name:'Voltar à Loja',exact:true}).count()===1,'one back to shop '+w);
  check(await shop.locator('a[href*="supabase.co/storage"]').count()===1,'detail link unchanged '+w);
  await p.goBack();
  check(await p.locator('#lm59-catalog-grid article').count()===14,'browser back '+w);
+ check(await shop.getByRole('button',{name:'Voltar à página anterior'}).isVisible(),'visible return control '+w);
  await p.keyboard.press('Escape');
  await p.waitForFunction(()=>!document.getElementById('lm58-root').classList.contains('lm58-open'));
  check(await home.isVisible(),'close/back home '+w);
@@ -95,6 +103,15 @@ try{
  check(!await p.locator('#donna-panel').evaluate(el=>el.classList.contains('open')),'no accidental panel during drag '+w);
  await fab.tap();check(await p.locator('#donna-panel').evaluate(el=>el.classList.contains('open')),'Donna tap opens '+w);await p.locator('#donna-close').tap();
  check(!await p.locator('#donna-panel').evaluate(el=>el.classList.contains('open')),'Donna closes '+w);
+ }
+ for(const [file,hash] of [['website-studio.html','#studio'],['chatbot-studio.html','#studio'],['document-studio.html','#studio'],['media-studio.html','#studio'],['servicos-digitais.html','#servicos']]){
+  await p.goto(base+'/'+file);
+  const back=p.locator('header .lm-nav-back');
+  check(await back.count()===1&&await back.isVisible(),'single consistent back '+file+' '+w);
+  check((await back.boundingBox()).height>=44,'reachable back '+file+' '+w);
+ check(await p.locator('header').first().evaluate(el=>el.scrollWidth<=innerWidth+1),'header no overflow '+file+' '+w);
+ if(w===390&&['website-studio.html','media-studio.html','servicos-digitais.html'].includes(file))await p.screenshot({path:path.join(root,'nav-'+file.replace('.html','')+'-390.png')});
+  await back.click();check(p.url().endsWith(hash),'correct back target '+file+' '+w);
  }
  check(errors.length===0, 'no page errors: '+errors.join(';'));
  await p.close(); console.log('PASS '+w+'x'+h);
