@@ -1,3 +1,4 @@
+import {bindDraft} from './studio-draft.mjs';
 // Local deterministic FAQ editor. No provider calls, credentials or publication.
 const $=id=>document.getElementById(id);
 const normalize=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[?!.,]/g,'').replace(/\s+/g,' ').trim();
@@ -16,8 +17,14 @@ function bubble(role,text){const el=document.createElement('div');el.className='
 function reset(){$('messages').replaceChildren();bubble('assistant',config.greeting);$('project-title').textContent='Área de testes · '+config.bot_name}
 function download(name,body,type){const url=URL.createObjectURL(new Blob([body],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 if(typeof document!=='undefined'){
- $('config-form').addEventListener('submit',e=>{e.preventDefault();try{const name=text($('bot-name').value,80),greeting=text($('greeting').value,400);if(name.length<2||!greeting)throw Error('Indica o nome e a mensagem de boas-vindas.');config={bot_name:name,instructions:text($('instructions').value,6000),greeting,knowledge:validateKnowledge($('knowledge').value),model:'faq-local'};reset();$('config-status').textContent='Configuração aplicada nesta sessão: '+config.knowledge.length+' perguntas.'}catch(err){$('config-status').textContent=err.message+' A configuração anterior continua activa.'}});
- $('chat-form').addEventListener('submit',e=>{e.preventDefault();const msg=$('chat-message').value.trim();if(!msg)return;bubble('user',msg);bubble('assistant',replyLocally(msg,config));$('chat-message').value='';$('chat-status').textContent='Resposta de teste local.'});
+ const data=()=>({name:$('bot-name').value,greeting:$('greeting').value,knowledge:$('knowledge').value,instructions:$('instructions').value});
+ const controls=()=>[$('export-config'),$('export-chatbot'),$('chat-form').querySelector('button[type=submit]')];
+ function ready(value){controls().forEach(el=>el.disabled=!value)}
+ function applyConfig(){try{const d=data(),name=text(d.name,80),greeting=text(d.greeting,400);if(name.length<2||!greeting)throw Error('Indica o nome e a mensagem de boas-vindas.');config={bot_name:name,instructions:text(d.instructions,6000),greeting,knowledge:validateKnowledge(d.knowledge),model:'faq-local'};reset();ready(true);$('config-status').textContent='Configuração aplicada nesta sessão: '+config.knowledge.length+' perguntas.'}catch(err){ready(false);$('config-status').textContent=err.message+' Corrige os campos antes de testar ou descarregar.'}}
+ $('config-form').addEventListener('submit',e=>{e.preventDefault();applyConfig()});
+ $('config-form').addEventListener('input',()=>{ready(false);$('config-status').textContent='Campos alterados. Aplica a configuração antes de testar ou descarregar o chatbot.'});
+ bindDraft({kind:'chatbot',getData:data,status:$('draft-status'),validate:d=>validateKnowledge(d.knowledge),apply:d=>{$('bot-name').value=d.name;$('greeting').value=d.greeting;$('knowledge').value=d.knowledge;$('instructions').value=d.instructions;applyConfig()}});
+ $('chat-form').addEventListener('submit',e=>{e.preventDefault();const msg=$('chat-message').value.trim();if(!msg||$('chat-form').querySelector('button[type=submit]').disabled)return;bubble('user',msg);bubble('assistant',replyLocally(msg,config));$('chat-message').value='';$('chat-status').textContent='Resposta de teste local.'});
  $('clear').addEventListener('click',reset);
  $('export-config').addEventListener('click',()=>download('lampmind-chatbot.json',JSON.stringify(config,null,2),'application/json'));
  $('export-chatbot').addEventListener('click',()=>download('lampmind-chatbot.html',generateChatbotHtml(config),'text/html;charset=utf-8'));
