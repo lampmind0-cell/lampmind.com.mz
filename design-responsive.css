@@ -1,0 +1,144 @@
+/* Coherent LampMind public interface: visible size and usable tap area are distinct.
+   No navigation structure, authentication, payment, or product data changes. */
+:root {
+  --lm-text-body:clamp(0.9375rem,0.92rem + 0.12vw,1rem);
+  --lm-text-control:clamp(0.875rem,0.85rem + 0.16vw,0.9375rem);
+  --lm-text-caption:0.8125rem;
+  --lm-text-card:clamp(1rem,0.94rem + 0.25vw,1.125rem);
+  --lm-tap:44px;
+  --lm-control-radius:10px;
+  --lm-control-gap:8px;
+}
+/* Home: preserve the owner's compact layout and brand colours. */
+.main .lm-journey-title h1{font-size:clamp(1.375rem,1.05rem + 1.35vw,2.5rem);line-height:1.2}
+.main .lm-journey-title p{font-size:var(--lm-text-body);line-height:1.5}
+.main .lm-explore-heading h2{font-size:clamp(1.25rem,1.06rem + .65vw,1.85rem);line-height:1.22}
+.main .lm-explore-card-body h3{font-size:var(--lm-text-card);line-height:1.28;overflow-wrap:anywhere}
+.main .lm-explore-card-body p{font-size:var(--lm-text-body);line-height:1.5}
+.main .lm-explore-link{min-height:var(--lm-tap)!important;font-size:var(--lm-text-control);line-height:1.3;gap:5px}
+.main .lm65-real-highlights .lm65-copy h2{font-size:clamp(1.375rem,1.05rem + 1.5vw,2.3rem);line-height:1.18;overflow-wrap:normal}
+.main .lm65-real-highlights .lm65-copy p{font-size:var(--lm-text-body);line-height:1.48}
+.main .lm65-real-highlights .lm65-cta{min-height:var(--lm-tap)!important;font-size:var(--lm-text-control);line-height:1.3;border-radius:var(--lm-control-radius);padding:9px 13px;max-width:100%;white-space:normal}
+.main .lm65-real-highlights .lm65-kicker{font-size:var(--lm-text-caption);line-height:1.25}
+.top .header-search{min-height:var(--lm-tap)!important}
+@media(max-width:680px){
+ .main .lm-journey .lm-journey-card{min-height:64px!important;padding:6px 4px!important}
+ .main .lm-journey-card strong{font-size:13px;line-height:1.2}
+ .main .lm-explore-card-body h3{font-size:15px;line-height:1.3}
+ .main .lm-explore-card-body p{font-size:13px;line-height:1.5}
+ .main .lm-explore-link{font-size:13px;line-height:1.25}
+ .main .lm65-real-highlights .lm65-copy h2{font-size:21px;line-height:1.18}
+ .main .lm65-real-highlights .lm65-copy p{font-size:13px;line-height:1.45}
+ .main .lm65-real-highlights .lm65-kicker{font-size:10px;line-height:1.3}
+ .main .lm65-real-highlights .lm65-cta{font-size:13px;padding:7px 10px}
+}
+/* Catalogue: natural 16:9 art rather than a fixed-height letterbox or cropped title. */
+#lm58-root .lm59-content .lm-shop-find h2{font-size:clamp(1.5rem,1.2rem + 1.4vw,2.25rem);line-height:1.2}
+#lm58-root .lm59-content .lm-shop-find p{font-size:var(--lm-text-control);line-height:1.45}
+/* Heading is focused programmatically on route entry; retain real control focus. */
+#lm58-root .lm-shop-find h2:focus:not([contenteditable=true]){outline:none!important;box-shadow:none!important}
+#lm58-root .lm-shop-categories-grid button{min-height:54px!important}
+#lm58-root .lm-shop-toolbar button[data-lm59]{min-height:var(--lm-tap)!important;font-size:var(--lm-text-control);padding:8px 12px!important;border-radius:var(--lm-control-radius)!important}
+#lm58-root .lm59-card .lm58-cover{aspect-ratio:16/9;height:auto!important;min-height:0!important;max-height:none!important;width:100%;overflow:hidden}
+#lm58-root .lm59-card .lm58-cover .lm-shop-product-preview{padding:0!important;width:100%;height:100%;max-width:100%;object-fit:contain;display:block}
+#lm58-root .lm59-card .lm-card-badge{top:7px;right:7px;font-size:11px;line-height:1.2;max-width:calc(100% - 14px)}
+#lm58-root .lm59-card .lm58-cardbody{padding:12px;gap:6px}
+#lm58-root .lm59-card .lm58-cardbody h3{font-size:var(--lm-text-card)!important;line-height:1.3!important;overflow-wrap:anywhere}
+#lm58-root .lm59-card .lm58-cardbody p{font-size:var(--lm-text-body);line-height:1.5!important}
+#lm58-root .lm59-card .lm58-cardbody small{font-size:var(--lm-text-caption);line-height:1.35}
+#lm58-root .lm59-card .lm59-price{font-size:16px!important;line-height:1.35!important}
+#lm58-root .lm59-card .lm59-more{font-size:14px;line-height:1.35}
+#lm58-root .lm59-book-action a{font-size:var(--lm-text-control);line-height:1.35;min-height:var(--lm-tap);padding:9px 12px;text-align:center;white-space:normal}
+#lm58-root .lm59-content input[type=search],#lm58-root .lm59-content input[type=text]{min-height:var(--lm-tap);font-size:16px}
+#lm58-root .lm59-content button:not(.lm59-cardlink):focus-visible,#lm58-root .lm59-content a:focus-visible{outline:3px solid #386fac;outline-offset:2px}
+@media(max-width:680px){
+ #lm58-root .lm59-card .lm58-cardbody{padding:9px;gap:5px}
+ #lm58-root .lm59-card .lm58-cardbody h3{font-size:15px!important;line-height:1.35!important}
+ #lm58-root .lm59-card .lm58-cardbody p{font-size:13px;line-height:1.48!important}
+ #lm58-root .lm59-card .lm58-cardbody small{font-size:11px;line-height:1.4}
+ #lm58-root .lm59-card .lm59-price{font-size:15px!important}
+ #lm58-root .lm59-card .lm59-more{font-size:13px}
+ #lm58-root .lm59-book-action a{font-size:13px;padding:8px}
+ #lm58-root .lm-shop-categories-grid button span{font-size:12px;line-height:1.25;overflow-wrap:anywhere}
+ #lm58-root .lm-card-badge{font-size:10px}
+}
+@media(max-width:350px){
+ #lm58-root .lm59-card .lm58-cardbody h3{font-size:16px!important}
+ #lm58-root .lm59-card .lm58-cardbody p{font-size:14px}
+}
+/* Workbench variants: local editors remain editable, not restyled exported artefacts. */
+body.lm-design-workbench{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:var(--lm-text-body);line-height:1.55}
+body.lm-design-workbench button:not(.type):not(.template),body.lm-design-workbench .action,
+body.lm-design-workbench header nav a,body.lm-design-workbench .gallery-blank{
+ min-height:var(--lm-tap);font-size:var(--lm-text-control);line-height:1.3;
+ border-radius:var(--lm-control-radius);padding:9px 13px;white-space:normal;overflow-wrap:anywhere
+}
+body.lm-design-workbench header nav a{display:inline-flex;align-items:center}
+body.lm-design-workbench button:focus-visible,body.lm-design-workbench a:focus-visible,
+body.lm-design-workbench input:focus-visible,body.lm-design-workbench select:focus-visible{outline:3px solid #386fac;outline-offset:2px}
+body.lm-design-workbench input:not([type=checkbox]):not([type=radio]):not([type=hidden]),body.lm-design-workbench select{min-height:var(--lm-tap)}
+body.lm-design-workbench label{font-size:var(--lm-text-control);line-height:1.4}
+body.lm-design-workbench .panel>p,body.lm-design-workbench .hero>div>p{font-size:var(--lm-text-body);line-height:1.55}
+body.lm-design-workbench .panel h2,body.lm-design-workbench .preview-panel h2{font-size:clamp(1.125rem,1.05rem + .3vw,1.35rem);line-height:1.25}
+body.lm-design-workbench .toolbar,body.lm-design-workbench .actions{gap:var(--lm-control-gap)}
+body.lm-design-workbench .type{min-height:102px;padding:12px;gap:4px}
+body.lm-design-workbench .type small,body.lm-design-workbench .template small{font-size:13px;line-height:1.45}
+body.lm-design-workbench .template{min-height:56px;padding:9px 11px;line-height:1.35;font-size:var(--lm-text-control)}
+body.lm-design-workbench .layer{min-height:44px!important;font-size:13px!important;line-height:1.3}
+body.lm-design-workbench .v-select{min-height:44px!important;font-size:12px!important;padding:7px 9px!important}
+body.lm-design-workbench .gallery-card-info button{font-size:14px}
+body.lm-design-workbench .gallery-mini-body img{object-fit:cover}
+body.lm-design-workbench .gallery-mini-body strong{line-height:1.18}
+body.lm-design-workbench .gallery-card-info h2{font-size:16px}
+body.lm-design-workbench img{max-width:100%}
+@media(max-width:680px){
+ body.lm-design-workbench input:not([type=checkbox]):not([type=radio]):not([type=hidden]),body.lm-design-workbench select,body.lm-design-workbench textarea{font-size:16px!important}
+ body.lm-design-workbench button:not(.type):not(.template),body.lm-design-workbench .action{font-size:14px;padding:8px 11px}
+ body.lm-design-workbench .type{min-height:96px;padding:10px}
+ body.lm-design-workbench .panel h2,body.lm-design-workbench .preview-panel h2{font-size:19px}
+ body.lm-design-workbench .hero h1{font-size:clamp(1.5rem,1.35rem + 1vw,1.85rem);line-height:1.22}
+ body.lm-design-workbench .panel>p,body.lm-design-workbench .hero>div>p{font-size:15px}
+}
+
+/* Services reuses the home visual language and preserves original conditions. */
+.main .lm-service-page{display:grid;gap:20px;min-width:0}
+.main .lm-service-heading{margin:0}
+.main .lm-service-kicker{display:block;color:#22649d;font-size:var(--lm-text-caption);font-weight:750;letter-spacing:.07em;margin-bottom:5px}
+.main .lm-service-heading .lm-journey-card{text-decoration:none;text-align:left;color:#173c62}
+.main .lm-service-group{min-width:0}
+.main .lm-service-group .lm-explore-heading{margin-bottom:12px}
+.main .lm-service-grid{align-items:stretch}
+.main .lm-service-card{min-width:0;display:flex!important;flex-direction:column!important}
+.main .lm-service-card .lm-service-art{height:auto!important;min-height:0!important;aspect-ratio:16/9;display:grid!important;place-items:center;padding:0;background:#e9f3fc!important}
+.main .lm-service-card .lm-service-art.has-photo img{display:block;width:100%;height:100%;object-fit:contain;max-width:100%}
+.main .lm-service-card .lm-service-art:not(.has-photo) .lm-explore-symbol{width:54px;height:54px;color:#1a67aa}
+.main .lm-service-card .lm-service-art:not(.has-photo) .lm-explore-symbol svg{width:34px;height:34px}
+.main .lm-service-card .lm-explore-card-body{display:flex;flex:1;flex-direction:column;padding:14px;gap:8px}
+.main .lm-service-conditions{border-top:1px solid #dce8f4;padding:6px 0;color:#315e85;font-size:13px;line-height:1.45}
+.main .lm-service-conditions summary{cursor:pointer;min-height:44px;display:flex;align-items:center;list-style:none;gap:5px;font-weight:650}
+.main .lm-service-conditions summary::before{content:'›';font-size:18px;line-height:1}
+.main .lm-service-conditions[open] summary::before{transform:rotate(90deg)}
+.main .lm-service-conditions p{font-size:13px!important;color:#486984}
+.main .lm-service-actions{display:flex;flex-direction:column;gap:3px;margin-top:auto}
+.main .lm-service-actions .lm-explore-link{align-self:flex-start;text-align:left;background:transparent!important;color:#155ba4!important;text-decoration:none;min-height:44px!important;padding:7px 0!important}
+.main .lm-service-main{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 14px;background:#145da0;color:#fff!important;text-decoration:none;border-radius:10px;font-weight:700;font-size:var(--lm-text-control);line-height:1.3;white-space:normal}
+.main .lm-service-plan{margin:0}
+.main .lm-service-page summary:focus-visible,.main .lm-service-page a:focus-visible{outline:3px solid #386fac;outline-offset:2px}
+@media(max-width:680px){
+ .main .lm-service-page{gap:14px}
+ .main .lm-service-heading .lm-journey-title p{display:block;font-size:13px;margin-bottom:9px}
+ .main .lm-service-heading .lm-journey-card{justify-content:center;text-align:center}
+ .main .lm-service-heading .lm-journey-card small{display:none}
+ .main .lm-service-grid{gap:8px}
+ .main .lm-service-grid .lm-explore-card-body{padding:10px;gap:4px}
+ .main .lm-service-card .lm-service-art:not(.has-photo) .lm-explore-symbol{width:40px;height:40px}
+ .main .lm-service-card .lm-service-art:not(.has-photo) .lm-explore-symbol svg{width:27px;height:27px}
+ .main .lm-service-main{font-size:13px;padding:8px}
+ .main .lm-service-group .lm-explore-heading p{display:block;font-size:13px;line-height:1.4}
+}
+/* Complete 44px hit targets without changing sidebar docking or layout. */
+.sidebar .navbtn,.lm-breadcrumb button,.lm-skip{min-height:44px!important}
+.main .lm-service-group .lm-explore-heading{background:transparent!important}
+body.lm-design-workbench .panel>p,body.lm-design-workbench .hero>div>p{font-size:16px;line-height:1.55}
+
+.top .header-actions .header-action{min-height:44px!important}
