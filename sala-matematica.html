@@ -1071,6 +1071,7 @@
     .notebook{padding:22px 14px 22px 34px;}
     .spirals{left:-6px;}
   }
+  @media (max-width:600px){header{padding-top:48px;}}
 </style>
 </head>
 <body>
@@ -1101,7 +1102,7 @@
       <div class="curriculum-title">📅 Currículo de 30 Dias — LampMind Kids</div>
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
         <div class="stars-today">⭐ <span id="starsTodayVal">0</span> hoje</div>
-        <button class="preview-toggle" id="btnDevPreview" onclick="toggleDevPreview()" title="Acesso de professor(a): ver qualquer dia sem cumprir os anteriores">🔓 Ver todos os dias</button>
+        <button class="preview-toggle" id="btnDevPreview" onclick="toggleDevPreview()" title="Pré-visualização local dos dias; não concede acesso administrativo">🔓 Ver todos os dias</button>
       </div>
     </div>
     <div class="mode-tabs">
@@ -1306,68 +1307,26 @@ function loadStudentName(){
   try{ return localStorage.getItem('lampmind_student_name') || ''; }catch(e){ return ''; }
 }
 
-// ---------- SINCRONIZAÇÃO COM A MATRÍCULA (Supabase) ----------
-// Liga o progresso desta aula à matrícula feita no site (lampmind.tech), para
-// que o encarregado e o admin consigam ver o desempenho da criança.
-let supaClient = null;
-let matriculaAtual = null; // linha da tabela matriculas_curso, quando identificada
-
-async function LM_initSupabase(){
-  try{
-    const [{ createClient }, cfg] = await Promise.all([
-      import('https://esm.sh/@supabase/supabase-js@2'),
-      import('./supabase-config.js')
-    ]);
-    supaClient = createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
-  }catch(e){ supaClient = null; /* segue sem sincronizar, só localStorage */ }
+// ---------- PROGRESSO LOCAL / SINCRONIZAÇÃO PROTEGIDA ----------
+// Preserve existing local curricula; previous remote records remain untouched.
+let matriculaAtual = null;
+async function LM_initSupabase() { /* Remote sync stays paused until guardian verification. */ }
+function LM_tentarIdentificarMatricula() {
+  const noticeId = 'lmLocalSyncNotice';
+  if (!document.getElementById(noticeId)) {
+    const anchor = document.getElementById('matOtherCourseBanner');
+    if (anchor && anchor.parentNode) {
+      const notice = document.createElement('p');
+      notice.id = noticeId;
+      notice.setAttribute('role', 'status');
+      notice.style.cssText = 'font-size:0.84rem;line-height:1.45;padding:0.45rem 0.65rem;color:#34435a;background:#f3f6fb;border-radius:0.45rem;margin:0.5rem 0';
+      notice.textContent = 'O progresso é guardado neste dispositivo quando o armazenamento local está disponível. A sincronização entre dispositivos está temporariamente indisponível. Os registos anteriores não serão apagados.';
+      anchor.parentNode.insertBefore(notice, anchor);
+    }
+  }
+  LM_atualizarBannerOutraAula();
 }
-
-function LM_lerCredenciaisMatricula(){
-  try{
-    return {
-      id: localStorage.getItem('lampmind_matricula_id') || '',
-      telefone: localStorage.getItem('lampmind_matricula_telefone') || '',
-      nomeCrianca: localStorage.getItem('lampmind_matricula_nome_crianca') || ''
-    };
-  }catch(e){ return { id:'', telefone:'', nomeCrianca:'' }; }
-}
-
-function LM_mesclarProgresso(local, remoto){
-  const dias = Array.from(new Set([...(local.daysCompleted||[]), ...(remoto.daysCompleted||[])])).sort((a,b)=>a-b);
-  const datas = { ...(local.completionDates||{}), ...(remoto.completionDates||{}) };
-  return { daysCompleted: dias, completionDates: datas };
-}
-
-async function LM_tentarIdentificarMatricula(){
-  if(!supaClient) return;
-  const cred = LM_lerCredenciaisMatricula();
-  if(!cred.id && !cred.telefone) { LM_atualizarBannerOutraAula(); return; }
-  try{
-    const { data, error } = cred.id
-      ? await supaClient.rpc('lm_progresso_por_id', { p_matricula_id: cred.id })
-      : await supaClient.rpc('lm_buscar_desempenho', { p_nome_crianca: cred.nomeCrianca, p_telefone: cred.telefone });
-    if(error || !data || !data.length) { LM_atualizarBannerOutraAula(); return; }
-    matriculaAtual = data[0];
-    const remoto = matriculaAtual.mat_progresso || { daysCompleted: [], completionDates: {} };
-    const unido = LM_mesclarProgresso(curriculum, remoto);
-    curriculum.daysCompleted = unido.daysCompleted;
-    curriculum.completionDates = unido.completionDates;
-    saveProgress();
-    if(typeof renderDayTrack === 'function') renderDayTrack();
-    LM_atualizarBannerOutraAula();
-  }catch(e){ /* segue só com localStorage */ }
-}
-
-async function LM_syncMatematica(){
-  if(!supaClient || !matriculaAtual) return;
-  try{
-    await supaClient.rpc('lm_sincronizar_progresso', {
-      p_matricula_id: matriculaAtual.id,
-      p_curso: 'matematica',
-      p_progresso: { daysCompleted: curriculum.daysCompleted, completionDates: curriculum.completionDates }
-    });
-  }catch(e){ /* sincroniza na próxima tentativa */ }
-}
+async function LM_syncMatematica() { /* No legacy RPC. Local save still occurs in the lesson. */ }
 
 function LM_atualizarBannerOutraAula(){
   const banner = document.getElementById('matOtherCourseBanner');
