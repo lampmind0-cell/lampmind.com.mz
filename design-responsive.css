@@ -601,3 +601,12 @@ body.lm-design-workbench :is(header button,header nav a,.panel>button,.panel>lab
  .main .lm-explore-card-body p,.main .lm65-real-highlights .lm65-copy p{line-height:1.48!important}
  #lm58-root .lm59-summary h2{line-height:1.3!important}
 }
+/* Earlier detail/account styles explicitly selected a fallback family. */
+#lm58-root :is(.lm59-summary,.lm59-auth,.lm59-feedback),
+#lm58-root :is(.lm59-summary,.lm59-auth,.lm59-feedback) :is(h2,h3,p,li,a,label){
+ font-family:var(--lm-ui-font)!important;
+}
+#lm58-root .lm59-summary .lm59-price{font-weight:600!important}
+@media(min-width:1051px){
+ #lm58-root .lm59-summary h2{font-size:clamp(1.5rem,1.12rem + .75vw,1.9rem)!important;line-height:1.3!important}
+}
