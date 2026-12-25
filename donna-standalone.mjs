@@ -6,6 +6,7 @@ const page=location.pathname.replace(/\.html$/,'').replace(/\/index$/,'').replac
 const names={
  '/ebook-reader':['Leitor LampMind','LampMind reader','Lecteur LampMind','Lector LampMind'],
  '/website-studio':['Editor de websites','Website editor','Éditeur de sites web','Editor de sitios web'],
+ '/restaurante-studio':['Editor de ementas','Menu editor','Éditeur de menus','Editor de menús'],
  '/chatbot-studio':['Editor de chatbots','Chatbot editor','Éditeur de chatbots','Editor de chatbots'],
  '/document-studio':['Editor de documentos','Document editor','Éditeur de documents','Editor de documentos'],
  '/media-studio':['Designer gráfico','Graphic designer','Création graphique','Diseñador gráfico'],
