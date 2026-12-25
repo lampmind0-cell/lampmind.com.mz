@@ -1,0 +1,4 @@
+[data-lm-price-minor]{font-size:.86em;font-weight:600;overflow-wrap:anywhere}
+[data-lm-fx-note]{font-size:.78rem;line-height:1.45;color:#526777;margin:8px 0;overflow-wrap:anywhere}
+[data-lm-fx-note] a{color:inherit;text-decoration:underline}
+[data-lm-price-minor][hidden],[data-lm-fx-note][hidden]{display:none!important}
