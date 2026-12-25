@@ -557,3 +557,47 @@ body.lm-design-workbench .panel>div>p.wb-help{
  .main .lm65-real-highlights .lm65-dots{gap:4px!important}
  .main .lm65-real-highlights .lm65-nav{gap:2px!important}
 }
+
+/* Inter v4.1 Medium and SemiBold, original self-hosted WOFF2 faces.
+   Source: https://rsms.me/inter/inter.css ; SIL OFL 1.1, assets/fonts/Inter-OFL-4.1.txt.
+   Refine only LampMind chrome and public presentation, never generated documents,
+   previews, individual applications, e-book readers or Donna geometry. */
+@font-face{font-family:"LampMind UI";src:url("./assets/fonts/inter-500Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"LampMind UI";src:url("./assets/fonts/inter-600SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+/* Clear hierarchy: 400 body, 500 controls & labels, 600 headings & selected states. */
+.top .top-brand strong,.sidebar .brand-lockup .brand-copy{font-weight:600!important;letter-spacing:-.018em}
+.sidebar .navbtn,.bottom button,.top .header-actions button,
+.main :is(.lm-breadcrumb button,.lm-role-actions button,.lm-plan-link,.lm-studio-cta,.lm-academy-link,.lm-service-main,.lm-programme-pdf-actions a),
+.main .lm-service-conditions summary{font-weight:500!important}
+.sidebar .navbtn.active,.sidebar .navbtn[aria-current="page"],.bottom button[aria-current="page"]{font-weight:600!important}
+.main :is(h1,h2,h3),.main .lm-journey .lm-journey-card strong,
+.main :is(.lm-explore-link,.lm-explore-jump,.lm-explore-consult,.lm65-cta,.lm-showcase-cta,.lm-showcase-secondary),
+.main :is(.lm-explore-kicker,.lm-explore-category,.lm-journey-kicker,.lm-service-kicker,.lm65-kicker,.lm-studio-status,.lm-academy-kicker,.lm-academy-badge),
+.main .lm-breadcrumb [aria-current="page"]{font-weight:600!important;letter-spacing:-.012em}
+.main :is(.lm-explore-kicker,.lm-explore-category,.lm-journey-kicker,.lm-service-kicker,.lm65-kicker,.lm-academy-kicker){letter-spacing:.045em}
+#lm58-root .lm58-head strong,#lm58-root .lm59-content :is(h2,h3),
+#lm58-root .lm59-card .lm59-price,#lm58-root .lm59-card .lm59-more,
+#lm58-root .lm59-content :is(.lm59-eyebrow,.lm-card-badge),
+#lm58-root .lm-shop-categories-grid button[aria-pressed="true"] span{font-weight:600!important}
+#lm58-root .lm-shop-categories-grid button:not([aria-pressed="true"]) span,
+#lm58-root .lm58-head button,#lm58-root .lm-shop-toolbar :is(button,summary),
+#lm58-root .lm59-content .lm59-filters label,
+#lm58-root .lm59-book-action a,#lm58-root .lm59-detail-actions button,
+#lm58-root .lm59-summary :is(.lm59-read-link,.lm-plan-link){font-weight:500!important}
+.top .lm-search-group-heading,.top .lm-search-result strong{font-weight:600!important}
+body.lm-design-workbench :is(header strong,.hero h1,.gallery-heading h1,.gallery-card-info h2,.panel>h2,.panel>div>h2,.preview-panel>h2){font-weight:600!important}
+body.lm-design-workbench :is(header button,header nav a,.panel>button,.panel>label,.gallery-card-info button){font-weight:500!important}
+@media(min-width:681px){
+ .main .lm-journey-title h1,.main .lm65-real-highlights .lm65-copy h2{font-size:clamp(1.5rem,1.18rem + 1vw,2rem)!important;line-height:1.24!important}
+ .main .lm-explore-heading h2{font-size:clamp(1.25rem,1.05rem + .55vw,1.65rem)!important;line-height:1.28!important}
+ #lm58-root .lm59-content .lm-shop-find h2{font-size:clamp(1.5rem,1.1rem + .85vw,1.9rem)!important;line-height:1.25!important}
+ #lm58-root .lm59-card .lm58-cardbody h3{font-size:clamp(.9375rem,.86rem + .15vw,1rem)!important;line-height:1.4!important}
+}
+@media(max-width:680px){
+ /* The phone is already compact: retain readable sizes and reduce weight
+    instead of shrinking text or its existing 44px touch targets. */
+ .main .lm-journey-title h1,.main .lm65-real-highlights .lm65-copy h2,.main .lm-explore-heading h2{font-size:1.125rem!important;line-height:1.28!important}
+ .main .lm-explore-card-body h3,#lm58-root .lm59-card .lm58-cardbody h3{font-size:.875rem!important;line-height:1.38!important}
+ .main .lm-explore-card-body p,.main .lm65-real-highlights .lm65-copy p{line-height:1.48!important}
+ #lm58-root .lm59-summary h2{line-height:1.3!important}
+}
