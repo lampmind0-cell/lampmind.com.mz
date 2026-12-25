@@ -13,6 +13,26 @@ export function convertedLabel(minor,c,s,t=now(),locale='pt-PT'){
  if(!validSnapshot(s,t))return '';
  return '≈ '+new Intl.NumberFormat(locale,{minimumFractionDigits:2,maximumFractionDigits:2}).format(s.values[c][minor]/100)+' '+c;
 }
+/** Replace only the known reference amount; keep availability/quote context. */
+export function singlePriceLabel(native,minor,c,s,t=now(),locale='pt-PT'){
+ if(typeof native!=='string'||!allowedAmounts.includes(minor))return {text:native,usedRate:false};
+ const matches=[...native.matchAll(/(?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+) (?:MZN|MT)(?=\b|\/)/g)];
+ if(matches.length!==1)return {text:native,usedRate:false};
+ const amount=Number(matches[0][0].replace(/(?:MZN|MT)|[ \u00a0\u202f]/g,''))*100;
+ if(amount!==minor)return {text:native,usedRate:false};
+ const label=convertedLabel(minor,c,s,t,locale);
+ if(!label)return {text:native,usedRate:false};
+ return {text:native.slice(0,matches[0].index)+label+native.slice(matches[0].index+matches[0][0].length),usedRate:minor!==0};
+}
+export function multiplePriceLabels(native,c,s,t=now(),locale='pt-PT'){
+ if(typeof native!=='string')return {text:native,usedRate:false};
+ let usedRate=false;
+ const text=native.replace(/(?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+) (?:MZN|MT)(?=\b|\/)/g,amount=>{
+  const minor=Number(amount.replace(/(?:MZN|MT)|[ \u00a0\u202f]/g,''))*100;
+  const result=singlePriceLabel(amount,minor,c,s,t,locale);usedRate||=result.usedRate;return result.text;
+ });
+ return {text,usedRate};
+}
 function preference(){return selectedCurrency(globalThis.lmLocale?.current().currency||'MZN')}
 function fromCache(){try{let s=JSON.parse(localStorage.getItem(CACHE)||'null');return validSnapshot(s)?s:null}catch{return null}}
 function status(c){
@@ -25,10 +45,19 @@ function status(c){
 }
 function draw(){
  let c=preference();
- document.querySelectorAll('[data-lm-price-minor]').forEach(el=>{
-   let minor=Number(el.dataset.lmPriceMinor), label=convertedLabel(minor,c,state,now(),globalThis.lmLocale?.current().language||'pt-PT');
-   let text=label?' ('+label+')':'';
-   if(el.textContent!==text)el.textContent=text;el.hidden=!text;
+ const lang=globalThis.lmLocale?.current().language||'pt';
+ document.querySelectorAll('[data-lm-price-minor][data-lm-price-base]').forEach(el=>{
+   const minor=Number(el.dataset.lmPriceMinor),base=el.dataset.lmPriceBase;
+   const translated=globalThis.lmLocale?.t?.(base,lang)||base;
+   const result=el.dataset.lmPriceMinor==='multi'?multiplePriceLabels(translated,c,state,now(),lang==='pt'?'pt-PT':lang):singlePriceLabel(translated,minor,c,state,now(),lang==='pt'?'pt-PT':lang);
+   if(el.textContent!==result.text)el.textContent=result.text;
+   el.dataset.lmFxConverted=String(result.usedRate);
+ });
+ document.querySelectorAll('[data-lm-fx-credit]').forEach(el=>{
+   const scope=el.closest('.lm59-content,.lm-service-page')||document.body;
+   const visible=!!scope.querySelector('[data-lm-fx-converted="true"]');
+   el.hidden=!visible;
+   if(visible&&!el.firstChild){let link=document.createElement('a');link.href='https://www.exchangerate-api.com';link.rel='noopener noreferrer';link.target='_blank';link.textContent='Rates By Exchange Rate API';el.append(link)}
  });
  document.querySelectorAll('[data-lm-fx-note]').forEach(el=>{
    let text=status(c),key=c+'|'+text;

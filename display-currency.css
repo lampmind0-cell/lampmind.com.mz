@@ -1,4 +1,6 @@
-[data-lm-price-minor]{font-size:.86em;font-weight:600;overflow-wrap:anywhere}
+[data-lm-price-minor]{font:inherit;color:inherit;overflow-wrap:anywhere}
+[data-lm-fx-credit]{font-size:.72rem;color:#526777;text-align:right;margin:24px 0 0;padding:7px 0;line-height:1.4}
+[data-lm-fx-credit] a{color:inherit;text-decoration:underline}
 [data-lm-fx-note]{font-size:.78rem;line-height:1.45;color:#526777;margin:8px 0;overflow-wrap:anywhere}
 [data-lm-fx-note] a{color:inherit;text-decoration:underline}
-[data-lm-price-minor][hidden],[data-lm-fx-note][hidden]{display:none!important}
+[data-lm-price-minor][hidden],[data-lm-fx-note][hidden],[data-lm-fx-credit][hidden]{display:none!important}

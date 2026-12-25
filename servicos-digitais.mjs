@@ -140,9 +140,20 @@ function mount(){
  const entries=name=>Array.from(f.querySelectorAll('input[name="'+name+'"]:checked'),x=>x.value);
  const val=name=>new FormData(f).get(name);
  const read=()=>({service:val("service"),market:val("market"),country:val("country"),webStatus:val("webStatus"),webScope:val("webScope"),domain:val("domain"),chatCategory:val("chatCategory"),chatLevel:val("chatLevel"),channels:entries("channel"),hosting:val("hosting"),hostingCycle:val("hostingCycle"),maintenance:val("maintenance"),extras:entries("extra")});
- const txt=(id,value)=>{$(id).textContent=value};
- function list(id,items){const el=$(id);el.replaceChildren(...items.map(value=>{const x=document.createElement("li");x.textContent=value;return x}))}
- function dl(id,items){const el=$(id);el.replaceChildren(...items.map(({name,value})=>{const div=document.createElement("div"), dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=name;dd.textContent=value;div.append(dt,dd);return div}))}
+ // Convert presentation only; estimate() and report() retain authoritative MZN.
+ function priceText(el,value){
+  const parts=[];let start=0;const re=/(?:\d{1,3}(?: \d{3})+|\d+) MZN(?=\b|\/)/g;
+  for(const m of value.matchAll(re)){
+   const minor=Number(m[0].replace(/ MZN| /g,''))*100;
+   if(![0,5000,200000,450000,850000,650000,1050000].includes(minor))continue;
+   parts.push(document.createTextNode(value.slice(start,m.index)));
+   const span=document.createElement('span');span.dataset.lmPriceMinor=String(minor);span.dataset.lmPriceBase=m[0];span.textContent=m[0];parts.push(span);start=m.index+m[0].length;
+  }
+  parts.push(document.createTextNode(value.slice(start)));el.replaceChildren(...parts);
+ }
+ const txt=(id,value)=>{priceText($(id),value)};
+ function list(id,items){const el=$(id);el.replaceChildren(...items.map(value=>{const x=document.createElement("li");priceText(x,value);return x}))}
+ function dl(id,items){const el=$(id);el.replaceChildren(...items.map(({name,value})=>{const div=document.createElement("div"), dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=name;priceText(dd,value);div.append(dt,dd);return div}))}
  function scopes(reset=false){const choices=scopeOptions[val("webStatus")==="existing"?"existing":"new"],old=scope.value;
   if(reset||!choices.some(c=>c.id===old)){scope.replaceChildren(...choices.map(v=>new Option(v.label,v.id)));scope.value=choices[0].id}
   else if(scope.options.length!==choices.length){scope.replaceChildren(...choices.map(v=>new Option(v.label,v.id)));scope.value=old}
@@ -151,7 +162,7 @@ function mount(){
  function render(){
   latest=estimate(read());
    $("country-panel").hidden=latest.state.market!=="international";$("website-panel").hidden=!latest.hasWeb;$("chatbot-panel").hidden=!latest.hasChat;$("domain-panel").hidden=!latest.hasDomain;$("hosting-cycle-panel").hidden=latest.state.hosting!=="managed";$("free-limits").hidden=latest.state.hosting!=="free";txt("chatbot-step",latest.hasWeb?"03":"02");txt("hosting-step",latest.hasWeb&&latest.hasChat?"04":"03");txt("activation-step",latest.hasWeb&&latest.hasChat?"05":"04");
-  txt("summary-context",latest.context);txt("initial-total",latest.initialTotal);txt("initial-note",latest.initialNote);const fx=$("initial-fx");const match=/^Desde ([0-9 ]+) MZN/.exec(latest.initialTotal);if(match){fx.dataset.lmPriceMinor=String(Number(match[1].replace(/ /g,""))*100)}else{delete fx.dataset.lmPriceMinor;fx.textContent="";fx.hidden=true}window.dispatchEvent(new CustomEvent("lampmind:currency-change"));
+  txt("summary-context",latest.context);txt("initial-total",latest.initialTotal);txt("initial-note",latest.initialNote);window.dispatchEvent(new CustomEvent("lampmind:currency-change"));
   txt("monthly-total",latest.monthlyTotal);txt("annual-total",latest.annualTotal);
   txt("monthly-note",latest.monthlyNote);txt("annual-note",latest.annualNote);txt("billing-note",latest.billing);
   dl("initial-lines",latest.initial);dl("recurring-lines",latest.recurring);
