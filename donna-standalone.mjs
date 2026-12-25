@@ -41,7 +41,7 @@ function intent(q){
  if(/\b(?:afiliad[a-z]*|affiliate[s]?|affiliat[a-z]*)\b/.test(n))return 'affiliate';
  if(/\b(?:parceir[a-z]*|partners?|partenair[a-z]*|socios?)\b/.test(n))return 'partner';
  if(/\b(?:simulador[es]*|simulator[s]?|simulateur[s]?)\b/.test(n))return 'sim';
- if(/\b(?:pagamento[s]?|payments?|pago[s]?|paiement[s]?|hotmart)\b/.test(n))return 'payment';
+ if(/\b(?:pagamento[s]?|payments?|pago[s]?|paiement[s]?)\b/.test(n))return 'payment';
  if(/\b(?:website[s]?|site[s]?|chatbot[s]?|design|imagem|image|video[s]?)\b/.test(n))return 'studio';
  return 'fallback'
 }

@@ -1,0 +1,80 @@
+"use strict";
+(() => {
+  const $=id=>document.getElementById(id);
+  const tell=text=>{$("notice").textContent=text};
+  // Never permit credentials, QR creation or Auth API calls from preview or local origins.
+  if(location.origin!=="https://lampmind.pages.dev"){
+    $("loginForm").hidden=true;tell("Por segurança, esta configuração está disponível exclusivamente no endereço oficial lampmind.pages.dev.");return;
+  }
+  const panels=["login","options","verify","success"];
+  let client,factorId=null, busy=false;
+  const display=id=>panels.forEach(p=>{$(p).hidden=p!==id});
+  const clearQR=()=>{$("qr").removeAttribute("src");$("secret").textContent="";$("qrArea").hidden=true};
+  const lock=state=>{busy=state;document.querySelectorAll("button").forEach(b=>b.disabled=state)};
+  const requireOK=r=>{if(r.error)throw Error("request");return r.data};
+  const verifiedAdmin=async()=>{
+    const {user}=requireOK(await client.auth.getUser());
+    if(user?.app_metadata?.role!=="admin")throw Error("not-admin");
+    return user;
+  };
+  async function reset(){
+    clearQR();factorId=null;$("code").value="";$("password").value="";$("signout").hidden=true;display("login");
+    if(client){try{await client.auth.signOut({scope:"local"})}catch(_){} client=null}
+  }
+  function build(){
+    // The public/publishable key is not privileged. This page calls Auth only.
+    return window.supabase.createClient("https://fggxyjgwuybzagzzniwx.supabase.co",
+      "sb_publishable_vUgDaZomXIX6kZgV2K7N_A_snj2GvZt",
+      {auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:"lampmind-founder-enrollment"},global:{headers:{"X-Client-Info":"lampmind-founder-enrollment"}}});
+  }
+  async function options(){
+    await verifiedAdmin();
+    const data=requireOK(await client.auth.mfa.listFactors());
+    const factors=(data.totp||[]).filter(f=>f.status==="verified");
+    const choice=$("factorChoice");choice.replaceChildren();
+    factors.forEach((f,i)=>{const opt=document.createElement("option");opt.value=f.id;opt.textContent=f.friendly_name||"Autenticador "+(i+1);choice.append(opt)});
+    $("existing").hidden=!factors.length;$("enrollBtn").hidden=!!factors.length;$("newText").hidden=!!factors.length;
+    display("options");$("signout").hidden=false;
+  }
+  $("loginForm").addEventListener("submit",async e=>{
+    e.preventDefault();if(busy)return;lock(true);tell("");
+    try{
+      client=build();
+      requireOK(await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value}));
+      $("password").value="";await options();
+    }catch(err){await reset();tell(err.message==="not-admin"?"Esta conta não tem autorização administrativa.":"Não foi possível iniciar sessão. Confirma os dados e tenta novamente.")}
+    finally{$("password").value="";lock(false)}
+  });
+  $("enrollBtn").addEventListener("click",async()=>{
+    if(busy||!client)return;lock(true);tell("");
+    try{
+      await verifiedAdmin();
+      const data=requireOK(await client.auth.mfa.enroll({factorType:"totp",friendlyName:"LampMind",issuer:"LampMind"}));
+      if(!data?.id||data.type!=="totp"||!data.totp?.qr_code||!data.totp?.secret)throw Error("enrollment");
+      if(!data.totp.qr_code.startsWith("data:image/svg+xml;utf-8,"))throw Error("format");
+      factorId=data.id;$("qr").src=data.totp.qr_code;$("secret").textContent=data.totp.secret;$("qrArea").hidden=false;display("verify");
+    }catch(_){tell("Não foi possível iniciar a configuração. Termina sessão e tenta novamente.")}
+    finally{lock(false)}
+  });
+  $("challengeBtn").addEventListener("click",()=>{
+    if(busy||!client)return;factorId=$("factorChoice").value;if(!factorId)return;clearQR();display("verify");tell("");
+  });
+  $("verifyForm").addEventListener("submit",async e=>{
+    e.preventDefault();if(busy||!client||!factorId)return;const code=$("code").value.trim();if(!/^[0-9]{6}$/.test(code))return;
+    lock(true);tell("");
+    try{
+      await verifiedAdmin();
+      requireOK(await client.auth.mfa.challengeAndVerify({factorId,code}));
+      clearQR();$("code").value="";
+      await verifiedAdmin();
+      const factors=requireOK(await client.auth.mfa.listFactors());
+      const {currentLevel}=requireOK(await client.auth.mfa.getAuthenticatorAssuranceLevel());
+      if(currentLevel!=="aal2"||!(factors.totp||[]).some(f=>f.id===factorId&&f.status==="verified"))throw Error("not-verified");
+      display("success");tell("Configuração confirmada. Termina a sessão quando acabares.");
+    }catch(_){$("code").value="";tell("Não foi possível confirmar o autenticador. Usa um código novo; se persistir, termina a sessão e volta a entrar.")}
+    finally{lock(false)}
+  });
+  $("signout").addEventListener("click",async()=>{if(busy)return;lock(true);await reset();tell("Sessão terminada.");lock(false)});
+  addEventListener("pagehide",()=>{clearQR();$("code").value="";$("password").value="";client=null;factorId=null});
+  addEventListener("pageshow",e=>{if(e.persisted){display("login");$("signout").hidden=true;tell("Inicia uma nova sessão para continuar.")}});
+})();

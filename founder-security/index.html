@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-MZ">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://fggxyjgwuybzagzzniwx.supabase.co; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'">
+<title>Segurança da conta | LampMind</title><link rel="stylesheet" href="style.css">
+<script defer src="supabase-2.121.0.js"></script><script defer src="enroll.js"></script>
+</head><body>
+<main><a href="/">← Voltar à LampMind</a><h1>Segurança da conta administrativa</h1>
+<p>Esta página serve exclusivamente para proteger a conta administrativa existente com uma aplicação autenticadora. Não abre o painel, movimenta dinheiro ou altera permissões.</p>
+<p id="notice" role="status" aria-live="polite"></p>
+<section id="login"><form id="loginForm"><label for="email">Email da conta LampMind</label><input id="email" type="email" autocomplete="username" required><label for="password">Palavra-passe</label><input id="password" type="password" autocomplete="current-password" required><button>Entrar</button></form></section>
+<section id="options" hidden><h2>Autenticação em dois passos</h2><div id="existing" hidden><label for="factorChoice">Autenticador já registado</label><select id="factorChoice"></select><button id="challengeBtn">Confirmar autenticador</button></div><p id="newText">Usa uma aplicação autenticadora no teu próprio telemóvel. Guarda o acesso de forma segura; nunca partilhes o código QR, chave ou códigos temporários.</p><button id="enrollBtn">Configurar autenticador</button></section>
+<section id="verify" hidden><div id="qrArea" hidden><p>Digitaliza o código QR na aplicação autenticadora. Depois introduz o código de seis algarismos apresentado por ela.</p><img id="qr" alt="Código QR privado do autenticador" width="180" height="180"><details><summary>Introduzir chave manualmente</summary><code id="secret"></code></details></div><form id="verifyForm"><label for="code">Código de seis algarismos</label><input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required><button>Confirmar</button></form></section>
+<section id="success" hidden><h2>Autenticação em dois passos confirmada</h2><p>A configuração do autenticador foi verificada pelo serviço de autenticação. O acesso administrativo e os pagamentos permanecem desactivados até às restantes verificações de segurança.</p></section>
+<button id="signout" class="secondary" hidden>Terminar sessão</button>
+<noscript>Activa o JavaScript para usar esta página.</noscript>
+</main></body></html>

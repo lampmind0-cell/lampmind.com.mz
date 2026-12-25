@@ -2,7 +2,7 @@
 import {PUBLIC_DESTINATIONS,navigatePublic} from './donna-navigation.mjs';
 const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,' ').replace(/[^a-z0-9]+/g,' ').trim();
 const publicCatalogue=h=>['#loja','#biblioteca','#guardados'].includes(h)||/^#produto-[a-z0-9-]+$/.test(h||'');
-const blocked=/\b(?:admin|administracao|administrator|senha|password|token|nuit|dados bancarios|dados pessoais|transferir|transfer|levantamento|withdrawal|pagar|pagamentos|payment|checkout|hotmart|enviar|send|publicar|publish|aprovar|approve|apagar conta|delete account|aceitar regulamento|assinar|sign agreement)\b/;
+const blocked=/\b(?:admin|administracao|administrator|senha|password|token|nuit|dados bancarios|dados pessoais|transferir|transfer|levantamento|withdrawal|pagar|pagamentos|payment|checkout|enviar|send|publicar|publish|aprovar|approve|apagar conta|delete account|aceitar regulamento|assinar|sign agreement)\b/;
 const choices=Object.freeze({
  'free-all':{filter:'free-all'},
  'free-books':{filter:'free-books'},

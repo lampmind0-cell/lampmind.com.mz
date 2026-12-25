@@ -38,7 +38,7 @@ const pages=[
 ].map(([name,category,desc,route,aliases])=>({name,category,desc,route,aliases,kind:'page'}));
 const aliases={
  'sim-eletrico':'rede circuito eletricidade electricidade ohm corrente tensão voltage simulator',
- 'ia-pratica':'manual ia prompts inteligência artificial guia hotmart paid',
+ 'ia-pratica':'manual ia prompts inteligência artificial guia pago paid',
  'website':'criar site webpage web página portefólio',
  'chatbot-service':'criar bot faq atendimento assistente',
  'curso-maquinas-electricas':'curso motor transformador electrical machines',
@@ -56,7 +56,7 @@ const stops=new Set('a o os as um uma uns umas de do da dos das em no na nos nas
 const rewrites=[[/\be books?\b/g,'ebook'],[/\b(?:livros?|books?|livres?|libros?|ebooks?)\b/g,'ebook'],[/\b(?:gratuit[oa]s?|grati[sz]|free|gratuite?s?|gratis)\b/g,'gratuito'],[/\b(?:aplicativos?|apps?|applications?|aplicaciones|aplicacao|aplicacoes)\b/g,'aplicacao'],[/\b(?:clp|plc)\b/g,'ladder'],[/\b(?:estoques?|stocks?|inventory|inventarios?|existencias)\b/g,'stock'],[/\b(?:electric[oa]s?|eletric[oa]s?)\b/g,'electrico'],[/\b(?:binarios?|torque)\b/g,'binario'],[/\b(?:arranque|partida|acionamento|accionamento)\b/g,'arranque'],[/\b(?:sites?|websites?|website)\b/g,'website'],[/\b(?:chatbots?|bots?)\b/g,'chatbot'],[/\b(?:orcamentos?|cotacoes?|cotacao|quotes?|devis|presupuesto)\b/g,'orcamento'],[/\b(?:alojamento|hosting|hospedagem|hebergement)\b/g,'alojamento'],[/\b(?:cursos?|courses?|cours)\b/g,'curso'],[/\b(?:simuladores?|simulators?|simulateur[s]?)\b/g,'simulador'],[/\b(?:documentos?|documents?)\b/g,'documento'],[/\b(?:servicos?|services?|servicios?)\b/g,'servico']];
 function canonical(v){let x=norm(v);for(const [pattern,to] of rewrites)x=x.replace(pattern,to);return x}
 const invalid=q=>!q||q.length>240||/\b(?:admin|administrador|administracao|administrator|administration|adminpanel|service role|secret|secrets|senha|password|palavra passe|token|nuit|saldo|saldos|registos internos|dados bancarios|bilhete de identidade|api key)\b/.test(q);
-function getIndex(){const cat=(window.lmPublicCatalogue?.()||[]).filter(p=>p&&/^[a-z0-9-]+$/.test(p.id)&&Object.hasOwn(groupMap,p.category)).map(p=>({...p,category:groupMap[p.category],kind:'product',route:'#produto-'+p.id,aliases:[p.priceType==='free'?'gratuito grátis download descarregar':p.priceType==='external'?'hotmart pago compra externa':'',p.category==='E-books'?'livro ebook pdf leitura':'',aliases[p.id]||''].join(' ')}));return [...pages,...cat]}
+function getIndex(){const cat=(window.lmPublicCatalogue?.()||[]).filter(p=>p&&/^[a-z0-9-]+$/.test(p.id)&&Object.hasOwn(groupMap,p.category)).map(p=>({...p,category:groupMap[p.category],kind:'product',route:'#produto-'+p.id,aliases:[p.priceType==='free'?'gratuito grátis download descarregar':p.priceType==='paid'?'pago em preparação paid':'',p.category==='E-books'?'livro ebook pdf leitura':'',aliases[p.id]||''].join(' ')}));return [...pages,...cat]}
 function intentBonus(item,raw){
  const q=canonical(raw);
  const paired=[...new Set(q.match(/\b(?:website|chatbot|documento)\b/g)||[])];

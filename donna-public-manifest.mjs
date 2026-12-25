@@ -17,9 +17,9 @@ export const MANIFEST=Object.freeze({
       "name": "Manual Prático de IA: 100 Prompts e Fluxos",
       "category": "E-books",
       "description": "Aprende a utilizar a inteligência artificial em tarefas de estudo e trabalho, com 100 prompts organizados e fluxos práticos.",
-      "priceType": "external",
-      "priceLabel": "Pago · compra na Hotmart",
-      "availability": "external",
+      "priceType": "paid",
+      "priceLabel": "Pagamento indisponível · preço por confirmar",
+      "availability": "pending",
       "route": "/#produto-ia-pratica"
     },
     {
@@ -151,7 +151,7 @@ export const MANIFEST=Object.freeze({
   "publicRules": {
     "guest": "Consulta, leitura e aplicações gratuitas sem conta. Guardados locais, sem sincronização.",
     "withdrawal": "Mínimo inicial de levantamento: 2 000 MT de saldo disponível; aprovação manual, carência, reconciliação, taxas/retenções informadas. Não disponível neste momento.",
-    "checkout": "Checkout interno, candidaturas, avaliações/feedback, pagamentos e notificações online não activos. Manual Prático de IA é o único produto pago externo via Hotmart; da LampMind.",
+    "checkout": "Checkout interno, candidaturas, avaliações/feedback, pagamentos e notificações online não activos. Manual Prático de IA é um produto próprio LampMind apresentado no catálogo; a compra do e-book completo ainda não está disponível.",
     "websites": "Website estático responsivo desde 4 500 MZN; até cinco páginas simples desde 8 500 MZN. Domínio próprio e alojamento/renovação à parte conforme acordo, orçamento local sem contratação online.",
     "chatbot": "Chatbot FAQ website desde 2 000 MZN, pagamento único; gestão/manutenção à parte; não inclui IA generativa, WhatsApp ou outros canais. Editor local gratuito sem publicação automática.",
     "academy": "Aula introdutória gratuita de Fundamentos de Máquinas Eléctricas; curso completo em preparação.",
