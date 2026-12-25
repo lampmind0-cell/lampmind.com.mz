@@ -9,6 +9,7 @@
   const panels=["login","options","verify","success"];
   let client,factorId=null, busy=false;
   const display=id=>panels.forEach(p=>{$(p).hidden=p!==id});
+  const clearSummary=()=>{$("summary").hidden=true;for(const id of ["summaryMaterials","summaryApplications","summaryRequests","summaryFeedback"])$(id).textContent=""};
   const clearQR=()=>{$("qr").removeAttribute("src");$("secret").textContent="";$("qrArea").hidden=true};
   const lock=state=>{busy=state;document.querySelectorAll("button").forEach(b=>b.disabled=state)};
   const requireOK=r=>{if(r.error)throw Error("request");return r.data};
@@ -18,7 +19,7 @@
     return user;
   };
   async function reset(){
-    clearQR();factorId=null;$("code").value="";$("password").value="";$("signout").hidden=true;display("login");
+    clearQR();clearSummary();factorId=null;$("code").value="";$("password").value="";$("signout").hidden=true;display("login");
     if(client){try{await client.auth.signOut({scope:"local"})}catch(_){} client=null}
   }
   function build(){
@@ -74,7 +75,22 @@
     }catch(_){$("code").value="";tell("Não foi possível confirmar o autenticador. Usa um código novo; se persistir, termina a sessão e volta a entrar.")}
     finally{lock(false)}
   });
+  $("summaryBtn").addEventListener("click",async()=>{
+    if(busy||!client||$("success").hidden)return;lock(true);tell("");clearSummary();
+    try{
+      await verifiedAdmin();
+      const {currentLevel}=requireOK(await client.auth.mfa.getAuthenticatorAssuranceLevel());
+      if(currentLevel!=="aal2")throw Error("no-aal2");
+      const result=requireOK(await client.rpc("lampmind_founder_operational_summary"));
+      const fields={summaryMaterials:"legacy_free_materials",summaryApplications:"legacy_applications",summaryRequests:"legacy_service_requests",summaryFeedback:"legacy_feedback"};
+      const values=Object.entries(fields).map(([id,key])=>[id,result?.[key]]);
+      if(result?.access!=="read_only"||result?.native_payments_enabled!==false||values.some(([,v])=>!Number.isSafeInteger(v)||v<0))throw Error("invalid-summary");
+      for(const [id,value] of values)$(id).textContent=String(value);
+      $("summary").hidden=false;tell("Resumo autorizado. Consulta apenas.");
+    }catch(_){clearSummary();tell("O servidor não autorizou esta consulta. Termina sessão e volta a autenticar-te, ou contacta a LampMind.")}
+    finally{lock(false)}
+  });
   $("signout").addEventListener("click",async()=>{if(busy)return;lock(true);await reset();tell("Sessão terminada.");lock(false)});
-  addEventListener("pagehide",()=>{clearQR();$("code").value="";$("password").value="";client=null;factorId=null});
-  addEventListener("pageshow",e=>{if(e.persisted){display("login");$("signout").hidden=true;tell("Inicia uma nova sessão para continuar.")}});
+  addEventListener("pagehide",()=>{clearQR();clearSummary();$("code").value="";$("password").value="";client=null;factorId=null});
+  addEventListener("pageshow",e=>{if(e.persisted){clearSummary();display("login");$("signout").hidden=true;tell("Inicia uma nova sessão para continuar.")}});
 })();
