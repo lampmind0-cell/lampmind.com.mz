@@ -1,6 +1,6 @@
 export const MANIFEST=Object.freeze({
-  "sourceCommit": "667272ba014c3263075919477a6b459c8713b1c6",
-  "sourceIndexBlob": "e22d8822e653a1430a4211fbaa04a5d62af99814",
+  "sourceCommit": "4f04f0cc78cdf9bed272417389cae85a517234f2",
+  "sourceIndexBlob": "34e034b44cdca22061d1ee67774d5c47f0c8357e",
   "products": [
     {
       "id": "sim-eletrico",
@@ -139,9 +139,9 @@ export const MANIFEST=Object.freeze({
     },
     {
       "id": "foco-diario-pwa",
-      "name": "A tua primeira app com IA — Foco Diário",
-      "category": "E-books",
-      "description": "Guia prático em PDF para principiantes. Aprende a gerar uma aplicação com Claude, organizar os ficheiros, publicar no GitHub Pages e testar a instalação no telemóvel, com exemplos e prompts completos.",
+      "name": "Mini-curso: A tua primeira app com IA — Foco Diário",
+      "category": "Cursos",
+      "description": "Mini-curso completo para principiantes: vídeo de 8 min 38 s, e-book de 28 páginas e projecto-exemplo Foco Diário em ZIP. Aprende a criar com Claude, publicar no GitHub Pages e instalar a aplicação no telemóvel.",
       "priceType": "paid",
       "priceLabel": "50 MT · Em breve — pagamento indisponível",
       "availability": "pending",
@@ -161,7 +161,7 @@ export const MANIFEST=Object.freeze({
   "publicRules": {
     "guest": "Consulta, leitura e aplicações gratuitas sem conta. Guardados locais, sem sincronização.",
     "withdrawal": "Mínimo inicial de levantamento: 2 000 MT de saldo disponível; aprovação manual, carência, reconciliação, taxas/retenções informadas. Não disponível neste momento.",
-    "checkout": "Checkout interno, candidaturas, avaliações/feedback, pagamentos e notificações online não activos. Manual Prático de IA é um produto próprio LampMind apresentado no catálogo; a compra do e-book completo ainda não está disponível. Foco Diário é um e-book próprio em breve, com preço anunciado de 50 MT; compra e entrega indisponíveis.",
+    "checkout": "Checkout interno, candidaturas, avaliações/feedback, pagamentos e notificações online não activos. Manual Prático de IA é um produto próprio LampMind apresentado no catálogo; a compra do e-book completo ainda não está disponível. Foco Diário é um mini-curso completo próprio em breve: vídeo 8 min 38 s, e-book PDF de 28 páginas e projecto-exemplo ZIP. Preço total anunciado de 50 MT; compra e entrega indisponíveis.",
     "websites": "Website estático responsivo desde 4 500 MZN; até cinco páginas simples desde 8 500 MZN. Domínio próprio e alojamento/renovação à parte conforme acordo, orçamento local sem contratação online.",
     "chatbot": "Chatbot FAQ website desde 2 000 MZN, pagamento único; gestão/manutenção à parte; não inclui IA generativa, WhatsApp ou outros canais. Editor local gratuito sem publicação automática.",
     "academy": "Aula introdutória gratuita de Fundamentos de Máquinas Eléctricas; curso completo em preparação.",
