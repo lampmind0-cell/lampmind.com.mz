@@ -53,22 +53,63 @@ const aliases={
 };
 const groupMap={'E-books':'E-books','Aplicações':'Aplicações','Cursos':'Cursos e aulas','Serviços':'Serviços','Simuladores':'Simuladores'};
 const stops=new Set('a o os as um uma uns umas de do da dos das em no na nos nas e ou por para com que qual quais quem onde como posso pode consigo quero preciso gostaria gostaria saber tem existe encontrar ver mostra mostre encontrar gostaria abrir fazer meu minha teus suas teu tua gostaria se me nos eu voce voces gostaria the a an of for in on to and how where can i is are what please find show my le la les un une des du de en et ou comment ou est puis je quiero como donde puedo el los las una de del para y'.split(' '));
-const rewrites=[[/\be books?\b/g,'ebook'],[/\b(?:livros?|books?|livres?|libros?|ebooks?)\b/g,'ebook'],[/\b(?:gratuit[oa]s?|grati[sz]|free|gratuit[es]?|gratis)\b/g,'gratuito'],[/\b(?:aplicativos?|apps?|applications?|aplicaciones|aplicacao|aplicacoes)\b/g,'aplicacao'],[/\b(?:clp|plc)\b/g,'ladder'],[/\b(?:estoques?|stocks?|inventory|inventarios?|existencias)\b/g,'stock'],[/\b(?:electric[oa]s?|eletric[oa]s?)\b/g,'electrico'],[/\b(?:binarios?|torque)\b/g,'binario'],[/\b(?:arranque|partida|acionamento|accionamento)\b/g,'arranque'],[/\b(?:sites?|websites?|website)\b/g,'website'],[/\b(?:chatbots?|bots?)\b/g,'chatbot'],[/\b(?:orcamentos?|cotacoes?|cotacao|quotes?|devis|presupuesto)\b/g,'orcamento'],[/\b(?:alojamento|hosting|hospedagem|hebergement)\b/g,'alojamento'],[/\b(?:cursos?|courses?|cours)\b/g,'curso'],[/\b(?:simuladores?|simulators?|simulateur[s]?)\b/g,'simulador'],[/\b(?:documentos?|documents?)\b/g,'documento'],[/\b(?:servicos?|services?|servicios?)\b/g,'servico']];
+const rewrites=[[/\be books?\b/g,'ebook'],[/\b(?:livros?|books?|livres?|libros?|ebooks?)\b/g,'ebook'],[/\b(?:gratuit[oa]s?|grati[sz]|free|gratuite?s?|gratis)\b/g,'gratuito'],[/\b(?:aplicativos?|apps?|applications?|aplicaciones|aplicacao|aplicacoes)\b/g,'aplicacao'],[/\b(?:clp|plc)\b/g,'ladder'],[/\b(?:estoques?|stocks?|inventory|inventarios?|existencias)\b/g,'stock'],[/\b(?:electric[oa]s?|eletric[oa]s?)\b/g,'electrico'],[/\b(?:binarios?|torque)\b/g,'binario'],[/\b(?:arranque|partida|acionamento|accionamento)\b/g,'arranque'],[/\b(?:sites?|websites?|website)\b/g,'website'],[/\b(?:chatbots?|bots?)\b/g,'chatbot'],[/\b(?:orcamentos?|cotacoes?|cotacao|quotes?|devis|presupuesto)\b/g,'orcamento'],[/\b(?:alojamento|hosting|hospedagem|hebergement)\b/g,'alojamento'],[/\b(?:cursos?|courses?|cours)\b/g,'curso'],[/\b(?:simuladores?|simulators?|simulateur[s]?)\b/g,'simulador'],[/\b(?:documentos?|documents?)\b/g,'documento'],[/\b(?:servicos?|services?|servicios?)\b/g,'servico']];
 function canonical(v){let x=norm(v);for(const [pattern,to] of rewrites)x=x.replace(pattern,to);return x}
 const invalid=q=>!q||q.length>240||/\b(?:admin|administrador|administracao|administrator|administration|adminpanel|service role|secret|secrets|senha|password|palavra passe|token|nuit|saldo|saldos|registos internos|dados bancarios|bilhete de identidade|api key)\b/.test(q);
 function getIndex(){const cat=(window.lmPublicCatalogue?.()||[]).filter(p=>p&&/^[a-z0-9-]+$/.test(p.id)&&Object.hasOwn(groupMap,p.category)).map(p=>({...p,category:groupMap[p.category],kind:'product',route:'#produto-'+p.id,aliases:[p.priceType==='free'?'gratuito grátis download descarregar':p.priceType==='external'?'hotmart pago compra externa':'',p.category==='E-books'?'livro ebook pdf leitura':'',aliases[p.id]||''].join(' ')}));return [...pages,...cat]}
+function intentBonus(item,raw){
+ const q=canonical(raw);
+ const paired=[...new Set(q.match(/\b(?:website|chatbot|documento)\b/g)||[])];
+ if(paired.length!==1)return 0;
+ const managed=/\b(?:contratar|contratacao|preco|precos|custo|orcamento|profissional|hire|pricing|price|devis|prix|presupuesto|precio)\b/.test(q);
+ const self=/\b(?:criar|cria|fazer|faz|montar|construir|personalizar|editar|create|build|edit|creer|crear|hacer)\b/.test(q);
+ const targets=q.includes('chatbot')?['./chatbot-studio.html','./servicos-digitais.html?servico=chatbot']:q.includes('website')?['./website-studio.html','./servicos-digitais.html?servico=website']:['./document-studio.html',''];
+ if(managed)return item.route===targets[1]?50:item.kind==='product'&&item.category==='Serviços'?20:0;
+ if(self)return item.route===targets[0]?55:0;
+ return 0;
+}
+function tokensFor(raw){
+ const q=canonical(raw),paired=/\b(?:website|chatbot|documento)\b/.test(q);
+ const action=/^(?:criar|cria|fazer|faz|montar|construir|personalizar|editar|create|build|edit|creer|crear|hacer|contratar|contratacao|preco|precos|custo|orcamento|profissional|hire|pricing|price|devis|prix|presupuesto|precio)$/;
+ return [...new Set(q.split(' ').filter(w=>!stops.has(w)&&w.length>1&&!(paired&&action.test(w))))];
+}
 function scored(raw){
  const normal=norm(raw);if(invalid(normal))return [];
- const q=canonical(raw),tokens=[...new Set(q.split(' ').filter(w=>!stops.has(w)&&w.length>1))];if(!tokens.length)return [];
+ const q=canonical(raw),tokens=tokensFor(raw);if(!tokens.length)return [];
  return getIndex().map((item,i)=>{
    const title=canonical(item.name), cat=canonical(item.category), alias=canonical(item.aliases), desc=canonical([item.desc,item.tag,item.priceLabel].filter(Boolean).join(' '));
    const match=(hay,w)=>hay.split(' ').some(x=>x===w||w.length>=3&&x.startsWith(w));
    if(!tokens.every(w=>[title,cat,alias,desc].some(h=>match(h,w))))return null;
-   const score=(title===q?100:title.startsWith(q)?60:title.includes(q)?35:0)+tokens.reduce((n,w)=>n+(match(title,w)?10:match(cat,w)?5:match(alias,w)?4:1),0)+(item.kind==='product'?2:0);
+   const score=(title===q?100:title.startsWith(q)?60:title.includes(q)?35:0)+tokens.reduce((n,w)=>n+(match(title,w)?10:match(cat,w)?5:match(alias,w)?4:1),0)+(item.kind==='product'?2:0)+intentBonus(item,raw);
    return {item,score,i}
  }).filter(Boolean).sort((a,b)=>b.score-a.score||a.i-b.i);
 }
-function find(q){return scored(q).map(x=>x.item)}
+// Correct at most one word, once, using a curated PUBLIC vocabulary only.
+const spellingWords=Object.freeze(['ladder','chatbot','chatbots','website','websites','simulador','simuladores','orcamento','orcamentos','documento','documentos','stock','aplicacao','aplicacoes','gratuito','gratuitos','gratis','electricos','eletricos','electricidade','academia','parceiros','afiliados','programacao','contactor','contatores','motor','motores','transformador','biblioteca','engenharia','automatizacao','automacao','relatorio','relatorios','proposta','propostas','formacao','privacidade']);
+function oneEdit(a,b){
+ if(a===b||Math.abs(a.length-b.length)>1)return false;
+ if(a.length===b.length){const diff=[];for(let i=0;i<a.length;i++)if(a[i]!==b[i])diff.push(i);return diff.length===1||(diff.length===2&&diff[1]===diff[0]+1&&a[diff[0]]===b[diff[1]]&&a[diff[1]]===b[diff[0]])}
+ const [short,long]=a.length<b.length?[a,b]:[b,a];let i=0;while(i<short.length&&short[i]===long[i])i++;return short.slice(i)===long.slice(i+1);
+}
+function lookup(raw){
+ const normal=norm(raw);if(invalid(normal))return {items:[],corrected:''};
+ const direct=scored(raw);if(direct.length)return {items:direct.map(x=>x.item),corrected:''};
+ const words=normal.split(' ');if(words.length>10)return {items:[],corrected:''};
+ const choices=new Map();
+ // Do not soften words that already occur in the public vocabulary or known sensitive requests.
+ for(let i=0;i<words.length;i++){
+  const w=words[i];if(w.length<5||stops.has(w)||spellingWords.includes(w))continue;
+  for(const term of spellingWords){
+   if(!oneEdit(w,term))continue;
+   const alt=words.map((x,j)=>i===j?term:x).join(' ');
+   if(invalid(alt))continue;
+   const found=scored(alt);
+   if(found.length){const canon=canonical(alt);if(!choices.has(canon))choices.set(canon,{items:found.map(x=>x.item),corrected:alt})}
+  }
+ }
+ return choices.size===1?[...choices.values()][0]:{items:[],corrected:''};
+}
+function find(q){return lookup(q).items}
 window.lmFindPublic=find;
 window.lmFindPublicProduct=raw=>{
  if(invalid(norm(raw)))return null;
@@ -84,9 +125,10 @@ function choose(j){const item=results[j];if(!item)return;close(true);go(item)}
 window.lmUpdateGlobalSearch=q=>{
  const el=list(),i=input();if(!el||!i)return;i.setAttribute('role','combobox');i.setAttribute('aria-haspopup','listbox');
  if(!norm(q)){close();return}
- const found=find(q),groups=new Map();for(const item of found){if(!groups.has(item.category))groups.set(item.category,[]);groups.get(item.category).push(item)}
+ const {items:found,corrected}=lookup(q),groups=new Map();for(const item of found){if(!groups.has(item.category))groups.set(item.category,[]);groups.get(item.category).push(item)}
  results=[...groups.values()].flat();active=-1;el.replaceChildren();el.hidden=false;document.body.classList.add('lm-search-active');i.setAttribute('aria-expanded','true');i.removeAttribute('aria-activedescendant');
  if(!results.length){const p=document.createElement('p');p.className='lm-search-empty';p.setAttribute('role','status');p.textContent='Não encontrámos resultados públicos. Tenta outro nome, categoria ou palavra.';el.append(p);return}
+ if(corrected){const note=document.createElement('p');note.className='lm-search-empty';note.setAttribute('role','status');note.textContent='Resultados aproximados para: '+corrected;el.append(note)}
  let j=0;for(const [category,items] of groups){const group=document.createElement('div');group.setAttribute('role','group');const heading=document.createElement('div');heading.className='lm-search-group-heading';heading.id='lm-search-group-'+j;heading.textContent=category+' · '+items.length;group.setAttribute('aria-labelledby',heading.id);group.append(heading);
  for(const item of items){const b=document.createElement('button');b.type='button';b.className='lm-search-result';b.id='lm-search-result-'+j;b.dataset.lmSearchResult=String(j++);b.setAttribute('role','option');b.setAttribute('aria-selected','false');b.tabIndex=-1;const h=document.createElement('strong');h.textContent=item.name;const m=document.createElement('small');m.textContent=item.priceLabel||item.desc;b.append(h,m);group.append(b)}el.append(group)}
 };
