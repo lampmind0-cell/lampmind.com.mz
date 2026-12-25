@@ -29,3 +29,9 @@ body.lm-donna-overlay-help #donna-panel.open{z-index:1000001!important}
 .lm-donna-filter-result{padding:10px 12px;margin:5px 0 10px;background:#edf7ff!important;color:#154c7a!important;border:1px solid #bcd8f0;border-radius:8px;font-weight:600;overflow-wrap:anywhere}
 .lm-donna-filter-result:focus-visible{outline:3px solid #155da6;outline-offset:2px}
 @media(max-width:420px){#lm58-root .lm58-head{flex-wrap:wrap!important;gap:5px!important}#lm58-root .lm-donna-store-help{min-height:38px!important;padding:6px 8px!important}}
+
+/* Disclosures remain readable on focus/expansion without crowding the response. */
+.lm-donna-ai-privacy{font-size:11px;color:#526d85;line-height:1.4;min-width:0}
+.lm-donna-ai-privacy summary{cursor:pointer;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;padding:3px 0;min-height:24px}
+.lm-donna-ai-privacy summary:focus-visible{outline:2px solid #155da6;outline-offset:2px;border-radius:3px}
+.lm-donna-ai-privacy .lm-donna-ai-notice{margin:5px 0 2px!important}
