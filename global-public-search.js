@@ -113,7 +113,8 @@ function find(q){return lookup(q).items}
 window.lmFindPublic=find;
 window.lmFindPublicProduct=raw=>{
  if(invalid(norm(raw)))return null;
- const query=canonical(raw), candidates=getIndex().filter(p=>p.kind==='product').filter(p=>{const title=canonical(p.name);const key=title.split(' ').filter(w=>w.length>=4&&!stops.has(w)&&!['lampmind','gratuito','pratico'].includes(w));return (title.length>=12&&query.includes(title))||(key.length>=2&&key.slice(0,2).every(w=>query.split(' ').includes(w)))});
+ const query=canonical(raw);if(/\bfoco diario\b/.test(query)){const exact=getIndex().find(p=>p.kind==='product'&&p.id==='foco-diario-pwa');if(exact)return exact;}
+ const candidates=getIndex().filter(p=>p.kind==='product').filter(p=>{const title=canonical(p.name);const key=title.split(' ').filter(w=>w.length>=4&&!stops.has(w)&&!['lampmind','gratuito','pratico'].includes(w));return (title.length>=12&&query.includes(title))||(key.length>=2&&key.slice(0,2).every(w=>query.split(' ').includes(w)))});
  return candidates.length===1?candidates[0]:null
 };
 let results=[],active=-1;

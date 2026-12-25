@@ -1,6 +1,6 @@
 export const MANIFEST=Object.freeze({
   "sourceCommit": "667272ba014c3263075919477a6b459c8713b1c6",
-  "sourceIndexBlob": "c99e13e179f6d4053d0977df2c3891e9df2981be",
+  "sourceIndexBlob": "e22d8822e653a1430a4211fbaa04a5d62af99814",
   "products": [
     {
       "id": "sim-eletrico",
