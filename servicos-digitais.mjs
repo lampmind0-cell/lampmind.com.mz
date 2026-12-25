@@ -121,7 +121,7 @@ export function estimate(input={}) {
  pending.push("Encargos do fornecedor discriminados na proposta da LampMind, impostos aplicáveis, prazos, entregas, suporte e valor total a confirmar por escrito. Sem renovação automática, cobrança de excedentes ou mudança de plano sem autorização.");
  const initialTotal=known?"Desde "+money(known)+(initialQuote?" + cotação":""):"Sob orçamento";
  let initialNote=initialQuote?(known?"Parcela de referência conhecida; os itens a cotar ainda não estão incluídos no total.":"Ainda não existem valores de referência aplicáveis a este âmbito."):"Preço de entrada de referência, não preço final. Encargos adicionais e impostos serão confirmados no orçamento.";
- if(s.market==="international"){initialNote+=" Referências locais em MZN, sem conversão; moeda, preço final e condições internacionais a confirmar na proposta.";pending.push("Proposta internacional: acordar moeda, condições comerciais, impostos e encargos aplicáveis; não há pagamento multimoeda neste planeamento.");}
+ if(s.market==="international"){initialNote+=" Referências locais em MZN; moeda, preço final e condições internacionais a confirmar na proposta.";pending.push("Proposta internacional: acordar moeda, condições comerciais, impostos e encargos aplicáveis; não há pagamento multimoeda neste planeamento.");}
  const monthlyTotal=monthlyQuote?"A confirmar":freeCandidate?"0 MZN proposto (se aprovada)":"Sem mensalidade LampMind seleccionada";
  const monthlyNote=monthlyQuote?"O valor mensal ou por utilização será discriminado antes da contratação.":freeCandidate?"Apenas publicação estática elegível e futura.":"Contratos existentes do cliente mantêm-se até migração acordada.";
  const annualTotal=annualQuote?"A confirmar":hasDomain&&s.domain==="owned"?"Contrato existente":"Sem custo anual seleccionado";
@@ -151,7 +151,7 @@ function mount(){
  function render(){
   latest=estimate(read());
    $("country-panel").hidden=latest.state.market!=="international";$("website-panel").hidden=!latest.hasWeb;$("chatbot-panel").hidden=!latest.hasChat;$("domain-panel").hidden=!latest.hasDomain;$("hosting-cycle-panel").hidden=latest.state.hosting!=="managed";$("free-limits").hidden=latest.state.hosting!=="free";txt("chatbot-step",latest.hasWeb?"03":"02");txt("hosting-step",latest.hasWeb&&latest.hasChat?"04":"03");txt("activation-step",latest.hasWeb&&latest.hasChat?"05":"04");
-  txt("summary-context",latest.context);txt("initial-total",latest.initialTotal);txt("initial-note",latest.initialNote);
+  txt("summary-context",latest.context);txt("initial-total",latest.initialTotal);txt("initial-note",latest.initialNote);const fx=$("initial-fx");const match=/^Desde ([0-9 ]+) MZN/.exec(latest.initialTotal);if(match){fx.dataset.lmPriceMinor=String(Number(match[1].replace(/ /g,""))*100)}else{delete fx.dataset.lmPriceMinor;fx.textContent="";fx.hidden=true}window.dispatchEvent(new CustomEvent("lampmind:currency-change"));
   txt("monthly-total",latest.monthlyTotal);txt("annual-total",latest.annualTotal);
   txt("monthly-note",latest.monthlyNote);txt("annual-note",latest.annualNote);txt("billing-note",latest.billing);
   dl("initial-lines",latest.initial);dl("recurring-lines",latest.recurring);

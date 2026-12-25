@@ -32,7 +32,7 @@
    <label class="tile"><input type="radio" name="service" value="website" checked><span><strong>Website</strong><small>Criar ou melhorar presença online.</small></span></label>
    <label class="tile"><input type="radio" name="service" value="chatbot"><span><strong>Chatbot</strong><small>Respostas, apoio e orientação.</small></span></label>
    <label class="tile"><input type="radio" name="service" value="both"><span><strong>Website + chatbot</strong><small>Planear as duas soluções em conjunto.</small></span></label>
-  </fieldset><label class="field" for="market">Mercado / cliente <select id="market" name="market"><option value="moz">Moçambique · referências em MZN</option><option value="international">Internacional · moeda a acordar</option></select></label><p class="helper">Atendemos clientes em Moçambique e noutros países. Os preços indicados em MZN servem como referência local; propostas internacionais têm moeda, condições e encargos a confirmar. Não há conversão nem pagamentos disponíveis neste planeamento.</p><div id="country-panel" hidden><label class="field" for="country">País do projecto <select id="country" name="country"><option value="other">Outro país / a confirmar</option><option value="angola">Angola</option><option value="portugal">Portugal</option><option value="brasil">Brasil</option><option value="south-africa">África do Sul</option><option value="cabo-verde">Cabo Verde</option><option value="uk">Reino Unido</option><option value="usa">Estados Unidos</option></select></label></div></section>
+  </fieldset><label class="field" for="market">Mercado / cliente <select id="market" name="market"><option value="moz">Moçambique · referências em MZN</option><option value="international">Internacional · moeda a acordar</option></select></label><p class="helper">Atendemos clientes em Moçambique e noutros países. Os preços indicados em MZN servem como referência local; propostas internacionais têm moeda, condições e encargos a confirmar. A conversão apresentada é indicativa; os pagamentos continuam indisponíveis neste planeamento.</p><div id="country-panel" hidden><label class="field" for="country">País do projecto <select id="country" name="country"><option value="other">Outro país / a confirmar</option><option value="angola">Angola</option><option value="portugal">Portugal</option><option value="brasil">Brasil</option><option value="south-africa">África do Sul</option><option value="cabo-verde">Cabo Verde</option><option value="uk">Reino Unido</option><option value="usa">Estados Unidos</option></select></label></div></section>
 
   <section class="panel" id="website-panel" aria-labelledby="website-title"><div class="step"><span id="website-step">02</span> Website</div><h2 id="website-title">O teu website</h2><fieldset class="tile-grid two"><legend class="sr-only">Já tens website?</legend>
    <label class="tile"><input type="radio" name="webStatus" value="new" checked><span><strong>Vou criar um novo</strong><small>Um projecto feito para a tua actividade.</small></span></label>
@@ -100,7 +100,7 @@
 
  <aside class="summary panel" id="estimativa" aria-labelledby="summary-title">
   <span class="eyebrow">O TEU PLANO</span><h2 id="summary-title">Estimativa</h2><p id="summary-context" class="muted"></p>
-  <div class="total" aria-live="polite"><span>Investimento inicial de referência</span><strong id="initial-total"></strong><small id="initial-note"></small></div>
+  <div class="total" aria-live="polite"><span>Investimento inicial de referência</span><strong id="initial-total"></strong><span id="initial-fx" hidden></span><p data-lm-fx-note hidden></p><small id="initial-note"></small></div>
   <dl class="price-lines" id="initial-lines"></dl>
   <div class="cycle"><h3>Despesas recorrentes</h3><div class="cycle-grid"><div><span>Mensal</span><strong id="monthly-total"></strong><small id="monthly-note"></small></div><div><span>Anual</span><strong id="annual-total"></strong><small id="annual-note"></small></div></div><dl class="price-lines" id="recurring-lines"></dl></div>
   <div class="cycle"><h3>Limites e utilizações</h3><ul class="small-list" id="usage-list"></ul></div>
@@ -118,5 +118,5 @@
  <details><summary>Os canais WhatsApp, Instagram, Messenger e Telegram já funcionam?</summary><p>Não. São opções em preparação, sujeitas a integração oficial, autorizações, condições do fornecedor e validação. Enquanto isso, o editor FAQ para website permite testar um assistente local. Um link ou QR público depende de publicação real, não é activado pelo plano.</p></details></section>
 </main>
 <footer><a href="./">LampMind</a> <span>Inteligência para criar o futuro.</span> <a href="./privacidade.html">Privacidade</a></footer>
-<script type="module" src="/donna-standalone.mjs"></script></body>
+<script type="module" src="/donna-standalone.mjs"></script><link rel="stylesheet" href="./display-currency.css"><script type="module" src="./display-currency.mjs"></script></body>
 </html>
