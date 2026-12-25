@@ -97,3 +97,6 @@ html.lm-compact-viewport #donna-panel .donna-head strong,html.lm-compact-viewpor
 html #donna-fab,html #donna-panel,html #donna-fab.donna-positioned,html #donna-panel.donna-positioned{transform:scale(var(--lm-donna-inverse-scale,1))!important;transform-origin:top left!important;transition:none!important}
 html #donna-fab{max-width:calc(var(--lm-donna-width,100vw) - 16px)!important}
 html #donna-panel #donna-text{font-size:16px!important}
+/* Stable first-paint anchor matches the JS safe margins; no stale dragged position on load. */
+html #donna-fab:not(.donna-positioned){right:calc(var(--lm-safe-right,0px) + 12px)!important;bottom:calc(var(--lm-safe-bottom,0px) + 20px)!important}
+@media(max-width:750px){html #donna-fab:not(.donna-positioned){bottom:calc(var(--lm-safe-bottom,0px) + 81px)!important}}

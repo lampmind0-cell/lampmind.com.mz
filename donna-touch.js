@@ -1,12 +1,11 @@
 // Fixed-size, viewport-bounded Donna positioning; no changes to the conversation engine.
 (function(){
  'use strict';
- const KEY='lampmind_donna_positions_v2',LEGACY_KEY='lampmind_donna_positions_v1',fab=document.getElementById('donna-fab'),panel=document.getElementById('donna-panel');
+ const fab=document.getElementById('donna-fab'),panel=document.getElementById('donna-panel'),root=document.getElementById('donna-root');
  if(!fab||!panel)return;
  const head=panel.querySelector('.donna-grip');if(!head)return;
  const els=[['fab',fab],['panel',panel]],positions=new Map();
  const clamp=(v,lo,hi)=>Math.min(Math.max(v,lo),Math.max(lo,hi));
- function read(key=KEY){try{const p=JSON.parse(localStorage.getItem(key)||'{}');return p&&typeof p==='object'&&!Array.isArray(p)?p:{}}catch{return {}}}
  function safeArea(){
    const s=getComputedStyle(document.documentElement);
    const n=k=>Number.parseFloat(s.getPropertyValue(k))||0;
@@ -35,11 +34,12 @@
    if(!el.classList.contains('donna-positioned'))el.classList.add('donna-positioned');
    return true;
  }
- function remember(k,el){const r=physical(el);const p={x:r.x,y:r.y};positions.set(k,p);try{const all=read();all[k]=p;localStorage.setItem(KEY,JSON.stringify(all))}catch{}}
- const saved=read(),legacy=read(LEGACY_KEY);
- for(const [k] of els){const pos=saved[k]||legacy[k];if(pos&&Number.isFinite(pos.x)&&Number.isFinite(pos.y))positions.set(k,{x:pos.x,y:pos.y})}
+ // A fresh document always starts anchored bottom-right. Intentional moves survive navigation
+ // inside this document, but not another visit or reload; ignore old persisted positions.
+ function remember(k,el){const r=physical(el);positions.set(k,{x:r.x,y:r.y})}
  function defaultPosition(k,el){const v=viewport(),r={w:el.offsetWidth,h:el.offsetHeight},b=bounds(v);return {x:b.right-r.w-4,y:b.bottom-r.h-(k==='panel'?62:12)}}
- function reflow(){updateViewport();for(const [k,el] of els){if(!visible(el))continue;const pos=positions.get(k)||defaultPosition(k,el);place(el,pos.x,pos.y)}}
+ let observedNav=null,navObserver=null;
+ function reflow(){updateViewport();const nav=document.querySelector('.bottom');if(nav!==observedNav){navObserver?.disconnect();observedNav=nav;if(nav&&'ResizeObserver' in window){navObserver=new ResizeObserver(schedule);navObserver.observe(nav)}}for(const [k,el] of els){if(!visible(el))continue;const pos=positions.get(k)||defaultPosition(k,el);place(el,pos.x,pos.y)}}
  // Hidden panel has no measurable dimensions. Position it only when actually open.
  let wasOpen=panel.classList.contains('open');const observer=new MutationObserver(()=>{const open=panel.classList.contains('open');if(open&&!wasOpen)reflow();wasOpen=open});
  observer.observe(panel,{attributes:true,attributeFilter:['class']});
@@ -50,6 +50,9 @@
  addEventListener('orientationchange',schedule,{passive:true});
  window.visualViewport?.addEventListener('resize',schedule,{passive:true});
  window.visualViewport?.addEventListener('scroll',schedule,{passive:true});
+ window.addEventListener('lampmind:route',schedule);
+ document.fonts?.ready.then(schedule).catch(()=>{});
+ if(root)new MutationObserver(()=>{if(root.classList.contains('donna-disabled')){if(panel.classList.contains('open'))panel.querySelector('#donna-close')?.click();positions.clear()}else schedule()}).observe(root,{attributes:true,attributeFilter:['class']});
  function attach(el,handle,k){
    let drag=null,suppressClick=false;
    const interact='button,input,textarea,select,a,[contenteditable=true]';
