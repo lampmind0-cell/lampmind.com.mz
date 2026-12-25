@@ -8,7 +8,7 @@ const pages=[
 ['Biblioteca gratuita','Áreas','E-books gratuitos na Loja','#biblioteca','livros leitura pdf descarregar gratuitos download library bibliotheque biblioteca'],
 ['AI Studio','Áreas','Editores locais gratuitos; IA generativa ainda indisponível','#studio','inteligência artificial editor ferramentas criar'],
 ['Editor de websites','Ferramentas','Cria, personaliza, testa e exporta HTML gratuitamente','./website-studio.html','página site construção design html portefólio landing page'],
-['Editor de chatbots','Ferramentas','FAQ local: sem IA generativa nem integração de canais','./chatbot-studio.html','assistente bot atendimento faq respostas whatsapp instagram telegram'],
+['Criar um chatbot básico','Ferramentas','Editor de chatbots: FAQ local: sem IA generativa nem integração de canais','./chatbot-studio.html','editor de chatbots assistente bot atendimento faq respostas whatsapp instagram telegram'],
 ['Editor de documentos','Ferramentas','Prepara, edita e descarrega documentos','./document-studio.html','relatório monografia proposta currículo carta ebook apresentação slides folha cálculo word documento'],
 ['Designer gráfico','Ferramentas','Edita composições gráficas e exporta PNG','./media-studio.html','imagem foto convite panfleto cartaz flyer poster post capa banner publicidade design'],
 ['Serviços profissionais','Áreas','Conhece serviços e prepara uma estimativa','#servicos','engenharia automação iot modelação 3d suporte projecto orçamento investigação prototipagem'],
@@ -20,7 +20,7 @@ const pages=[
 ['Investigação e prototipagem','Serviços','Conhece a oferta de provas de conceito e validação técnica','#servicos','investigação prototipagem prova de conceito testes validação'],
 
 ['Planear website profissional','Acções','Estimativa de website, domínio e alojamento; contrato indisponível','./servicos-digitais.html?servico=website','preço orçamento cotação website site domínio hospedagem alojamento cloudflare manutenção publicação'],
-['Planear chatbot profissional','Acções','Estimativa de chatbot FAQ; contrato indisponível','./servicos-digitais.html?servico=chatbot','preço orçamento cotação chatbot bot atendimento canal whatsapp instagram telegram'],
+['Simular orçamento de chatbot','Acções','Estimativa de chatbot FAQ; contrato indisponível','./servicos-digitais.html?servico=chatbot','planear chatbot profissional preço orçamento cotação chatbot bot atendimento canal whatsapp instagram telegram'],
 ['Configurador de serviços digitais','Ferramentas','Estimativa local; sem contratação ou pagamento','./servicos-digitais.html?servico=both','domínio hospedagem alojamento cloudflare manutenção publicação preço orçamento renovação cotação'],
 ['Simuladores','Áreas','Cálculos didácticos; simulador avançado em preparação','#simuladores','circuitos lei ohm corrente tensão solar motor transformador electricidade energia potência'],
 ['Academia','Áreas','Recursos educativos; cursos completos em preparação','#academia','aulas formação ensino aprendizagem curso estudante course learning'],
