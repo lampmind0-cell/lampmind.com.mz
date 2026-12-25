@@ -299,3 +299,177 @@ body.lm-design-workbench .panel>div>p.wb-help{
 @media(max-width:680px){
  .main .lm-explore-consult{min-width:0;max-width:100%;flex-wrap:wrap;white-space:normal!important;overflow-wrap:anywhere;min-height:44px}
 }
+
+/* Receiving screens: one coherent phone-only density for the entire public portal.
+   Text uses rem so a visitor's font preferences still work. Controls retain a
+   44px target even where the outlined/icon surface looks lighter. */
+@media(max-width:680px){
+ .main{font-size:.8125rem;line-height:1.4;padding:7px 9px calc(66px + var(--lm-safe-bottom))!important}
+ .main .section{margin:9px 0}
+ .main .stack{gap:8px}
+ .main .panel,.main .card{padding:10px;border-radius:10px;border-color:#dbe5ee;box-shadow:0 1px 3px #173b5708}
+ .main :is(h1,h2,h3){line-height:1.25;letter-spacing:-.012em}
+ .main h1{font-size:1.125rem;margin:0 0 6px}
+ .main h2{font-size:1rem;margin:0 0 6px}
+ .main h3{font-size:.9375rem;margin:0 0 4px}
+ .main :is(p,li){font-size:.8125rem;line-height:1.42}
+ .main p{margin:0 0 7px}
+ .main :is(button,a).lm-academy-link,.main :is(button,a).lm-studio-cta,.main .lm-plan-link,
+ .main .lm-role-actions button,.main .lm-role-page button,.main .lm-studio-page button{font-size:.8125rem;line-height:1.25;min-height:44px;padding:6px 9px;border-radius:7px;white-space:normal;overflow-wrap:anywhere}
+ .main :is(label,legend){font-size:.8125rem;line-height:1.35}
+ .main :is(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:.875rem;line-height:1.35}
+ .main :is(input:not([type=checkbox]):not([type=radio]),select){min-height:44px;padding:7px 9px}
+ /* Main is a programmatically focused landmark, not an interactive control.
+    Its border used to turn black around the full mobile page after routing. */
+ #lm-main-content[tabindex="-1"]:focus{outline:none}
+ .main .lm-breadcrumb{margin:0 0 7px;gap:5px;font-size:.75rem;line-height:1.2}
+ .main .lm-breadcrumb button{min-height:44px!important;padding:5px 8px;border:0!important;box-shadow:none!important;background:transparent!important;border-radius:7px;font-size:.75rem}
+ .main .lm-breadcrumb strong{font-weight:700}
+ .top .mobilebtn,.top .header-actions .header-action{position:relative;background:transparent!important;border-color:transparent!important;border-radius:8px!important;box-shadow:none!important}
+ .top .mobilebtn svg,.top .header-actions .header-action svg{width:17px!important;height:17px!important}
+ .top .header-search{background:#f8fafd!important;border-color:#dbe5ee!important}
+ .main .lm-journey .lm-journey-card{min-height:56px!important;border-color:#dbe5ee!important;gap:2px!important}
+ .main .lm-journey-card>span:nth-child(2){min-height:0}
+ .main .lm-journey-icon svg{width:17px;height:17px}
+ .main .lm65-real-highlights{margin-bottom:8px!important}
+ .main .lm65-real-highlights .lm65-copy h2,.main .lm-journey-title h1,.main .lm-explore-heading h2{font-size:1.125rem}
+ .main .lm65-real-highlights .lm65-copy p{margin:0}
+ .main .lm-explore-grid{gap:6px}
+ .main .lm-explore-card{border-color:#dbe5ee!important}
+ .main .lm-explore-card-body{padding:6px}
+ .main .lm-explore-link{font-size:.8125rem;font-weight:700;line-height:1.24}
+ .main .lm-explore-bottom{padding:8px;margin-top:7px}
+ .main .lm-explore-consult{min-height:44px;font-size:.8125rem;line-height:1.25}
+ .sidebar{font-size:.8125rem}
+ .shell>.sidebar{width:min(260px,calc(100vw - 40px));padding:9px 8px 18px}
+ .sidebar .navbtn{font-size:.8125rem;line-height:1.2;min-height:44px!important;padding:7px 9px;border-radius:7px;gap:8px}
+ .sidebar .navbtn .ico svg{width:17px;height:17px}
+ .sidebar .navbtn>span{min-width:0;overflow-wrap:anywhere}
+ .sidebar .brand strong,.sidebar .brand b{font-size:.9375rem}
+ .bottom button{background-clip:content-box!important;border-radius:7px!important}
+ .main .lm-service-page{gap:9px}
+ .main .lm-service-heading .lm-journey-title p,.main .lm-service-group .lm-explore-heading p{font-size:.8125rem;line-height:1.4;margin:0 0 5px}
+ .main .lm-service-kicker,.main .lm-service-heading .lm-journey-kicker{font-size:.6875rem;letter-spacing:.055em}
+ .main .lm-service-group .lm-explore-heading{margin-bottom:6px}
+ .main .lm-service-grid .lm-explore-card-body{padding:7px;gap:3px}
+ .main .lm-service-card .lm-service-art.has-photo{min-height:0!important;height:auto!important;aspect-ratio:16/9}
+ .main .lm-service-card .lm-service-art.has-photo img{width:100%;height:100%;object-fit:contain}
+ .main .lm-service-card h3{font-size:.875rem;line-height:1.25}
+ .main .lm-service-conditions{margin:3px 0!important}
+ .main .lm-service-conditions summary{font-size:.75rem;line-height:1.25;min-height:44px}
+ .main .lm-service-actions{gap:3px!important}
+ .main .lm-service-card .lm-service-main{font-size:.75rem;line-height:1.25;padding:5px 6px;border-radius:7px;min-height:44px}
+ .main .lm-service-card .lm-explore-link{font-size:.75rem;min-height:44px;line-height:1.25}
+ .main .lm-studio-grid{gap:8px}
+ .main .lm-studio-card{gap:5px;padding:9px}
+ .main .lm-quality-screen{aspect-ratio:2.6;min-height:0!important;max-height:136px;padding:5px;border-radius:8px}
+ .main .lm-quality-screen img{max-width:100%;height:100%;width:auto;object-fit:contain}
+ .main .lm-studio-card h2{font-size:.9375rem;line-height:1.25}
+ .main .lm-studio-card p{font-size:.8125rem;line-height:1.42}
+ .main .lm-studio-status,.main .lm-academy-badge{font-size:.6875rem;line-height:1.25;padding:3px 7px;margin-bottom:3px}
+ .main .lm-plan-actions{gap:4px;margin-top:4px;width:100%;min-width:0}
+ .main .lm-academy-kicker{font-size:.6875rem;letter-spacing:.05em}
+ .main .lm-academy-course{padding:9px;border-left-width:3px}
+ .main .lm-academy-page .lm-quality-screen{max-height:136px}
+ .main .lm-academy-program ol{gap:5px}
+ .main .lm-academy-program li{padding:7px 8px;gap:4px}
+ .main .lm-academy-program li span{font-size:.75rem}
+ .main .lm-academy-books{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px;margin:8px 0}
+ .main .lm-academy-book{border-radius:8px}
+ .main .lm-academy-book>div{padding:6px;gap:4px}
+ .main .lm-academy-book h3{font-size:.875rem;line-height:1.25}
+ .main .lm-academy-book p{font-size:.75rem;margin:0}
+ .main .lm-role-page h1{font-size:1.125rem}
+ .main .lm-role-page h2{font-size:1rem;margin:0 0 5px}
+ .main .lm-role-page :is(p,li){font-size:.8125rem;line-height:1.42}
+ .main .lm-role-page :is(ul,ol){padding-inline-start:1rem;line-height:1.42}
+ .main .lm-role-page li{margin-bottom:4px}
+ .main .lm-role-actions{gap:5px}
+ .main .lm-programme-regulation .lm-programme-summary{padding-inline-start:1rem;line-height:1.42}
+ .main .lm-programme-pdf-actions{margin:6px 0 8px;gap:4px}
+ .main .lm-programme-pdf-actions a{font-size:.8125rem;min-height:44px;padding:6px 9px;border-radius:7px}
+ .main .lm-programme-consents{padding:8px;border-radius:8px}
+ .main .lm-programme-consents label{font-size:.8125rem;line-height:1.42;gap:7px;margin:4px 0;min-height:44px}
+ .main .lm-programme-consents input[type=checkbox]{width:18px!important;min-width:18px;height:18px!important}
+ .main .lm-programme-consents p{font-size:.8125rem;margin:5px 0}
+ .main .lm-role-page .lm-role-status{border-left-width:3px}
+ .main .lm-role-account h3{margin-top:10px}
+ /* Shop: clear category labels and smaller optical density, same full catalogue. */
+ #lm58-root{font-size:.8125rem;line-height:1.4}
+ #lm58-root .lm58-shell{padding:7px 9px 20px}
+ #lm58-root .lm58-head{gap:6px;padding:5px 7px;margin-bottom:7px;border-radius:9px;box-shadow:none}
+ #lm58-root .lm58-head strong{font-size:.9375rem;line-height:1.2}
+ #lm58-root .lm58-head small{font-size:.6875rem;line-height:1.2}
+ #lm58-root .lm58-head button{font-size:.75rem;min-height:44px;border-radius:7px;padding:5px 8px}
+ #lm58-root .lm58-head img{width:27px!important;height:27px!important}
+ #lm58-root .lm59-content .lm-shop-find{padding:9px;border-radius:9px;margin-bottom:8px}
+ #lm58-root .lm59-content .lm-shop-find h2{font-size:1.125rem;line-height:1.2;margin:0 0 4px}
+ #lm58-root .lm59-content .lm-shop-find p{font-size:.8125rem;line-height:1.35;margin:0}
+ #lm58-root .lm-shop-search{margin-top:6px!important;font-size:.75rem}
+ #lm58-root .lm-shop-find input{font-size:.8125rem!important;min-height:44px}
+ #lm58-root .lm-shop-categories h3,#lm58-root .lm-shop-results h3{font-size:.9375rem;line-height:1.25}
+ #lm58-root .lm-shop-categories-grid{gap:4px;margin:4px 0 6px}
+ #lm58-root .lm59-content .lm-shop-categories-grid button{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;justify-items:center;align-items:center;gap:3px 4px;min-height:50px!important;padding:4px!important;border-radius:8px!important;text-align:center}
+ #lm58-root .lm59-content .lm-shop-categories-grid button svg{grid-row:1;width:17px;height:17px;justify-self:end}
+ #lm58-root .lm59-content .lm-shop-categories-grid button span{grid-column:1/-1;grid-row:2;font-size:.6875rem;line-height:1.18;overflow-wrap:anywhere}
+ #lm58-root .lm59-content .lm-shop-categories-grid button small{grid-column:2;grid-row:1;font-size:.6875rem;justify-self:start}
+ #lm58-root .lm-shop-toolbar{gap:5px;margin:6px 0}
+ #lm58-root .lm-shop-advanced .lm59-filters{padding:6px;margin-top:4px;gap:5px}
+ #lm58-root .lm59-filters label{font-size:.75rem}
+ #lm58-root .lm59-filters :is(input,select){min-height:44px!important;font-size:.8125rem;padding:6px}
+ #lm58-root .lm-shop-advanced summary,#lm58-root .lm-shop-toolbar button[data-lm59]{font-size:.75rem;min-height:44px!important;padding:6px 8px!important;border-radius:7px!important}
+ #lm58-root .lm-shop-results{margin:6px 0}
+ #lm58-root .lm58-grid{gap:6px}
+ #lm58-root .lm59-card{border-radius:9px;box-shadow:0 1px 2px #183c5d0a}
+ #lm58-root .lm59-card .lm58-cardbody{padding:6px;gap:3px}
+ #lm58-root .lm59-card .lm58-cardbody h3{font-size:.875rem!important;line-height:1.28!important}
+ #lm58-root .lm59-card .lm58-cardbody p:not(.lm59-price){font-size:.8125rem;line-height:1.34!important}
+ #lm58-root .lm59-card .lm58-cardbody small{font-size:.6875rem;line-height:1.25}
+ #lm58-root .lm59-card .lm59-price{font-size:.8125rem!important;line-height:1.3!important}
+ #lm58-root .lm59-card .lm59-more{font-size:.75rem;line-height:1.25}
+ #lm58-root .lm59-card .lm-card-badge{font-size:.625rem;line-height:1.2;padding:3px 5px;border-radius:5px;top:4px;right:4px}
+ #lm58-root .lm59-card .lm58-cover{aspect-ratio:16/9}
+ #lm58-root .lm59-book-action{padding:0 6px 6px}
+ #lm58-root .lm59-book-action a{font-size:.75rem;line-height:1.25;min-height:44px;padding:5px 7px;border-radius:7px}
+ #lm58-root .lm59-product{gap:8px;margin:8px 0;padding:0;border-radius:10px}
+ #lm58-root .lm59-product .lm59-cover{min-height:0!important;height:auto!important;aspect-ratio:16/9;max-height:190px;border-radius:9px}
+ #lm58-root .lm59-product .lm59-cover img{width:100%;height:100%;object-fit:contain}
+ #lm58-root .lm59-summary,#lm58-root .lm59-feedback,#lm58-root .lm59-auth,#lm58-root .lm58-account,#lm58-root .lm58-reviews{padding:10px;border-radius:9px}
+ #lm58-root .lm59-summary h2,#lm58-root .lm59-feedback h2,#lm58-root .lm59-auth h2{font-size:1.125rem;line-height:1.25;margin:4px 0 6px}
+ #lm58-root .lm59-summary h3,#lm58-root .lm59-feedback h3{font-size:.9375rem;line-height:1.25;margin:7px 0 4px}
+ #lm58-root .lm59-summary :is(p,li),#lm58-root .lm59-feedback :is(p,li),#lm58-root .lm59-auth :is(p,label){font-size:.8125rem;line-height:1.42}
+ #lm58-root .lm59-summary li{margin:4px 0}
+ #lm58-root .lm59-summary .lm59-price{font-size:.9375rem!important}
+ #lm58-root .lm59-summary a,#lm58-root .lm59-summary button,#lm58-root .lm59-feedback button,#lm58-root .lm59-auth button{font-size:.8125rem;line-height:1.25;min-height:44px;border-radius:7px;padding:6px 9px}
+}
+@media(max-width:340px){
+ .main{padding-inline:5px!important}
+ .main .lm-academy-books{grid-template-columns:minmax(0,1fr)!important}
+}
+/* Keep labels in programme forms as large as user text preferences request;
+   the existing registration safeguards, PDF links and acceptance state stay intact. */
+@media(max-width:680px){
+ .main .lm-studio-card.lm-quality-task{display:grid!important;grid-template-columns:minmax(75px,.36fr) minmax(0,1fr);align-items:center;gap:5px 8px!important;padding:8px!important}
+ .main .lm-quality-task>.lm-quality-screen{grid-column:1;grid-row:1/span 2;align-self:center;aspect-ratio:1.45;min-height:0!important;max-height:82px;padding:3px;border-radius:6px}
+ .main .lm-quality-task>.lm-quality-screen img{width:100%;height:100%;object-fit:contain}
+ .main .lm-quality-task>.lm-studio-status{grid-column:2;grid-row:1;justify-self:start;align-self:end;margin:0;max-width:100%;overflow-wrap:anywhere}
+ .main .lm-quality-task>h2{grid-column:2;grid-row:2;align-self:start;margin:0}
+ .main .lm-quality-task>p,.main .lm-quality-task>.lm-plan-actions,.main .lm-quality-task>.lm-studio-cta{grid-column:1/-1;margin:0;max-width:100%;min-width:0}
+ .main .lm-quality-task>.lm-plan-actions{width:100%;margin-top:3px}
+ .main .lm-quality-course{gap:7px}
+ .main .lm-quality-course-visual{padding:5px;border-radius:8px}
+ .main .lm-quality-course-visual img{max-height:136px;object-fit:contain;border-radius:5px}
+ .main .lm-quality-course-goals{gap:4px;margin:4px 0 7px}
+ .main .lm-quality-course-goals span{font-size:.6875rem;line-height:1.25;padding:4px 6px;border-radius:5px}
+ #lm58-root .lm59-auth.lm-role-account{margin:8px 0}
+ #lm58-root .lm59-auth.lm-role-account h3{font-size:.9375rem;line-height:1.25;margin:10px 0 4px}
+ #lm58-root .lm59-auth.lm-role-account p{font-size:.8125rem;line-height:1.42;margin:4px 0 6px}
+ #lm58-root .lm59-auth.lm-role-account>button{display:block;width:100%;margin:4px 0;min-height:44px!important}
+ #lm58-root .lm59-auth.lm-role-account .lm-role-actions{gap:4px;margin-top:6px}
+ #lm58-root .lm59-auth.lm-role-account .lm-role-actions button{min-height:44px!important}
+ #lm58-root .lm58-head button{font-size:.75rem!important}
+}
+@media(max-width:680px){
+ #lm58-root .lm59-summary h2[data-lm59-heading]:focus:not([contenteditable=true]),#lm58-root .lm59-auth h2[data-lm59-heading]:focus:not([contenteditable=true]){outline:none!important;box-shadow:none!important}
+ #lm58-root .lm59-product .lm59-cover:has(.ico):not(:has(img)){height:96px!important;max-height:96px;min-height:0!important;aspect-ratio:auto;font-size:36px}
+}
