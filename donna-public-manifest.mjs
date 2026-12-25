@@ -1,6 +1,6 @@
 export const MANIFEST=Object.freeze({
-  "sourceCommit": "f3b51ec52e67804e253170c0611cb2ee88214f9e",
-  "sourceIndexBlob": "15a270250ad324e332b3fbf737d547044f2e1c57",
+  "sourceCommit": "667272ba014c3263075919477a6b459c8713b1c6",
+  "sourceIndexBlob": "c99e13e179f6d4053d0977df2c3891e9df2981be",
   "products": [
     {
       "id": "sim-eletrico",
@@ -136,6 +136,16 @@ export const MANIFEST=Object.freeze({
       "availability": "available",
       "route": "/#produto-free-5",
       "reader": "/ebook-reader.html?book=free-5&from=produto"
+    },
+    {
+      "id": "foco-diario-pwa",
+      "name": "A tua primeira app com IA — Foco Diário",
+      "category": "E-books",
+      "description": "Guia prático em PDF para principiantes. Aprende a gerar uma aplicação com Claude, organizar os ficheiros, publicar no GitHub Pages e testar a instalação no telemóvel, com exemplos e prompts completos.",
+      "priceType": "paid",
+      "priceLabel": "50 MT · Em breve — pagamento indisponível",
+      "availability": "pending",
+      "route": "/#produto-foco-diario-pwa"
     }
   ],
   "services": [
@@ -151,11 +161,12 @@ export const MANIFEST=Object.freeze({
   "publicRules": {
     "guest": "Consulta, leitura e aplicações gratuitas sem conta. Guardados locais, sem sincronização.",
     "withdrawal": "Mínimo inicial de levantamento: 2 000 MT de saldo disponível; aprovação manual, carência, reconciliação, taxas/retenções informadas. Não disponível neste momento.",
-    "checkout": "Checkout interno, candidaturas, avaliações/feedback, pagamentos e notificações online não activos. Manual Prático de IA é um produto próprio LampMind apresentado no catálogo; a compra do e-book completo ainda não está disponível.",
+    "checkout": "Checkout interno, candidaturas, avaliações/feedback, pagamentos e notificações online não activos. Manual Prático de IA é um produto próprio LampMind apresentado no catálogo; a compra do e-book completo ainda não está disponível. Foco Diário é um e-book próprio em breve, com preço anunciado de 50 MT; compra e entrega indisponíveis.",
     "websites": "Website estático responsivo desde 4 500 MZN; até cinco páginas simples desde 8 500 MZN. Domínio próprio e alojamento/renovação à parte conforme acordo, orçamento local sem contratação online.",
     "chatbot": "Chatbot FAQ website desde 2 000 MZN, pagamento único; gestão/manutenção à parte; não inclui IA generativa, WhatsApp ou outros canais. Editor local gratuito sem publicação automática.",
     "academy": "Aula introdutória gratuita de Fundamentos de Máquinas Eléctricas; curso completo em preparação.",
     "simulators": "Cálculos didácticos públicos; simulador 3D avançado em preparação.",
     "regulations": "Afiliação e parceria sujeitas a avaliação e aprovação da LampMind; só a LampMind publica; candidaturas ainda indisponíveis."
   }
-});
+}
+);
