@@ -142,3 +142,97 @@ body.lm-design-workbench img{max-width:100%}
 body.lm-design-workbench .panel>p,body.lm-design-workbench .hero>div>p{font-size:16px;line-height:1.55}
 
 .top .header-actions .header-action{min-height:44px!important}
+
+/* Appearance refinement: real self-hosted typography, measured contrast and
+   restrained optical depth. Layout, navigation, image content and Donna
+   geometry are intentionally outside the scope. */
+@font-face{font-family:"LampMind UI";src:url("./assets/fonts/inter-400Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"LampMind UI";src:url("./assets/fonts/inter-700Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+:root{
+ --lm-ui-font:"LampMind UI",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ --lm-ui-ink:#152f48;
+ --lm-ui-prose:#3b536b;
+ --lm-ui-caption:#415c75;
+ --lm-ui-link:#145b9d;
+ --lm-ui-stroke:#d2e0ec;
+ --lm-ui-card-shadow:0 1px 2px #183c5d0b,0 5px 16px #173a5b0b;
+}
+/* Only the shell and public content, not independent website templates,
+   document-page typography, generated assets, or Donna itself. */
+.main,.sidebar,.top,.bottom,#lm58-root,.lm-public-footer,
+body.lm-design-workbench header,body.lm-design-workbench .hero,
+body.lm-design-workbench .gallery-heading,body.lm-design-workbench .gallery-intro,
+body.lm-design-workbench .gallery-card-info,
+body.lm-design-workbench .panel>h2,body.lm-design-workbench .panel>p,
+body.lm-design-workbench .preview-panel>h2,
+body.lm-design-workbench .preview-panel>p{
+ font-family:var(--lm-ui-font);
+}
+.main :is(button,input,select,textarea),.sidebar button,.top :is(button,input),.bottom button,
+#lm58-root :is(button,input,select,textarea),
+body.lm-design-workbench :is(header button,header a,.panel button,.panel label,.panel input,.panel select,.panel textarea,.gallery-card-info button){
+ font-family:var(--lm-ui-font);
+}
+.main .lm-journey-title h1,.main .lm65-copy h2{color:var(--lm-ui-ink);letter-spacing:-.027em}
+.main .lm-explore-heading h2,.main .lm-service-group h2{color:var(--lm-ui-ink);letter-spacing:-.022em}
+.main .lm-explore-card-body h3,.main .lm-service-card h3{color:var(--lm-ui-ink)!important;letter-spacing:-.015em}
+.main .lm-journey-title p,.main .lm65-real-highlights .lm65-copy p,
+.main .lm-explore-heading p,.main .lm-explore-card-body p,.main .lm-service-card p{
+ color:var(--lm-ui-prose)!important;opacity:1;
+}
+.main .lm-journey-card small,.main .lm-service-conditions p{color:var(--lm-ui-caption)!important}
+.main .lm-explore-kicker,.main .lm-explore-category,.main .lm-service-kicker,.main .lm65-real-highlights .lm65-kicker{
+ color:#245d8a!important;letter-spacing:.075em;
+}
+.main .lm-explore-card-body .lm-explore-link,.main .lm-service-actions .lm-explore-link{color:var(--lm-ui-link)!important}
+.main .lm-explore-heading{background:transparent!important}
+.main .lm-journey,.main .lm65-real-highlights,.main .lm-explore-card{
+ border-color:var(--lm-ui-stroke)!important;
+ box-shadow:var(--lm-ui-card-shadow)!important;
+}
+.main .lm-explore-card .lm-explore-card-art:not(.has-photo){background-color:#edf4fa!important}
+.main .lm-explore-card:hover{transform:none;border-color:#a9c6de!important;box-shadow:0 2px 5px #183c5d0c,0 8px 20px #173a5b12!important}
+.main .lm-journey-card{border-color:#cbdced!important}
+.main .lm-journey-card strong{color:#1c4f7b!important;letter-spacing:-.01em}
+.sidebar .navbtn{color:#294a67!important;letter-spacing:-.005em}
+.sidebar .navbtn.active,.sidebar .navbtn[aria-current="page"]{color:#0d5599!important}
+.top .header-search input::placeholder{color:#42627d;opacity:1}
+#lm58-root .lm59-card{border-color:var(--lm-ui-stroke)!important;box-shadow:var(--lm-ui-card-shadow)}
+#lm58-root .lm59-card .lm58-cardbody h3{color:var(--lm-ui-ink)!important;letter-spacing:-.018em}
+#lm58-root .lm59-card .lm58-cardbody p:not(.lm59-price){color:var(--lm-ui-prose)!important}
+#lm58-root .lm59-card .lm58-cardbody small,#lm58-root #lm59-catalog-count{color:var(--lm-ui-caption)!important}
+#lm58-root .lm59-card .lm59-more{color:var(--lm-ui-link)!important}
+#lm58-root .lm59-card .lm58-cover{border-bottom-color:#dce7f1}
+#lm58-root .lm59-card .lm58-cover .lm-shop-product-preview,
+.main .lm-service-card .lm-service-art.has-photo img{image-rendering:auto;object-fit:contain}
+#lm58-root .lm59-content .lm-shop-find{
+ background:linear-gradient(130deg,#124d83,#165f9d)!important;
+}
+#lm58-root .lm59-content .lm-shop-find h2{color:white!important;letter-spacing:-.027em}
+#lm58-root .lm59-content .lm-shop-find p{color:#eaf5ff!important}
+#lm58-root .lm-shop-find input::placeholder{color:#47647d;opacity:1}
+body.lm-design-workbench .gallery-card-info h2,body.lm-design-workbench .panel>h2,body.lm-design-workbench .preview-panel>h2{
+ color:var(--lm-ui-ink);letter-spacing:-.017em;
+}
+body.lm-design-workbench .panel>p,body.lm-design-workbench .preview-panel>p{color:var(--lm-ui-prose)}
+body.lm-design-workbench .gallery-card,body.lm-design-workbench .panel{border-color:var(--lm-ui-stroke);box-shadow:var(--lm-ui-card-shadow)}
+body.lm-design-workbench .gallery-card img{image-rendering:auto}
+@media(min-width:1051px){
+ .sidebar .navbtn{font-size:15px;line-height:1.45}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .main .lm-explore-card,.main .lm-journey-card,#lm58-root .lm59-card,body.lm-design-workbench .gallery-card{
+ transition:border-color 150ms ease,box-shadow 150ms ease,background-color 150ms ease;
+ }
+ #lm58-root .lm59-card:hover,body.lm-design-workbench .gallery-card:hover{border-color:#a9c6de!important;box-shadow:0 2px 5px #183c5d0c,0 8px 20px #173a5b12!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .main .lm-explore-card,.main .lm-journey-card,#lm58-root .lm59-card,body.lm-design-workbench .gallery-card{transition:none!important}
+}
+/* Match controls whose earlier component stylesheet explicitly names a font. */
+#lm58-root .lm-shop-find :is(h2,p,label,input),#lm58-root .lm59-book-action a,
+body.lm-design-workbench .gallery-heading :is(h1,p,button),
+body.lm-design-workbench .panel>div>h2,
+body.lm-design-workbench .panel>div>p.wb-help{
+ font-family:var(--lm-ui-font)!important;
+}
