@@ -473,3 +473,54 @@ body.lm-design-workbench .panel>div>p.wb-help{
  #lm58-root .lm59-summary h2[data-lm59-heading]:focus:not([contenteditable=true]),#lm58-root .lm59-auth h2[data-lm59-heading]:focus:not([contenteditable=true]){outline:none!important;box-shadow:none!important}
  #lm58-root .lm59-product .lm59-cover:has(.ico):not(:has(img)){height:96px!important;max-height:96px;min-height:0!important;aspect-ratio:auto;font-size:36px}
 }
+/* Touch tablets share the compact public portal hierarchy without changing
+   laptops, desktop/tablet keyboard navigation or the phone-specific UI. */
+@media (min-width:681px) and (max-width:1024px) and (pointer:coarse){
+ .main{padding:12px 14px 74px!important;font-size:.875rem;line-height:1.45}
+ .main .section{margin:12px 0}
+ .main .stack{gap:10px}
+ .main .panel,.main .card{padding:12px;border-radius:11px}
+ .main h1,.main .lm-journey-title h1,.main .lm-role-page h1{font-size:1.375rem;line-height:1.23;margin:3px 0 6px}
+ .main h2,.main .lm-explore-heading h2,.main .lm-role-page h2{font-size:1.125rem;line-height:1.25;margin:3px 0 5px}
+ .main h3,.main .lm-explore-card-body h3{font-size:1rem;line-height:1.3}
+ .main :is(p,li),.main .lm-journey-title p,.main .lm-explore-card-body p,.main .lm-role-page p{font-size:.875rem;line-height:1.45}
+ .main .lm65-real-highlights .lm65-copy h2{font-size:1.375rem;line-height:1.2}
+ .main .lm65-real-highlights .lm65-copy p{font-size:.875rem;line-height:1.45}
+ .main .lm65-real-highlights .lm65-copy{padding:12px!important;gap:6px!important}
+ .main .lm65-real-highlights .lm65-media{min-height:0;padding:8px}
+ .main .lm65-real-highlights .lm65-visual,.main .lm65-real-highlights .lm65-visual.is-video{max-height:194px}
+ .main .lm65-real-highlights .lm65-cta,.main .lm-explore-link,.main .lm-academy-link,.main .lm-studio-cta,.main .lm-plan-link,.main .lm-role-actions button{font-size:.8125rem;line-height:1.25;min-height:44px;padding:7px 10px}
+ .main .lm-journey .lm-journey-card{min-height:56px!important;padding:6px;gap:5px}
+ .main .lm-journey-card strong{font-size:.875rem}
+ .main .lm-journey-icon{width:30px;height:30px;flex-basis:30px}
+ .main .lm-explore-card-body{padding:9px}
+ .main .lm-studio-grid{gap:9px}
+ .main .lm-quality-task{gap:6px!important}
+ .main .lm-quality-screen{min-height:0!important;max-height:160px;padding:6px}
+ .main .lm-quality-task>h2{font-size:1.0625rem;line-height:1.25}
+ .main .lm-quality-task>p{font-size:.875rem;line-height:1.42}
+ .main .lm-quality-task>.lm-plan-actions{gap:5px;margin-bottom:9px}
+ .main .lm-quality-course-visual img{max-height:180px}
+ .main .lm-academy-books{gap:9px;margin:10px 0}
+ .main .lm-academy-book>div{padding:8px}
+ .main .lm-quality-course-goals{gap:4px;margin:4px 0 7px}
+ .main .lm-service-page{gap:9px}
+ .main .lm-service-card .lm-service-art.has-photo{height:auto!important;min-height:0!important;aspect-ratio:16/9;max-height:180px}
+ .main .lm-service-card .lm-service-art.has-photo img{width:100%;height:100%;object-fit:contain}
+ .main .lm-service-card .lm-service-main{font-size:.8125rem;min-height:44px}
+ .main .lm-programme-pdf-actions a,.main .lm-programme-consents button{font-size:.875rem;min-height:44px}
+ .top{padding:7px 12px!important;gap:6px!important}
+ .top .header-search input{font-size:.875rem}
+ .top .top-brand strong{font-size:1rem!important}
+ .sidebar .navbtn{font-size:.875rem;line-height:1.25;min-height:44px}
+ #lm58-root .lm59-content .lm-shop-find h2{font-size:1.375rem;line-height:1.25}
+ #lm58-root .lm59-content .lm-shop-find p{font-size:.875rem}
+ #lm58-root .lm-shop-find input{font-size:.875rem}
+ #lm58-root .lm-shop-categories-grid button span{font-size:.75rem;overflow-wrap:anywhere}
+ #lm58-root .lm-shop-categories-grid button{min-width:0;min-height:44px!important;padding:6px!important}
+ #lm58-root .lm59-card .lm58-cardbody h3{font-size:1rem!important;line-height:1.35!important}
+ #lm58-root .lm59-card .lm58-cardbody p:not(.lm59-price){font-size:.875rem}
+ #lm58-root .lm59-card .lm59-price{font-size:.875rem!important}
+ #lm58-root .lm59-summary h2{font-size:1.375rem;line-height:1.25}
+ #lm58-root .lm59-summary p,#lm58-root .lm59-summary li{font-size:.875rem;line-height:1.45}
+}
