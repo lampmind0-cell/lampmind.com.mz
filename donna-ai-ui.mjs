@@ -1,4 +1,5 @@
 import {publicQuestion,MANIFEST} from './donna-knowledge.mjs';
+import {resolveNavigation,destinationFromQuestion,destinationUrl,navigatePublic} from './donna-navigation.mjs';
 const API='https://lampmind-donna-public.lampmind0.workers.dev/api/donna',SITEKEY='0x4AAAAAAHAeW9BnKMiKv_nT',LANGS=new Set(['pt','en','fr','es']);
 const text={
  pt:{button:'Consultar Donna com IA',notice:'A IA recebe só o tema público e idioma, nunca a conversa. A verificação Cloudflare usa dados técnicos do navegador.',checking:'A verificar disponibilidade…',challenge:'Confirma a verificação de segurança, se solicitada.',busy:'Donna está a consultar…',local:'Orientação local. A IA está indisponível ou atingiu o limite gratuito.',ai:'Orientação por IA nesta consulta',fact:'Informação confirmada da LampMind',open:'Abrir recurso',cancel:'Cancelar',localOnly:'Só respostas locais',limit:'IA gratuita sujeita a disponibilidade.'},
@@ -36,19 +37,51 @@ function verify(container,language,signal){
 }
 const el=(tag,className,value)=>{const n=document.createElement(tag);if(className)n.className=className;if(value)n.textContent=value;return n};
 function linkFor(q,lang){const a=el('a','lm-donna-ai-link',text[lang].open);a.href=q.route;a.addEventListener('click',e=>{if(q.route.startsWith('/#')&&typeof window.lmNavigateHash==='function'){e.preventDefault();document.getElementById('donna-close')?.click();window.lmNavigateHash(q.route.slice(1))}});return a}
+let pendingNavigation=null;
+const navText={
+ pt:{offer:'Queres que te leve até lá?',yes:'Sim, leva-me',no:'Não, obrigado',going:'Vou levar-te até lá.',declined:'Tudo bem. Podes continuar a perguntar-me.',choices:'Encontrei mais de um destino. Escolhe o que queres abrir:',unknown:'Não encontrei um destino público exacto. Tenta indicar o nome da área ou do produto.',blocked:'Só posso abrir áreas e recursos públicos. Não posso abrir contas privadas, efectuar compras ou enviar dados.'},
+ en:{offer:'Would you like me to take you there?',yes:'Yes, take me there',no:'No, thanks',going:'I’ll take you there.',declined:'No problem. You can keep asking me questions.',choices:'I found more than one destination. Choose where you want to go:',unknown:'I did not find an exact public destination. Try the area or product name.',blocked:'I can only open public areas and resources, not private accounts, purchases or data submissions.'},
+ fr:{offer:'Veux-tu que je t’y emmène ?',yes:'Oui, emmène-moi',no:'Non, merci',going:'Je t’y emmène.',declined:'D’accord. Tu peux continuer à me poser des questions.',choices:'J’ai trouvé plusieurs destinations. Choisis celle que tu veux ouvrir :',unknown:'Je n’ai pas trouvé de destination publique exacte. Indique le nom de la rubrique ou du produit.',blocked:'Je peux ouvrir uniquement les rubriques et ressources publiques, pas les comptes privés, achats ou envois de données.'},
+ es:{offer:'¿Quieres que te lleve allí?',yes:'Sí, llévame',no:'No, gracias',going:'Te llevaré allí.',declined:'De acuerdo. Puedes seguir haciéndome preguntas.',choices:'Encontré varios destinos. Elige el que quieres abrir:',unknown:'No encontré un destino público exacto. Indica el área o el producto.',blocked:'Solo puedo abrir áreas y recursos públicos, no cuentas privadas, compras ni envíos de datos.'}
+};
+const affirm=/^(?:sim|sim por favor|sim obrigado|sim obrigada|sim leva me|sim quero|sim claro|claro|pode levar|podes levar|yes|yes please|yes of course|yes take me there|oui|oui merci|oui bien sur|oui s il vous plait|oui emmene moi|si|si por favor|si claro|si llevame)$/;
+const deny=/^(?:nao|nao obrigado|nao obrigada|nao quero|no|no thanks|non|non merci|no gracias)$/;
+const cleanReply=raw=>norm(raw).replace(/[^a-z0-9 ]+/g,' ').replace(/ +/g,' ').trim();
+function clearNavigation(){pendingNavigation=null}
+function latestReply(){const b=document.getElementById('donna-body');return b&&[...b.querySelectorAll('.donna-bubble:not(.user)')].at(-1)}
+function makeChoiceCard(destinations,lang){const r=latestReply();if(!r)return;const box=el('div','lm-donna-nav-offer');for(const destination of destinations){const b=el('button','lm-donna-nav-choice',destination.name);b.type='button';b.addEventListener('click',()=>{pendingNavigation=null;active?.abort();navigatePublic(destination)},{once:true});box.append(b)}r.append(box);r.parentElement.scrollTop=r.parentElement.scrollHeight}
+function addOffer(card,destination,lang,updateReply){
+ const url=destinationUrl(destination,location.hash);if(!url||url.startsWith('/#')&&url.slice(1)===location.hash)return;
+ const w=navText[lang],box=el('div','lm-donna-nav-offer'),actions=el('div','lm-donna-nav-actions');box.append(el('p','lm-donna-nav-question',w.offer));
+ const yes=el('button','lm-donna-nav-choice',w.yes),no=el('button','lm-donna-nav-choice lm-donna-nav-secondary',w.no);yes.type=no.type='button';actions.append(yes,no);box.append(actions);card.append(box);
+ const offered={destination,lang};pendingNavigation=offered;
+ yes.addEventListener('click',()=>{if(pendingNavigation!==offered)return;clearNavigation();active?.abort();updateReply?.(w.going);navigatePublic(destination)},{once:true});
+ no.addEventListener('click',()=>{if(pendingNavigation!==offered)return;clearNavigation();box.replaceChildren(el('p','lm-donna-nav-question',w.declined))},{once:true});
+}
+document.getElementById('donna-close')?.addEventListener('click',clearNavigation);
+window.addEventListener('lampmind:route',clearNavigation);
 let active=null;const consentKey='lm_donna_ai_session_consent';let consent=false;try{consent=sessionStorage.getItem(consentKey)==='yes'}catch{}
 function rememberConsent(value){consent=value;try{if(value)sessionStorage.setItem(consentKey,'yes');else sessionStorage.removeItem(consentKey)}catch{}}
-window.lmDonnaEnhance=function(intent,raw,lang){
+window.lmDonnaEnhance=function(intent,raw,lang,updateReply){
  if(!LANGS.has(lang))return;
  // Cancel pending old conversation action without transmitting anything.
  active?.abort();active=null;
+ const confirmation=cleanReply(raw),previous=pendingNavigation;clearNavigation();
+ if(previous&&(affirm.test(confirmation)||deny.test(confirmation))){const w=navText[previous.lang];if(affirm.test(confirmation)){updateReply?.(w.going);navigatePublic(previous.destination)}else updateReply?.(w.declined);return}
+ const command=resolveNavigation(raw),wNav=navText[lang];
+ if(command.kind!=='none'){
+  if(command.kind==='navigate'){updateReply?.(wNav.going);navigatePublic(command.destination)}
+  else if(command.kind==='choices'){updateReply?.(wNav.choices);makeChoiceCard(command.destinations,lang)}
+  else updateReply?.(command.kind==='blocked'?wNav.blocked:wNav.unknown);
+  return
+ }
  const product=window.lmFindPublicProduct?.(raw),topic=classify(intent,raw,product),q=topic&&publicQuestion(topic,lang);
  if(!q)return;
  const body=document.getElementById('donna-body'),reply=body&&[...body.querySelectorAll('.donna-bubble:not(.user)')].at(-1);if(!reply)return;
  // Keep existing Donna replies and guide links; append exact verified fact where relevant.
  const w=text[lang],card=el('div','lm-donna-ai-card');
  const summary=el('p','lm-donna-ai-fact',q.fact);
- card.append(el('strong','lm-donna-ai-label',w.fact),summary,linkFor(q,lang));
+ card.append(el('strong','lm-donna-ai-label',w.fact),summary,linkFor(q,lang));const destination=destinationFromQuestion(q);if(destination)addOffer(card,destination,lang,updateReply);
  const button=el('button','lm-donna-ai-button',w.button);button.type='button';card.append(button,el('small','lm-donna-ai-notice',w.notice+' '+w.limit));const localOnly=el('button','lm-donna-ai-cancel',w.localOnly);localOnly.type='button';localOnly.hidden=!consent;card.append(localOnly);localOnly.addEventListener('click',()=>{rememberConsent(false);active?.abort();localOnly.hidden=true});
  const status=el('p','lm-donna-ai-status');status.setAttribute('role','status');card.append(status);
  const widget=el('div','lm-donna-ai-turnstile');card.append(widget);reply.append(card);body.scrollTop=body.scrollHeight;

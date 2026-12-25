@@ -11,3 +11,13 @@
 .lm-donna-ai-turnstile{max-width:100%;overflow:auto}
 .lm-donna-ai-card button.lm-donna-ai-cancel{background:transparent!important;color:#175786!important;border:0!important;text-decoration:underline;text-align:left!important;padding:3px 0!important;min-height:26px!important;box-shadow:none!important}
 .lm-donna-ai-card button.lm-donna-ai-button{padding:8px 12px!important;min-height:36px!important}
+/* Keep the composer entirely visible; only message area shrinks and scrolls. */
+html #donna-panel .donna-body{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important}
+html #donna-panel .donna-bottom{box-sizing:border-box!important;flex:0 0 auto!important;max-height:none!important;overflow:hidden!important;min-height:0!important}
+html #donna-panel .donna-input{flex:0 0 auto!important;min-height:44px!important}
+html #donna-panel .donna-note{overflow-wrap:anywhere}
+.lm-donna-nav-offer{display:grid;gap:6px;margin:5px 0;padding:7px;border:1px solid #d3e3f0;background:#fff;border-radius:8px;max-width:100%;min-width:0}
+.lm-donna-nav-question{margin:0!important;font-size:12px;color:#244b6f;font-weight:600}
+.lm-donna-nav-actions{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+html #donna-panel .lm-donna-nav-choice{border:1px solid #aacde8!important;background:#eaf4ff!important;color:#164d7a!important;font-weight:600;padding:6px 9px!important;border-radius:7px!important;text-align:left;white-space:normal!important;min-height:36px!important;font-size:12px!important;overflow-wrap:anywhere;max-width:100%}
+html #donna-panel .lm-donna-nav-secondary{background:#fff!important}
