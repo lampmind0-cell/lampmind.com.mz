@@ -3,7 +3,7 @@ const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLo
 // Only public, reviewed destinations. No scraping, no account or application records.
 const pages=[
 ['Início','Áreas','Visão geral da LampMind','#inicio','home principal começo accueil inicio'],
-['Loja','Áreas','Catálogo de produtos e serviços','#loja','marketplace comprar produtos ofertas catálogo store shop boutique tienda'],
+['Loja','Áreas','Catálogo de produtos digitais','#loja','marketplace comprar produtos ofertas catálogo store shop boutique tienda'],
 ['Guardados neste dispositivo','Acções','Abre a lista local deste navegador; não sincroniza dados','#guardados','favoritos saved bookmarks guardados lista'],
 ['Biblioteca gratuita','Áreas','E-books gratuitos na Loja','#biblioteca','livros leitura pdf descarregar gratuitos download library bibliotheque biblioteca'],
 ['AI Studio','Áreas','Editores locais gratuitos; IA generativa ainda indisponível','#studio','inteligência artificial editor ferramentas criar'],
@@ -19,8 +19,8 @@ const pages=[
 ['Documentos de todos os tipos','Serviços','Conhece a oferta de relatórios, propostas, currículos e manuais','#servicos','relatório proposta currículo manual documento'],
 ['Investigação e prototipagem','Serviços','Conhece a oferta de provas de conceito e validação técnica','#servicos','investigação prototipagem prova de conceito testes validação'],
 
-['Planear website profissional','Acções','Estimativa de website, domínio e alojamento; contrato indisponível','./servicos-digitais.html?servico=website','preço orçamento cotação website site domínio hospedagem alojamento cloudflare manutenção publicação'],
-['Simular orçamento de chatbot','Acções','Estimativa de chatbot FAQ; contrato indisponível','./servicos-digitais.html?servico=chatbot','planear chatbot profissional preço orçamento cotação chatbot bot atendimento canal whatsapp instagram telegram'],
+['Criação de websites','Serviços','Website profissional desde 4 500 MZN · orçamento local; contratação indisponível','./servicos-digitais.html?servico=website','planear site website profissional preço orçamento cotação website site domínio hospedagem alojamento cloudflare manutenção publicação criação criar'],
+['Criação de chatbots','Serviços','Chatbot FAQ desde 2 000 MZN · orçamento local; contratação indisponível','./servicos-digitais.html?servico=chatbot','simular orçamento planear chatbot profissional preço orçamento cotação chatbot bot atendimento canal whatsapp instagram telegram criação criar'],
 ['Configurador de serviços digitais','Ferramentas','Estimativa local; sem contratação ou pagamento','./servicos-digitais.html?servico=both','domínio hospedagem alojamento cloudflare manutenção publicação preço orçamento renovação cotação'],
 ['Simuladores','Áreas','Cálculos didácticos; simulador avançado em preparação','#simuladores','circuitos lei ohm corrente tensão solar motor transformador electricidade energia potência'],
 ['Academia','Áreas','Recursos educativos; cursos completos em preparação','#academia','aulas formação ensino aprendizagem curso estudante course learning'],

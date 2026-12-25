@@ -1,6 +1,6 @@
 export const MANIFEST=Object.freeze({
-  "sourceCommit": "4f04f0cc78cdf9bed272417389cae85a517234f2",
-  "sourceIndexBlob": "34e034b44cdca22061d1ee67774d5c47f0c8357e",
+  "sourceCommit": "9896726e19e96ba9e3c9f61a988e5d12a4df8a89",
+  "sourceIndexBlob": "653e3851f237f745753224800435c0687b968502",
   "products": [
     {
       "id": "sim-eletrico",
@@ -21,26 +21,6 @@ export const MANIFEST=Object.freeze({
       "priceLabel": "Pagamento indisponível · preço por confirmar",
       "availability": "pending",
       "route": "/#produto-ia-pratica"
-    },
-    {
-      "id": "website",
-      "name": "Criação de Websites",
-      "category": "Serviços",
-      "description": "Desenvolvimento profissional de websites institucionais, portefólios e páginas de negócio, mediante análise dos requisitos.",
-      "priceType": "quote",
-      "priceLabel": "Desde 4 500 MZN · orçamento",
-      "availability": "pending",
-      "route": "/#produto-website"
-    },
-    {
-      "id": "chatbot-service",
-      "name": "Criação de Chatbots",
-      "category": "Serviços",
-      "description": "Chatbot de perguntas e respostas configuradas para um website, com personalização de apresentação, mediante análise dos requisitos.",
-      "priceType": "quote",
-      "priceLabel": "Desde 2 000 MZN · orçamento",
-      "availability": "pending",
-      "route": "/#produto-chatbot-service"
     },
     {
       "id": "curso-maquinas-electricas",
@@ -167,6 +147,30 @@ export const MANIFEST=Object.freeze({
     "academy": "Aula introdutória gratuita de Fundamentos de Máquinas Eléctricas; curso completo em preparação.",
     "simulators": "Cálculos didácticos públicos; simulador 3D avançado em preparação.",
     "regulations": "Afiliação e parceria sujeitas a avaliação e aprovação da LampMind; só a LampMind publica; candidaturas ainda indisponíveis."
-  }
+  },
+  "serviceOffers": [
+    {
+      "id": "website",
+      "name": "Criação de Websites",
+      "category": "Serviços",
+      "description": "Desenvolvimento profissional de websites institucionais, portefólios e páginas de negócio, mediante análise dos requisitos.",
+      "priceType": "quote",
+      "priceLabel": "Desde 4 500 MZN · orçamento",
+      "availability": "pending",
+      "route": "/servicos-digitais.html?servico=website",
+      "legacyDetail": "/#produto-website"
+    },
+    {
+      "id": "chatbot-service",
+      "name": "Criação de Chatbots",
+      "category": "Serviços",
+      "description": "Chatbot de perguntas e respostas configuradas para um website, com personalização de apresentação, mediante análise dos requisitos.",
+      "priceType": "quote",
+      "priceLabel": "Desde 2 000 MZN · orçamento",
+      "availability": "pending",
+      "route": "/servicos-digitais.html?servico=chatbot",
+      "legacyDetail": "/#produto-chatbot-service"
+    }
+  ]
 }
 );
