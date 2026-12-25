@@ -236,3 +236,57 @@ body.lm-design-workbench .panel>div>h2,
 body.lm-design-workbench .panel>div>p.wb-help{
  font-family:var(--lm-ui-font)!important;
 }
+
+/* Compact phone composition: this final rule must follow the shared typography
+   tokens above. Visual weight is reduced, not the user's ability to zoom.
+   The 44px input/arrow/navigation targets remain independent of their artwork. */
+@media(max-width:680px){
+ .top{padding:4px 8px!important;gap:4px!important;box-shadow:0 1px 3px #194a700b!important}
+ .top .top-brand .lampmind-mark{width:26px!important;height:26px!important}
+ .top .top-brand strong{font-size:.875rem!important;line-height:1.2!important}
+ .top .mobilebtn,.top .header-actions button{border-color:#d9e4ee!important;border-radius:8px!important;box-shadow:none!important}
+ .top .header-search{min-height:44px!important;height:44px!important;padding:0 9px;border-radius:8px!important}
+ .top .header-search input{font-size:.8125rem!important;min-height:44px;padding:7px 0!important}
+ .top .header-search .search-icon svg{width:16px;height:16px}
+ .main{padding:8px 8px calc(70px + var(--lm-safe-bottom))!important}
+ .main .lm-journey{margin:0 0 8px!important;box-shadow:none!important}
+ .main .lm-journey-title h1{font-size:1.125rem;line-height:1.22;margin:1px 0 6px;letter-spacing:-.018em}
+ .main .lm-journey .lm-journey-grid{gap:5px}
+ .main .lm-journey .lm-journey-card{min-height:60px!important;padding:4px 3px!important;gap:2px;border-radius:8px;box-shadow:none!important}
+ .main .lm-journey-icon{width:21px;height:21px;flex-basis:21px}
+ .main .lm-journey-icon svg{width:18px;height:18px}
+ .main .lm-journey-card strong{font-size:.75rem;line-height:1.16}
+ .main .lm65-real-highlights{margin:0 0 9px!important;border-radius:10px;box-shadow:0 1px 3px #183c5d08!important;grid-template-columns:minmax(0,.80fr) minmax(0,1.2fr)!important}
+ .main .lm65-real-highlights .lm65-copy{padding:8px!important;gap:4px!important}
+ .main .lm65-real-highlights .lm65-copy h2{font-size:1.125rem;line-height:1.16;letter-spacing:-.02em}
+ .main .lm65-real-highlights .lm65-copy p{font-size:.8125rem;line-height:1.35}
+ .main .lm65-real-highlights .lm65-kicker{font-size:.5625rem;line-height:1.2;letter-spacing:.035em}
+ .main .lm65-real-highlights .lm65-cta{font-size:.8125rem;min-height:44px!important;padding:5px 9px;line-height:1.18;border-radius:8px}
+ .main .lm65-real-highlights .lm65-nav{gap:0!important;padding:0!important;flex-wrap:nowrap!important;background:#fff!important;border-top:0!important}
+ .main .lm65-real-highlights .lm65-arrow{width:44px!important;height:44px!important;min-width:44px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+ .main .lm65-real-highlights .lm65-arrow::after{width:7px;height:7px;border-width:2px}
+ .main .lm65-real-highlights .lm65-dots{gap:0!important}
+ .main .lm65-real-highlights .lm65-dot{width:44px!important;min-width:44px!important;height:44px!important}
+ .main .lm65-real-highlights .lm65-dot::after{top:19px;height:6px;left:18px;right:18px}
+ .main .lm65-real-highlights .lm65-dot[aria-current=true]::after{left:13px;right:13px}
+ .main .lm-explore-heading{margin:0 0 6px}
+ .main .lm-explore-heading h2{font-size:1.125rem;line-height:1.22;margin:0;letter-spacing:-.018em}
+ .main .lm-explore-grid{gap:6px}
+ .main .lm-explore-card{border-radius:9px;box-shadow:0 1px 2px #183c5d08!important}
+ .main .lm-explore-card-art:not(.has-photo){height:29px!important;min-height:29px!important;padding:0 7px}
+ .main .lm-explore-card-art:not(.has-photo) .lm-explore-symbol{width:26px;height:26px}
+ .main .lm-explore-card-art:not(.has-photo) .lm-explore-symbol svg{width:20px;height:20px}
+ .main .lm-explore-card-body{padding:6px 7px}
+ .main .lm-explore-card-body h3{font-size:.875rem;line-height:1.25;margin:0 0 3px}
+ .main .lm-explore-card-body p{font-size:.8125rem;line-height:1.35;margin:0 0 3px}
+ .main .lm-explore-link{min-height:44px!important;font-size:.8125rem;line-height:1.2;gap:3px}
+ .bottom{gap:2px;padding:3px 6px max(4px,var(--lm-safe-bottom));box-shadow:0 -2px 8px #163f640b}
+ .bottom button{min-height:48px!important;gap:1px!important;font-size:.625rem!important;padding:4px!important;border-radius:7px!important}
+ .bottom button svg{width:18px!important;height:18px!important}
+ html #donna-fab{height:auto!important;min-height:44px!important;padding:7px 11px!important;font-size:.75rem!important;gap:6px!important;box-shadow:0 4px 13px #163f6428!important}
+ html #donna-fab .pulse{width:7px;height:7px;box-shadow:0 0 0 3px #8af0c22e}
+}
+@media(max-width:340px){
+ .main{padding-inline:5px!important}
+ .main .lm65-real-highlights{grid-template-columns:1fr!important}
+}
