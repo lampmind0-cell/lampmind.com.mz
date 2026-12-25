@@ -7,24 +7,26 @@ export function selectedCurrency(raw){return currencies.includes(raw)?raw:'MZN'}
 export function validSnapshot(s,t=now()){
  return s?.base==='MZN'&&s.source==='ExchangeRate-API'&&Number.isSafeInteger(s.asOf)&&Number.isSafeInteger(s.validUntil)&&s.asOf<=t+300&&t-s.asOf<=36*3600&&s.validUntil>t&&s.validUntil-s.asOf<=36*3600&&currencies.slice(1).every(c=>allowedAmounts.slice(1).every(a=>Number.isSafeInteger(s.values?.[c]?.[a])&&s.values[c][a]>=0&&s.values[c][a]<1e12));
 }
-export function convertedLabel(minor,c,s,t=now()){
+export function convertedLabel(minor,c,s,t=now(),locale='pt-PT'){
  if(!allowedAmounts.includes(minor)||selectedCurrency(c)==='MZN')return '';
  if(minor===0)return '0 '+c;
  if(!validSnapshot(s,t))return '';
- return '≈ '+new Intl.NumberFormat('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2}).format(s.values[c][minor]/100)+' '+c;
+ return '≈ '+new Intl.NumberFormat(locale,{minimumFractionDigits:2,maximumFractionDigits:2}).format(s.values[c][minor]/100)+' '+c;
 }
-function preference(){try{return selectedCurrency(JSON.parse(localStorage.getItem(KEY)||'{}').currency)}catch{return 'MZN'}}
+function preference(){return selectedCurrency(globalThis.lmLocale?.current().currency||'MZN')}
 function fromCache(){try{let s=JSON.parse(localStorage.getItem(CACHE)||'null');return validSnapshot(s)?s:null}catch{return null}}
 function status(c){
  if(c==='MZN')return '';
- if(!validSnapshot(state))return busy?'A actualizar câmbio… Os valores em MZN continuam válidos.':'Câmbio temporariamente indisponível. Valores originais em MZN.';
- const day=new Intl.DateTimeFormat('pt-PT',{timeZone:'Africa/Maputo',dateStyle:'medium',timeStyle:'short'}).format(state.asOf*1000);
- return 'Valores aproximados em '+c+' · '+day+' CAT. Pagamento e propostas mantêm-se em MZN.';
+ const lang=globalThis.lmLocale?.current().language||'pt';
+ const copy={pt:['A actualizar câmbio… Os valores em MZN continuam válidos.','Câmbio temporariamente indisponível. Valores originais em MZN.','Valores aproximados em ','. Pagamento e propostas mantêm-se em MZN.'],en:['Updating exchange rate… Original MZN values remain valid.','Exchange rate temporarily unavailable. Original MZN values.','Approximate values in ','. Payments and quotes remain in MZN.'],fr:['Actualisation du taux… Les valeurs en MZN restent valables.','Taux temporairement indisponible. Valeurs originales en MZN.','Valeurs approximatives en ','. Paiements et devis restent en MZN.'],es:['Actualizando el cambio… Los valores en MZN siguen siendo válidos.','Cambio temporalmente no disponible. Valores originales en MZN.','Valores aproximados en ','. Pagos y presupuestos siguen en MZN.']}[lang];
+ if(!validSnapshot(state))return copy[busy?0:1];
+ const day=new Intl.DateTimeFormat(lang==='pt'?'pt-PT':lang,{timeZone:'Africa/Maputo',dateStyle:'medium',timeStyle:'short'}).format(state.asOf*1000);
+ return copy[2]+c+' · '+day+' CAT'+copy[3];
 }
 function draw(){
  let c=preference();
  document.querySelectorAll('[data-lm-price-minor]').forEach(el=>{
-   let minor=Number(el.dataset.lmPriceMinor), label=convertedLabel(minor,c,state);
+   let minor=Number(el.dataset.lmPriceMinor), label=convertedLabel(minor,c,state,now(),globalThis.lmLocale?.current().language||'pt-PT');
    let text=label?' ('+label+')':'';
    if(el.textContent!==text)el.textContent=text;el.hidden=!text;
  });
@@ -49,5 +51,5 @@ async function refresh(){
 function schedule(){if(queued)return;queued=true;queueMicrotask(()=>{queued=false;draw();refresh()})}
 if(typeof document!=='undefined'){
  state=fromCache();new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
- window.addEventListener('lampmind:currency-change',schedule);window.addEventListener('storage',e=>{if(e.key===KEY)schedule()});window.addEventListener('online',schedule);document.addEventListener('visibilitychange',schedule);schedule();
+ window.addEventListener('lampmind:currency-change',schedule);window.addEventListener('lampmind:locale-change',schedule);window.addEventListener('online',schedule);document.addEventListener('visibilitychange',schedule);schedule();
 }
