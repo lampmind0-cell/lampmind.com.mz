@@ -1,0 +1,13 @@
+.lm-donna-ai-card{display:grid;gap:7px;margin-top:10px;padding:10px;border:1px solid #cbdff0;border-radius:10px;background:#f5faff;max-width:100%;overflow-wrap:anywhere}
+.lm-donna-ai-label{font-size:11px;text-transform:uppercase;letter-spacing:.035em;color:#24567e}
+.lm-donna-ai-fact,.lm-donna-ai-status,.lm-donna-ai-generated{margin:0!important;font:inherit;line-height:1.45}
+.lm-donna-ai-fact{font-size:13px;color:#254768}
+.lm-donna-ai-link{font-size:12px;font-weight:700;color:#12598c;text-decoration:underline;min-height:32px;display:flex;align-items:center}
+.lm-donna-ai-button,.lm-donna-ai-cancel{font-size:12px!important;min-height:40px;white-space:normal!important;max-width:100%;cursor:pointer;border-radius:8px!important}
+.lm-donna-ai-notice{color:#526d85;line-height:1.4;font-size:11px}
+.lm-donna-ai-status{font-size:12px;font-weight:700;color:#214e75}
+.lm-donna-ai-generated{font-size:13px;color:#204569}
+.lm-donna-ai-turnstile:empty,.lm-donna-ai-status:empty{display:none}
+.lm-donna-ai-turnstile{max-width:100%;overflow:auto}
+.lm-donna-ai-card button.lm-donna-ai-cancel{background:transparent!important;color:#175786!important;border:0!important;text-decoration:underline;text-align:left!important;padding:3px 0!important;min-height:26px!important;box-shadow:none!important}
+.lm-donna-ai-card button.lm-donna-ai-button{padding:8px 12px!important;min-height:36px!important}

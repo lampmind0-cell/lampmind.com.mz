@@ -1,0 +1,161 @@
+export const MANIFEST=Object.freeze({
+  "sourceCommit": "f3b51ec52e67804e253170c0611cb2ee88214f9e",
+  "sourceIndexBlob": "15a270250ad324e332b3fbf737d547044f2e1c57",
+  "products": [
+    {
+      "id": "sim-eletrico",
+      "name": "Simulador de Circuitos Eléctricos",
+      "category": "Simuladores",
+      "description": "Ambiente de estudo e análise de circuitos eléctricos.",
+      "priceType": "paid",
+      "priceLabel": "Em preparação · preço por confirmar",
+      "availability": "pending",
+      "route": "/#produto-sim-eletrico"
+    },
+    {
+      "id": "ia-pratica",
+      "name": "Manual Prático de IA: 100 Prompts e Fluxos",
+      "category": "E-books",
+      "description": "Aprende a utilizar a inteligência artificial em tarefas de estudo e trabalho, com 100 prompts organizados e fluxos práticos.",
+      "priceType": "external",
+      "priceLabel": "Pago · compra na Hotmart",
+      "availability": "external",
+      "route": "/#produto-ia-pratica"
+    },
+    {
+      "id": "website",
+      "name": "Criação de Websites",
+      "category": "Serviços",
+      "description": "Desenvolvimento profissional de websites institucionais, portefólios e páginas de negócio, mediante análise dos requisitos.",
+      "priceType": "quote",
+      "priceLabel": "Desde 4 500 MZN · orçamento",
+      "availability": "pending",
+      "route": "/#produto-website"
+    },
+    {
+      "id": "chatbot-service",
+      "name": "Criação de Chatbots",
+      "category": "Serviços",
+      "description": "Chatbot de perguntas e respostas configuradas para um website, com personalização de apresentação, mediante análise dos requisitos.",
+      "priceType": "quote",
+      "priceLabel": "Desde 2 000 MZN · orçamento",
+      "availability": "pending",
+      "route": "/#produto-chatbot-service"
+    },
+    {
+      "id": "curso-maquinas-electricas",
+      "name": "Fundamentos de Máquinas Eléctricas",
+      "category": "Cursos",
+      "description": "Curso introdutório de engenharia eléctrica, com teoria, actividades virtuais e avaliação formativa. A primeira aula é gratuita; o curso completo está em preparação.",
+      "priceType": "paid",
+      "priceLabel": "Curso completo em preparação",
+      "availability": "pending",
+      "route": "/#produto-curso-maquinas-electricas"
+    },
+    {
+      "id": "gestor-orcamentos",
+      "name": "Gestor de Orçamentos LampMind",
+      "category": "Aplicações",
+      "description": "Organiza clientes, propostas comerciais, itens e serviços, calcula totais, descontos e impostos configuráveis. Funciona localmente.",
+      "priceType": "free",
+      "priceLabel": "Gratuito · 0 MZN",
+      "availability": "testing",
+      "route": "/#produto-gestor-orcamentos"
+    },
+    {
+      "id": "gestor-stock",
+      "name": "Gestor de Stock LampMind",
+      "category": "Aplicações",
+      "description": "Acompanha produtos, existências, entradas, vendas, saídas e custo médio. Calcula indicadores de margem e alerta de reposição.",
+      "priceType": "free",
+      "priceLabel": "Gratuito · 0 MZN",
+      "availability": "testing",
+      "route": "/#produto-gestor-stock"
+    },
+    {
+      "id": "calculadora-maquinas",
+      "name": "Calculadora de Máquinas Eléctricas LampMind",
+      "category": "Aplicações",
+      "description": "Ferramenta didáctica gratuita para calcular e comparar casos de motor de indução, transformador monofásico e motor CC.",
+      "priceType": "free",
+      "priceLabel": "Gratuito · 0 MZN",
+      "availability": "testing",
+      "route": "/#produto-calculadora-maquinas"
+    },
+    {
+      "id": "free-1",
+      "name": "Programação Ladder — Do Zero à Automação Industrial",
+      "category": "E-books",
+      "description": "Introdução à linguagem Ladder para CLP/PLC, com símbolos, temporizadores, contadores e exemplos de automação.",
+      "priceType": "free",
+      "priceLabel": "Gratuito · 0 MZN",
+      "availability": "available",
+      "route": "/#produto-free-1",
+      "reader": "/ebook-reader.html?book=free-1&from=produto"
+    },
+    {
+      "id": "free-2",
+      "name": "Comandos Eléctricos — Fundamentos de Acionamento de Motores",
+      "category": "E-books",
+      "description": "Componentes de comando, circuitos de potência e técnicas de arranque de motores.",
+      "priceType": "free",
+      "priceLabel": "Gratuito · 0 MZN",
+      "availability": "available",
+      "route": "/#produto-free-2",
+      "reader": "/ebook-reader.html?book=free-2&from=produto"
+    },
+    {
+      "id": "free-3",
+      "name": "Vida Universitária — Guia Completo para Aproveitar Cada Fase",
+      "category": "E-books",
+      "description": "Adaptação à universidade, gestão do tempo, métodos de estudo e preparação para a carreira.",
+      "priceType": "free",
+      "priceLabel": "Gratuito · 0 MZN",
+      "availability": "available",
+      "route": "/#produto-free-3",
+      "reader": "/ebook-reader.html?book=free-3&from=produto"
+    },
+    {
+      "id": "free-4",
+      "name": "Empreendedorismo para Jovens Moçambicanos",
+      "category": "E-books",
+      "description": "Guia do jovem empreendedor para transformar ideias em negócios no contexto moçambicano.",
+      "priceType": "free",
+      "priceLabel": "Gratuito · 0 MZN",
+      "availability": "available",
+      "route": "/#produto-free-4",
+      "reader": "/ebook-reader.html?book=free-4&from=produto"
+    },
+    {
+      "id": "free-5",
+      "name": "Pequenos Experimentos — Ciência para Fazer em Casa",
+      "category": "E-books",
+      "description": "Experiências de química, física e biologia com orientações de segurança e registo de observações.",
+      "priceType": "free",
+      "priceLabel": "Gratuito · 0 MZN",
+      "availability": "available",
+      "route": "/#produto-free-5",
+      "reader": "/ebook-reader.html?book=free-5&from=produto"
+    }
+  ],
+  "services": [
+    "Projectos de engenharia",
+    "Software de simulação",
+    "Automação e IoT",
+    "Modelação 3D",
+    "Documentos de todos os tipos",
+    "Criação de websites",
+    "Criação de chatbots",
+    "Investigação e prototipagem"
+  ],
+  "publicRules": {
+    "guest": "Consulta, leitura e aplicações gratuitas sem conta. Guardados locais, sem sincronização.",
+    "withdrawal": "Mínimo inicial de levantamento: 2 000 MT de saldo disponível; aprovação manual, carência, reconciliação, taxas/retenções informadas. Não disponível neste momento.",
+    "checkout": "Checkout interno, candidaturas, avaliações/feedback, pagamentos e notificações online não activos. Manual Prático de IA é o único produto pago externo via Hotmart; da LampMind.",
+    "websites": "Website estático responsivo desde 4 500 MZN; até cinco páginas simples desde 8 500 MZN. Domínio próprio e alojamento/renovação à parte conforme acordo, orçamento local sem contratação online.",
+    "chatbot": "Chatbot FAQ website desde 2 000 MZN, pagamento único; gestão/manutenção à parte; não inclui IA generativa, WhatsApp ou outros canais. Editor local gratuito sem publicação automática.",
+    "academy": "Aula introdutória gratuita de Fundamentos de Máquinas Eléctricas; curso completo em preparação.",
+    "simulators": "Cálculos didácticos públicos; simulador 3D avançado em preparação.",
+    "regulations": "Afiliação e parceria sujeitas a avaliação e aprovação da LampMind; só a LampMind publica; candidaturas ainda indisponíveis."
+  }
+});
