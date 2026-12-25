@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lampmind.pages.dev/sitemap.xml
