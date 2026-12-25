@@ -6,6 +6,11 @@
   if(location.origin!=="https://lampmind.pages.dev"){
     $("loginForm").hidden=true;tell("Por segurança, esta configuração está disponível exclusivamente no endereço oficial lampmind.pages.dev.");return;
   }
+  // Password visibility is a local, explicit action only. Never persist or log it.
+  const setPasswordVisibility=visible=>{const input=$("password"),toggle=$("passwordToggle");input.type=visible?"text":"password";toggle.setAttribute("aria-pressed",String(visible));toggle.title=visible?"Ocultar palavra-passe":"Mostrar palavra-passe";$("eyeOpen").toggleAttribute("hidden",visible);$("eyeClosed").toggleAttribute("hidden",!visible)};
+  const remaskPassword=()=>setPasswordVisibility(false);
+  remaskPassword();
+  $("passwordToggle").addEventListener("click",()=>{if(!$("passwordToggle").disabled)setPasswordVisibility($("password").type==="password")});
   const panels=["login","options","verify","success"];
   let client,factorId=null,busy=false,currentSection='dashboard',consultationTimer=null,consultationUntil=0;
   const display=id=>panels.forEach(p=>{$(p).hidden=p!==id});
@@ -23,6 +28,7 @@
     return user;
   };
   async function reset(){
+    remaskPassword();
     clearQR();clearSummary();factorId=null;$("code").value="";$("password").value="";$("email").value="";$("signout").hidden=true;display("login");
     if(client){try{await client.auth.signOut({scope:"local"})}catch(_){} client=null}
   }
@@ -42,7 +48,7 @@
     display("options");$("signout").hidden=false;
   }
   $("loginForm").addEventListener("submit",async e=>{
-    e.preventDefault();if(busy)return;lock(true);tell("");
+    e.preventDefault();if(busy)return;remaskPassword();lock(true);tell("");
     try{
       client=build();
       requireOK(await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value}));
@@ -103,7 +109,7 @@
   $("adminNav").addEventListener("click",e=>{const button=e.target.closest("button[data-section]");if(!button||$("workspace").hidden)return;void loadSummary(button.dataset.section,{focus:true})});
   $("refreshSummary").addEventListener("click",()=>{if(!$("workspace").hidden)void loadSummary(currentSection)});
   for(const id of ["signout","workspaceSignout"])$(id).addEventListener("click",()=>void terminateConsultation("Sessão terminada."));
-  document.addEventListener("visibilitychange",()=>{if($("workspace").hidden)return;if(document.hidden){clearMetrics();$("protectedContent").hidden=true}else if(!busy)void loadSummary(currentSection)});
-  addEventListener("pagehide",()=>{clearQR();clearSummary();$("code").value="";$("password").value="";$("email").value="";client=null;factorId=null});
-  addEventListener("pageshow",e=>{if(e.persisted){clearSummary();display("login");$("signout").hidden=true;tell("Inicia uma nova sessão para continuar.")}});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)remaskPassword();if($("workspace").hidden)return;if(document.hidden){clearMetrics();$("protectedContent").hidden=true}else if(!busy)void loadSummary(currentSection)});
+  addEventListener("pagehide",()=>{remaskPassword();clearQR();clearSummary();$("code").value="";$("password").value="";$("email").value="";client=null;factorId=null});
+  addEventListener("pageshow",e=>{if(e.persisted){remaskPassword();clearSummary();display("login");$("signout").hidden=true;tell("Inicia uma nova sessão para continuar.")}});
 })();
