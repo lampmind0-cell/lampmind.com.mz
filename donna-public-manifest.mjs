@@ -141,7 +141,7 @@ export const MANIFEST=Object.freeze({
       "id": "foco-diario-pwa",
       "name": "Mini-curso: A tua primeira app com IA — Foco Diário",
       "category": "Cursos",
-      "description": "Mini-curso completo para principiantes: vídeo de 8 min 38 s, e-book de 28 páginas e projecto-exemplo Foco Diário em ZIP. Aprende a criar com Claude, publicar no GitHub Pages e instalar a aplicação no telemóvel.",
+      "description": "Mini-curso completo para principiantes: vídeo-aula MP4 de 8 min 38 s, e-book PDF de 28 páginas, projecto-exemplo Foco Diário em ZIP e prompts copiáveis em TXT. Aprende a criar com Claude, publicar no GitHub Pages e preparar a instalação, com orientações de privacidade, utilização offline e recuperação de problemas.",
       "priceType": "paid",
       "priceLabel": "50 MT · Em breve — pagamento indisponível",
       "availability": "pending",
@@ -161,7 +161,7 @@ export const MANIFEST=Object.freeze({
   "publicRules": {
     "guest": "Consulta, leitura e aplicações gratuitas sem conta. Guardados locais, sem sincronização.",
     "withdrawal": "Mínimo inicial de levantamento: 2 000 MT de saldo disponível; aprovação manual, carência, reconciliação, taxas/retenções informadas. Não disponível neste momento.",
-    "checkout": "Checkout interno, candidaturas, avaliações/feedback, pagamentos e notificações online não activos. Manual Prático de IA é um produto próprio LampMind apresentado no catálogo; a compra do e-book completo ainda não está disponível. Foco Diário é um mini-curso completo próprio em breve: vídeo 8 min 38 s, e-book PDF de 28 páginas e projecto-exemplo ZIP. Preço total anunciado de 50 MT; compra e entrega indisponíveis.",
+    "checkout": "Checkout interno, candidaturas, avaliações/feedback, pagamentos e notificações online não activos. Manual Prático de IA é um produto próprio LampMind apresentado no catálogo; a compra do e-book completo ainda não está disponível. Foco Diário é um mini-curso completo próprio em breve: vídeo 8 min 38 s, e-book PDF de 28 páginas, projecto-exemplo ZIP e prompts copiáveis TXT. Preço total anunciado de 50 MT; compra e entrega indisponíveis.",
     "websites": "Website estático responsivo desde 4 500 MZN; até cinco páginas simples desde 8 500 MZN. Domínio próprio e alojamento/renovação à parte conforme acordo, orçamento local sem contratação online.",
     "chatbot": "Chatbot FAQ website desde 2 000 MZN, pagamento único; gestão/manutenção à parte; não inclui IA generativa, WhatsApp ou outros canais. Editor local gratuito sem publicação automática.",
     "academy": "Aula introdutória gratuita de Fundamentos de Máquinas Eléctricas; curso completo em preparação.",
