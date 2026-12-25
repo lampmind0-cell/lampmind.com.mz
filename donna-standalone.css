@@ -1,0 +1,29 @@
+/* Public helper only; all rules scoped to avoid modifying resource/editor document layout. */
+#donna-root.lm-donna-standalone{font-family:system-ui,sans-serif;color:#163650}
+#donna-root.lm-donna-standalone *,#donna-root.lm-donna-standalone{box-sizing:border-box}
+#donna-root.lm-donna-standalone #donna-fab,#donna-root.lm-donna-standalone #donna-panel{position:fixed;z-index:10002;transform:scale(var(--lm-donna-inverse-scale,1))!important;transform-origin:top left!important;transition:none!important}
+#donna-root.lm-donna-standalone #donna-fab{right:16px;bottom:16px;min-height:46px;padding:10px 16px;background:#155da6;color:white;border:1px solid #c8dcf0;border-radius:999px;font:600 14px system-ui;cursor:pointer;touch-action:none;box-shadow:0 10px 30px #0f3c6c40}
+#donna-root.lm-donna-standalone #donna-panel{right:12px;bottom:78px;display:none;flex-direction:column;width:min(440px,calc(var(--lm-donna-width,100vw) - 20px));height:min(600px,calc(var(--lm-donna-height,100dvh) - 95px));max-width:none;max-height:none;background:white;color:#183952;border:1px solid #c8dce9;border-radius:17px;overflow:hidden;box-shadow:0 20px 60px #0f365b38;font:14px/1.45 system-ui}
+#donna-root.lm-donna-standalone #donna-panel.open{display:flex}
+#donna-root.lm-donna-standalone .donna-positioned{left:var(--donna-x)!important;top:var(--donna-y)!important;right:auto!important;bottom:auto!important}
+#donna-root.lm-donna-standalone .donna-head{position:static;display:flex;align-items:center;justify-content:space-between;padding:8px;gap:6px;flex:0 0 auto!important;background:white;color:#183952;border-bottom:1px solid #dce7ef}
+#donna-root.lm-donna-standalone .donna-grip{display:flex;align-items:center;gap:7px;min-width:0;touch-action:none;cursor:grab;flex:1}
+#donna-root.lm-donna-standalone .donna-grip>div{min-width:0;overflow:hidden}
+#donna-root.lm-donna-standalone .donna-grip strong,#donna-root.lm-donna-standalone .donna-grip small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#donna-root.lm-donna-standalone .donna-grip small{font-size:11px;color:#52718b}
+#donna-root.lm-donna-standalone .donna-avatar{display:grid;place-items:center;min-width:29px;min-height:29px;background:#e5f2ff;color:#155da6;border-radius:10px}
+#donna-root.lm-donna-standalone button{font:inherit;cursor:pointer}
+#donna-root.lm-donna-standalone #donna-close{width:44px;height:44px;flex:0 0 44px;border:1px solid #d5e3ee;background:#f2f7fb;color:#174d79;border-radius:10px;font-size:20px}
+#donna-root.lm-donna-standalone .donna-body{background:#f5f9fc;display:flex;flex-direction:column;gap:9px;padding:9px;flex:1 1 0!important;min-height:0!important;overflow:auto;overscroll-behavior:contain}
+#donna-root.lm-donna-standalone .donna-bubble{padding:10px 12px;border-radius:13px 13px 13px 4px;background:white;border:1px solid #dce8f0;color:#244761;max-width:93%;overflow-wrap:anywhere;flex:none}
+#donna-root.lm-donna-standalone .donna-bubble.user{align-self:flex-end;background:#155da6;color:white;border-color:#155da6;border-radius:13px 13px 4px 13px}
+#donna-root.lm-donna-standalone .donna-bottom{padding:7px;background:white;border-top:1px solid #dce8f0;flex:0 0 auto!important;min-height:0;overflow:hidden}
+#donna-root.lm-donna-standalone .donna-quick{display:flex;gap:5px;overflow-x:auto;padding-bottom:4px;margin-bottom:4px}
+#donna-root.lm-donna-standalone .donna-quick button{flex:none;background:#eaf3fc;color:#15548a;border:1px solid #d4e6f4;border-radius:16px;padding:7px 10px;font-size:11px;white-space:nowrap}
+#donna-root.lm-donna-standalone .donna-input{display:flex;gap:5px;margin:0!important;min-height:44px}
+#donna-root.lm-donna-standalone #donna-text{min-width:0;flex:1;min-height:44px;background:white;border:1px solid #c4daec;color:#183952;border-radius:9px;padding:7px;font:16px system-ui}
+#donna-root.lm-donna-standalone #donna-submit{background:#155da6;color:white;border:0;border-radius:9px;padding:7px 11px;font-size:12px;font-weight:600;min-height:44px}
+#donna-root.lm-donna-standalone .donna-note{display:block;font-size:10px;color:#526e84;margin-top:4px}
+#donna-root.lm-donna-standalone button:focus-visible,#donna-root.lm-donna-standalone input:focus-visible{outline:3px solid #d59b20;outline-offset:1px}
+html.lm-compact-viewport #donna-root.lm-donna-standalone #donna-panel{height:calc(var(--lm-donna-height,100dvh) - 38px)!important}
+html.lm-compact-viewport #donna-root.lm-donna-standalone .donna-quick,html.lm-compact-viewport #donna-root.lm-donna-standalone .donna-note{display:none}

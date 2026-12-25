@@ -21,3 +21,11 @@ html #donna-panel .donna-note{overflow-wrap:anywhere}
 .lm-donna-nav-actions{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
 html #donna-panel .lm-donna-nav-choice{border:1px solid #aacde8!important;background:#eaf4ff!important;color:#164d7a!important;font-weight:600;padding:6px 9px!important;border-radius:7px!important;text-align:left;white-space:normal!important;min-height:36px!important;font-size:12px!important;overflow-wrap:anywhere;max-width:100%}
 html #donna-panel .lm-donna-nav-secondary{background:#fff!important}
+/* Public catalogue help is a scoped dialog above the catalogue, not an unrestricted DOM agent. */
+body.lm-overlay-active.lm-donna-overlay-help #donna-root{display:block!important}
+body.lm-donna-overlay-help #donna-fab{display:none!important}
+body.lm-donna-overlay-help #donna-panel.open{z-index:1000001!important}
+.lm-donna-store-help{min-height:40px!important;padding:7px 10px!important;white-space:normal!important;color:#19558a!important;background:#edf6ff!important;border:1px solid #cadff1!important;border-radius:9px!important;font-size:12px!important;cursor:pointer;flex:none}
+.lm-donna-filter-result{padding:10px 12px;margin:5px 0 10px;background:#edf7ff!important;color:#154c7a!important;border:1px solid #bcd8f0;border-radius:8px;font-weight:600;overflow-wrap:anywhere}
+.lm-donna-filter-result:focus-visible{outline:3px solid #155da6;outline-offset:2px}
+@media(max-width:420px){#lm58-root .lm58-head{flex-wrap:wrap!important;gap:5px!important}#lm58-root .lm-donna-store-help{min-height:38px!important;padding:6px 8px!important}}
