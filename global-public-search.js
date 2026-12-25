@@ -26,9 +26,9 @@ const pages=[
 ['Academia','Áreas','Recursos educativos; cursos completos em preparação','#academia','aulas formação ensino aprendizagem curso estudante course learning'],
 ['Aula introdutória de Máquinas Eléctricas','Cursos e aulas','Aula gratuita com actividade e perguntas formativas','./academia/maquinas-electricas/intro.html','motor gerador transformador teoria binário rendimento potência curso introdução'],
 ['Laboratório','Ferramentas','Editor de código HTML','#laboratorio','programação código teste protótipo laboratório code'],
-['Gestor de Orçamentos — abrir aplicação','Acções','Aplicação web gratuita; dados locais','./apps/gestor-orcamentos/index.html','proposta cotação orçamento despesas clientes budget'],
-['Gestor de Stock — abrir aplicação','Acções','Aplicação web gratuita; dados locais','./apps/gestor-stock/index.html','estoque inventário existências armazém vendas inventory'],
-['Calculadora de Máquinas — abrir aplicação','Acções','Calculadora didáctica gratuita','./apps/calculadora-maquinas/index.html','motor transformador escorregamento binário rendimento ensaio torque cálculo'],
+['Gestor de Orçamentos — abrir aplicativo','Acções','Aplicativo web gratuito; dados locais','./apps/gestor-orcamentos/index.html','proposta cotação orçamento despesas clientes budget'],
+['Gestor de Stock — abrir aplicativo','Acções','Aplicativo web gratuito; dados locais','./apps/gestor-stock/index.html','estoque inventário existências armazém vendas inventory'],
+['Calculadora de Máquinas — abrir aplicativo','Acções','Calculadora didáctica gratuita','./apps/calculadora-maquinas/index.html','motor transformador escorregamento binário rendimento ensaio torque cálculo'],
 ['Programa de Afiliados','Programas','Consulta requisitos; candidaturas e pagamentos ainda indisponíveis','#afiliados','afiliar comissão requisitos levantamento divulgar'],
 ['Programa de Parceiros','Programas','Consulta requisitos; propostas ainda indisponíveis','#parceiros','parcerias parceria colaboração proposta fornecedor'],
 ['Conta LampMind','Informação','Contas internas temporariamente indisponíveis','#conta','conta login registo entrar'],
@@ -51,7 +51,7 @@ const aliases={
  'free-4':'negócios empreendedor startup business',
  'free-5':'ciências experiências experimentos física química biologia'
 };
-const groupMap={'E-books':'E-books','Aplicações':'Aplicações','Cursos':'Cursos e aulas','Serviços':'Serviços','Simuladores':'Simuladores'};
+const groupMap={'E-books':'E-books','Aplicações':'Aplicativos','Cursos':'Cursos e aulas','Serviços':'Serviços','Simuladores':'Simuladores'};
 const stops=new Set('a o os as um uma uns umas de do da dos das em no na nos nas e ou por para com que qual quais quem onde como posso pode consigo quero preciso gostaria gostaria saber tem existe encontrar ver mostra mostre encontrar gostaria abrir fazer meu minha teus suas teu tua gostaria se me nos eu voce voces gostaria the a an of for in on to and how where can i is are what please find show my le la les un une des du de en et ou comment ou est puis je quiero como donde puedo el los las una de del para y'.split(' '));
 const rewrites=[[/\be books?\b/g,'ebook'],[/\b(?:livros?|books?|livres?|libros?|ebooks?)\b/g,'ebook'],[/\b(?:gratuit[oa]s?|grati[sz]|free|gratuite?s?|gratis)\b/g,'gratuito'],[/\b(?:aplicativos?|apps?|applications?|aplicaciones|aplicacao|aplicacoes)\b/g,'aplicacao'],[/\b(?:clp|plc)\b/g,'ladder'],[/\b(?:estoques?|stocks?|inventory|inventarios?|existencias)\b/g,'stock'],[/\b(?:electric[oa]s?|eletric[oa]s?)\b/g,'electrico'],[/\b(?:binarios?|torque)\b/g,'binario'],[/\b(?:arranque|partida|acionamento|accionamento)\b/g,'arranque'],[/\b(?:sites?|websites?|website)\b/g,'website'],[/\b(?:chatbots?|bots?)\b/g,'chatbot'],[/\b(?:orcamentos?|cotacoes?|cotacao|quotes?|devis|presupuesto)\b/g,'orcamento'],[/\b(?:alojamento|hosting|hospedagem|hebergement)\b/g,'alojamento'],[/\b(?:cursos?|courses?|cours)\b/g,'curso'],[/\b(?:simuladores?|simulators?|simulateur[s]?)\b/g,'simulador'],[/\b(?:documentos?|documents?)\b/g,'documento'],[/\b(?:servicos?|services?|servicios?)\b/g,'servico']];
 function canonical(v){let x=norm(v);for(const [pattern,to] of rewrites)x=x.replace(pattern,to);return x}

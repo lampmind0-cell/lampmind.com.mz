@@ -35,7 +35,7 @@ export const MANIFEST=Object.freeze({
     {
       "id": "gestor-orcamentos",
       "name": "Gestor de Orçamentos LampMind",
-      "category": "Aplicações",
+      "category": "Aplicativos",
       "description": "Organiza clientes, propostas comerciais, itens e serviços, calcula totais, descontos e impostos configuráveis. Funciona localmente.",
       "priceType": "free",
       "priceLabel": "Gratuito · 0 MZN",
@@ -45,7 +45,7 @@ export const MANIFEST=Object.freeze({
     {
       "id": "gestor-stock",
       "name": "Gestor de Stock LampMind",
-      "category": "Aplicações",
+      "category": "Aplicativos",
       "description": "Acompanha produtos, existências, entradas, vendas, saídas e custo médio. Calcula indicadores de margem e alerta de reposição.",
       "priceType": "free",
       "priceLabel": "Gratuito · 0 MZN",
@@ -55,7 +55,7 @@ export const MANIFEST=Object.freeze({
     {
       "id": "calculadora-maquinas",
       "name": "Calculadora de Máquinas Eléctricas LampMind",
-      "category": "Aplicações",
+      "category": "Aplicativos",
       "description": "Ferramenta didáctica gratuita para calcular e comparar casos de motor de indução, transformador monofásico e motor CC.",
       "priceType": "free",
       "priceLabel": "Gratuito · 0 MZN",
@@ -139,7 +139,7 @@ export const MANIFEST=Object.freeze({
     "Investigação e prototipagem"
   ],
   "publicRules": {
-    "guest": "Consulta, leitura e aplicações gratuitas sem conta. Guardados locais, sem sincronização.",
+    "guest": "Consulta, leitura e aplicativos gratuitos sem conta. Guardados locais, sem sincronização.",
     "withdrawal": "Mínimo inicial de levantamento: 2 000 MT de saldo disponível; aprovação manual, carência, reconciliação, taxas/retenções informadas. Não disponível neste momento.",
     "checkout": "Checkout interno, candidaturas, avaliações/feedback, pagamentos e notificações online não activos. Manual Prático de IA é um produto próprio LampMind apresentado no catálogo; a compra do e-book completo ainda não está disponível. Foco Diário é um mini-curso completo próprio em breve: vídeo 8 min 38 s, e-book PDF de 28 páginas, projecto-exemplo ZIP e prompts copiáveis TXT. Preço total anunciado de 50 MT; compra e entrega indisponíveis.",
     "websites": "Website estático responsivo desde 4 500 MZN; até cinco páginas simples desde 8 500 MZN. Domínio próprio e alojamento/renovação à parte conforme acordo, orçamento local sem contratação online.",
