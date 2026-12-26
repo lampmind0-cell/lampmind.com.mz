@@ -4,9 +4,9 @@ const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLo
 const pages=[
 ['Início','Áreas','Visão geral da LampMind','#inicio','home principal começo accueil inicio'],
 ['Loja','Áreas','Catálogo de produtos digitais','#loja','marketplace comprar produtos ofertas catálogo store shop boutique tienda'],
-['Guardados neste dispositivo','Acções','Abre a lista local deste navegador; não sincroniza dados','#guardados','favoritos saved bookmarks guardados lista'],
+['Favoritos','Acções','Abre a lista local deste navegador; não sincroniza dados','#guardados','favoritos saved bookmarks guardados lista'],
 ['Biblioteca gratuita','Áreas','E-books gratuitos na Loja','#biblioteca','livros leitura pdf descarregar gratuitos download library bibliotheque biblioteca'],
-['AI Studio','Áreas','Editores locais gratuitos; IA generativa ainda indisponível','#studio','inteligência artificial editor ferramentas criar'],
+['Ferramentas de criação','Áreas','Editores locais gratuitos; IA generativa ainda indisponível','#studio','inteligência artificial editor ferramentas criar'],
 ['Editor de websites','Ferramentas','Cria, personaliza, testa e exporta HTML gratuitamente','./website-studio.html','página site construção design html portefólio landing page'],
 ['Editor de ementas','Ferramentas','Personaliza a ementa, preços, imagens e testa pedidos sem pagamento','./restaurante-studio.html','restaurante pizzaria ementa menu interactivo cartas pratos reservas restaurant menu editor'],
 ['Soluções digitais e engenharia','Áreas','Conhece as soluções, ferramentas e formação LampMind','/solucoes/','solucoes digitais engenharia ferramentas formacao digital solutions solutions numeriques soluciones digitales'],

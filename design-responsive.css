@@ -1193,3 +1193,153 @@ body.lm-design-workbench :is(header button,header nav a,.panel>button,.panel>lab
   animation:none!important;transition:none!important;transform:none!important
  }
 }
+
+/* Favorites: simple familiar controls, existing local storage untouched. */
+#lm58-root .lm-favorite-heart{width:20px;height:20px;flex:none}
+#lm58-root .lm59-detail-actions .lm-favorite-toggle,#lm58-root .lm-shop-toolbar .lm-favorite-shortcut{display:inline-flex!important;align-items:center;justify-content:center;gap:7px;min-height:44px!important;text-align:center;white-space:normal}
+#lm58-root .lm59-detail-actions .lm-favorite-toggle[aria-pressed="true"] .lm-favorite-heart{fill:#b81f4a;stroke:#b81f4a}
+#lm58-root .lm59-detail-actions .lm-favorite-toggle:focus-visible,#lm58-root .lm-shop-toolbar .lm-favorite-shortcut:focus-visible{outline:3px solid #386fac;outline-offset:2px}
+#lm58-root .lm-product-save #lm59-save-feedback:empty{margin:0;padding:0;min-height:0}
+@media(max-width:680px){#lm58-root .lm-shop-toolbar .lm-favorite-shortcut{display:none!important}}
+
+/* Marketplace is the start page. No back control when no previous destination exists. */
+#lm58-root .lm-market-root-head .lm-nav-back[hidden]{display:none!important}
+@media(max-width:680px){
+ #lm58-root .lm58-head.lm-market-root-head{grid-template-columns:minmax(0,1fr) auto!important}
+ #lm58-root .lm58-head.lm-market-root-head .lm-shop-brand{grid-column:1!important}
+ #lm58-root .lm58-head.lm-market-root-head .lm-donna-store-help{grid-column:2!important}
+}
+.main .bottom{grid-template-columns:repeat(5,minmax(0,1fr))}
+
+/* Consistent visual rhythm for existing public product-independent areas. */
+.main :is(.lm-service-page,.lm-studio-page,.lm-academy-page,[data-lm-programme-gate]){--lm-section-gap:clamp(12px,1.8vw,22px);--lm-section-pad:clamp(12px,1.8vw,20px);min-width:0;max-width:1120px;gap:var(--lm-section-gap)!important}
+.main :is(.lm-service-page,.lm-studio-page,.lm-academy-page,[data-lm-programme-gate]) h1{font-size:clamp(1.375rem,1.1rem + 1.2vw,2rem)!important;font-weight:650!important;line-height:1.2!important;letter-spacing:-.025em;color:#132e49;margin:4px 0 7px!important}
+.main :is(.lm-service-page,.lm-studio-page,.lm-academy-page,[data-lm-programme-gate]) :is(h2,h3){font-size:clamp(1rem,.93rem + .4vw,1.23rem)!important;font-weight:600!important;line-height:1.3!important;letter-spacing:-.01em;overflow-wrap:anywhere}
+.main :is(.lm-service-page,.lm-studio-page,.lm-academy-page,[data-lm-programme-gate]) :is(p,li){font-size:clamp(.875rem,.84rem + .15vw,.9375rem)!important;line-height:1.5!important;overflow-wrap:anywhere}
+.main :is(.lm-service-page,.lm-studio-page,.lm-academy-page,[data-lm-programme-gate]) :is(button,a.lm-academy-link,a.lm-studio-cta,a.lm-service-main,.lm-programme-pdf-actions a){min-height:44px!important;max-width:100%;font-size:.875rem!important;line-height:1.35!important;font-weight:600!important;white-space:normal;overflow-wrap:anywhere}
+.main :is(.lm-service-page,.lm-studio-page,.lm-academy-page,[data-lm-programme-gate]) :is(button,a,summary,input):focus-visible{outline:3px solid #386fac;outline-offset:2px}
+.main :is(.lm-service-page,.lm-studio-page,.lm-academy-page,[data-lm-programme-gate]) :is(.panel,.lm-service-card){min-width:0;background:#fff!important;border:1px solid #e0e8f0!important;border-radius:14px!important;box-shadow:0 2px 8px #17324f08!important;padding:var(--lm-section-pad)!important}
+.main .lm-service-page .lm-service-card{padding:0!important;overflow:hidden}
+.main .lm-service-page .lm-service-card .lm-service-art{aspect-ratio:16/9!important;max-height:none!important;min-height:0!important}
+.main .lm-service-page .lm-service-card .lm-explore-card-body{padding:var(--lm-section-pad)!important;gap:8px!important}
+.main .lm-service-page .lm-service-actions{gap:4px!important;align-items:stretch}
+.main .lm-service-page .lm-service-main{text-align:center}
+.main .lm-studio-page .lm-studio-grid{gap:var(--lm-section-gap)!important}
+.main .lm-studio-page .lm-studio-card{gap:9px!important;align-items:stretch}
+.main .lm-studio-page .lm-quality-screen{width:100%;height:auto!important;min-height:0!important;max-height:190px;object-fit:contain}
+.main .lm-studio-page .lm-studio-cta{margin-top:auto;align-self:flex-start}
+.main .lm-academy-page .lm-academy-course{border-left:3px solid #2168a6!important}
+.main .lm-academy-page .lm-quality-course-visual{min-width:0}
+.main .lm-academy-page .lm-quality-course-visual img{width:100%;height:auto;object-fit:contain;max-height:260px}
+.main .lm-academy-page .lm-academy-books{gap:12px!important}
+.main .lm-academy-page .lm-academy-book{border:1px solid #e0e8f0!important;border-radius:12px!important;box-shadow:none!important;min-width:0}
+.main [data-lm-programme-gate] .lm-role-status{border-left:3px solid #2168a6!important;background:#f3f8fd!important}
+.main [data-lm-programme-gate] .lm-programme-consents{background:#f6f8fb;border-color:#dce6ef;padding:var(--lm-section-pad)}
+.main [data-lm-programme-gate] .lm-programme-consents label{font-size:.875rem!important;line-height:1.5!important;gap:9px}
+.main [data-lm-programme-gate] .lm-programme-pdf-actions{gap:8px!important}
+#lm58-root .lm-account-landing.lm-role-account>h2{font-size:clamp(1.375rem,1.15rem + 1vw,1.8rem)!important;line-height:1.2!important;letter-spacing:-.02em;font-weight:650!important}
+#lm58-root .lm-account-landing.lm-role-account :is(.lm-account-materials,.lm-account-role) .lm-role-actions button{font-size:.875rem!important;font-weight:600!important;line-height:1.35!important;overflow-wrap:anywhere;min-height:44px!important}
+@media(max-width:680px){
+ .main :is(.lm-service-page,.lm-studio-page,.lm-academy-page,[data-lm-programme-gate]){--lm-section-gap:12px;--lm-section-pad:12px}
+ .main .lm-studio-page .lm-studio-cta{align-self:stretch;text-align:center}
+ .main [data-lm-programme-gate] .grid.two{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ .main [data-lm-programme-gate] .lm-programme-pdf-actions{display:grid;grid-template-columns:minmax(0,1fr)}
+ .main [data-lm-programme-gate] .lm-programme-pdf-actions a{width:100%}
+}
+@media(max-width:380px){.main .lm-service-page .lm-service-grid,.main .lm-academy-page .lm-academy-books{grid-template-columns:minmax(0,1fr)!important}}
+
+/* Motion that is noticeable but finite, on route/card transitions only. */
+@media(prefers-reduced-motion:no-preference){
+ @keyframes lmPageEntrance{from{opacity:.75;transform:translateY(12px)}to{opacity:1;transform:none}}
+ @keyframes lmCardEntrance{from{opacity:.68;transform:translateY(8px)}to{opacity:1;transform:none}}
+ #lm58-root .lm59-content .lm-market-banner>div{animation:lmMarketReveal 650ms cubic-bezier(.2,.75,.25,1)}
+ #lm58-root .lm59-content .lm-market-banner .lm-market-hero-image{animation:lmMarketArtReveal 720ms ease-out}
+ #lm58-root #lm59-catalog-grid.lm-market-card-grid>.lm59-card{animation:lmCardEntrance 420ms cubic-bezier(.2,.75,.25,1);animation-fill-mode:backwards}
+ #lm58-root #lm59-catalog-grid.lm-market-card-grid>.lm59-card:nth-child(2){animation-delay:45ms}
+ #lm58-root #lm59-catalog-grid.lm-market-card-grid>.lm59-card:nth-child(3){animation-delay:90ms}
+ #lm58-root #lm59-catalog-grid.lm-market-card-grid>.lm59-card:nth-child(4){animation-delay:135ms}
+ #lm58-root #lm59-catalog-grid.lm-market-card-grid>.lm59-card:nth-child(5){animation-delay:180ms}
+ #lm58-root #lm59-catalog-grid.lm-market-card-grid>.lm59-card:nth-child(6){animation-delay:225ms}
+ .main :is(.lm-service-page,.lm-studio-page,.lm-academy-page,[data-lm-programme-gate]) h1{animation:lmPageEntrance 420ms ease-out}
+ #lm58-root .lm-favorite-toggle .lm-favorite-heart{transition:fill 170ms,stroke 170ms,transform 180ms}
+ #lm58-root .lm-favorite-toggle[aria-pressed="true"] .lm-favorite-heart{transform:scale(1.10)}
+ @media(hover:hover) and (pointer:fine){
+  #lm58-root #lm59-catalog-grid.lm-market-card-grid .lm59-cardlink:hover:not(:active) .lm-market-promo{transform:scale(1.045)}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #lm58-root #lm59-catalog-grid.lm-market-card-grid>.lm59-card,.main :is(.lm-service-page,.lm-studio-page,.lm-academy-page,[data-lm-programme-gate]) h1{animation:none!important;transform:none!important}
+ #lm58-root .lm-favorite-heart{transition:none!important;transform:none!important}
+}
+@media(max-width:760px){#lm58-root .lm-market-mobile-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+/* Mobile and tablet: primary Store offers the full public menu without redundant Home. */
+#lm58-root .lm-market-menu{display:none}
+@media(max-width:1050px){
+ #lm58-root .lm-market-root-head .lm-market-menu{display:block;position:relative;order:-1;flex:none;align-self:center;z-index:10}
+ #lm58-root .lm-market-menu>summary{list-style:none;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;border-radius:10px;color:#145c9c}
+ #lm58-root .lm-market-menu>summary::-webkit-details-marker{display:none}
+ #lm58-root .lm-market-menu>summary svg{width:22px;height:22px}
+ #lm58-root .lm-market-menu>summary:focus-visible,#lm58-root .lm-market-menu-items a:focus-visible{outline:3px solid #386fac;outline-offset:2px}
+ #lm58-root .lm-market-menu-items{position:absolute;top:46px;left:0;background:white;border:1px solid #e0e8f0;border-radius:12px;box-shadow:0 10px 24px #17324f28;padding:6px;width:min(245px,calc(100vw - 32px));max-height:min(65vh,420px);overflow:auto;z-index:15}
+ #lm58-root .lm-market-menu-items a{display:flex;align-items:center;min-height:44px;padding:7px 12px;color:#123b67;text-decoration:none;font-size:14px;font-weight:600;border-radius:8px}
+ #lm58-root .lm-market-menu-items a:hover{background:#f0f5fa}
+}
+@media(max-width:680px){
+ #lm58-root .lm58-head.lm-market-root-head{grid-template-columns:44px minmax(0,1fr) auto!important}
+ #lm58-root .lm58-head.lm-market-root-head .lm-market-menu{grid-column:1!important;grid-row:1!important}
+ #lm58-root .lm58-head.lm-market-root-head .lm-shop-brand{grid-column:2!important}
+ #lm58-root .lm58-head.lm-market-root-head .lm-donna-store-help{grid-column:3!important}
+}
+
+/* The store is the platform hub: actual destinations, compact image-led entry points. */
+#lm58-root .lm-market-sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 13px;min-width:0}
+#lm58-root .lm-market-sections a{display:flex;align-items:center;gap:8px;min-width:0;min-height:54px;padding:5px 9px;background:#fff;border:1px solid #e2eaf2;border-radius:12px;color:#173d65;text-decoration:none;font-size:14px;font-weight:650;line-height:1.25}
+#lm58-root .lm-market-sections a img{width:54px;height:40px;flex:none;object-fit:cover;border-radius:7px}
+#lm58-root .lm-market-sections a span{overflow-wrap:anywhere}
+#lm58-root .lm-market-sections a:hover{background:#eef6fd;border-color:#b6cee3}
+#lm58-root .lm-market-sections a:focus-visible{outline:3px solid #386fac;outline-offset:2px}
+@media(max-width:680px){
+ #lm58-root .lm-market-sections{gap:5px;margin-bottom:10px}
+ #lm58-root .lm-market-sections a{flex-direction:column;justify-content:center;gap:4px;text-align:center;padding:5px;min-height:64px;font-size:12px}
+ #lm58-root .lm-market-sections a img{width:100%;height:37px;max-width:75px;object-fit:cover}
+}
+@media(prefers-reduced-motion:no-preference){
+ #lm58-root .lm-market-sections a{transition:background-color .2s,transform .2s,border-color .2s}
+ #lm58-root .lm-market-sections a:active{transform:scale(.97)}
+}
+@media(prefers-reduced-motion:reduce){#lm58-root .lm-market-sections a{transition:none!important;transform:none!important}}
+
+/* Single Services category, with two clear real paths inside. */
+#lm58-root .lm-market-sections{grid-template-columns:repeat(2,minmax(0,1fr))}
+#lm58-root .lm-market-sections a span small{display:block;font-size:11px;font-weight:500;color:#536c84;line-height:1.3}
+.main .lm-service-page .lm-service-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.main .lm-service-page .lm-service-path{min-height:86px;min-width:0;display:flex;align-items:center;gap:12px;padding:9px;background:#fff;border:1px solid #dce8f2;border-radius:12px;color:#153e67;text-decoration:none}
+.main .lm-service-page .lm-service-path img{width:84px;max-width:30%;height:64px;flex:none;object-fit:cover;border-radius:6px}
+.main .lm-service-page .lm-service-path strong,.main .lm-service-page .lm-service-path span,.main .lm-service-page .lm-service-path small{display:block;line-height:1.35}
+.main .lm-service-page .lm-service-path strong{font-size:15px;font-weight:650}
+.main .lm-service-page .lm-service-path span{font-size:13px;font-weight:600}
+.main .lm-service-page .lm-service-path small{font-size:12px;color:#536c84}
+@media(max-width:680px){
+ #lm58-root .lm-market-sections a{min-height:58px;flex-direction:row;justify-content:flex-start;text-align:left;gap:6px}
+ #lm58-root .lm-market-sections a img{width:48px;height:40px;flex:none}
+ #lm58-root .lm-market-sections a span small{font-size:10px}
+ .main .lm-service-page .lm-service-paths{grid-template-columns:1fr}
+}
+
+/* Real product highlights, swipe or arrows; no automated endless carousel. */
+#lm58-root .lm-market-rail-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#lm58-root .lm-rail-controls{display:flex;gap:5px;flex:none}
+#lm58-root .lm-rail-controls button{display:grid!important;place-items:center;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;background:#fff!important;color:#145c9c!important;border:1px solid #d5e4f2!important;border-radius:999px!important}
+#lm58-root .lm-rail-controls button:disabled{opacity:.38;cursor:default}
+#lm58-root .lm-rail-controls button:focus-visible{outline:3px solid #386fac;outline-offset:2px}
+#lm58-root .lm-rail-controls svg{width:22px;height:22px}
+#lm58-root .lm-market-editorial-row{display:grid;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:clamp(168px,24vw,245px);gap:9px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:3px 3px 9px;scroll-padding-inline:3px}
+#lm58-root .lm-market-editorial-card{display:grid;grid-template-columns:1fr!important;grid-template-rows:auto 1fr;align-content:start;scroll-snap-align:start;gap:6px;padding:6px!important;text-align:left}
+#lm58-root .lm-market-editorial-art{width:100%;aspect-ratio:4/3;min-width:0;overflow:hidden}
+#lm58-root .lm-market-editorial-art img{width:100%;height:100%;object-fit:contain}
+@media(max-width:680px){#lm58-root .lm-market-editorial-row{grid-auto-columns:54%;gap:7px}#lm58-root .lm-market-editorial-card{min-width:0}}
+@media(prefers-reduced-motion:reduce){#lm58-root .lm-market-editorial-row{scroll-behavior:auto!important}}
+@media(min-width:365px) and (max-width:680px){
+ #lm58-root .lm59-content:has(.lm-shop-search-hero) .lm-shop-categories-grid.lm-store-five{grid-template-columns:repeat(5,minmax(65px,1fr))!important;gap:3px!important}
+ #lm58-root .lm59-content:has(.lm-shop-search-hero) .lm-shop-categories-grid.lm-store-five>button span{font-size:11px!important}
+}

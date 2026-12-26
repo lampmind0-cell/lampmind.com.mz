@@ -1,7 +1,7 @@
 import {getBook,returnHash} from './ebook-reader-catalog.mjs';
 const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),book=getBook(params.get('book'));
 const source=returnHash(book?.id,params.get('from')),destination=new URL('./'+source,location.href);
-const back=$('reader-back'),fallbackBack=$('reader-back-fallback');back.href=destination.href;fallbackBack.href=destination.href;back.setAttribute('aria-label',source==='#academia'?'Voltar à Academia':source==='#biblioteca'?'Voltar à Biblioteca':source==='#guardados'?'Voltar aos Guardados':source.startsWith('#produto-')?'Voltar ao produto':'Voltar à Loja');
+const back=$('reader-back'),fallbackBack=$('reader-back-fallback');back.href=destination.href;fallbackBack.href=destination.href;back.setAttribute('aria-label',source==='#academia'?'Voltar à Academia':source==='#biblioteca'?'Voltar à Biblioteca':source==='#guardados'?'Voltar aos favoritos':source.startsWith('#produto-')?'Voltar ao produto':'Voltar à Loja');
 function goBack(event){let ref;try{ref=new URL(document.referrer)}catch{}const expected=new URL('./',location.href);const internal=ref&&ref.origin===location.origin&&(ref.pathname===expected.pathname||ref.pathname===expected.pathname+'index.html');if(!internal||history.length<2)return;event.preventDefault();const timer=setTimeout(()=>{if(document.visibilityState==='visible')location.replace(destination.href)},1200);addEventListener('pagehide',()=>clearTimeout(timer),{once:true});history.back()}
 back.addEventListener('click',goBack);fallbackBack.addEventListener('click',goBack);
 const status=$('reader-status'),sheet=$('reader-sheet'),toolbar=$('reader-toolbar'),canvas=$('reader-canvas'),fallback=$('reader-fallback'),textPanel=$('reader-text-panel');
