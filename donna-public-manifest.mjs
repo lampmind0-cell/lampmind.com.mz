@@ -63,6 +63,16 @@ export const MANIFEST=Object.freeze({
       "route": "/#produto-calculadora-maquinas"
     },
     {
+      "id": "liga-os-pares",
+      "name": "Liga os Pares — Engenharia Eléctrica",
+      "category": "Aplicativos",
+      "description": "Jogo didáctico para associar símbolos eléctricos aos nomes dos componentes e praticar a memória visual.",
+      "priceType": "free",
+      "priceLabel": "Gratuito · 0 MZN",
+      "availability": "available",
+      "route": "/#produto-liga-os-pares"
+    },
+    {
       "id": "free-1",
       "name": "Programação Ladder — Do Zero à Automação Industrial",
       "category": "E-books",

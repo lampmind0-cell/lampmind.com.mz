@@ -22,3 +22,5 @@ imagens geradas por IA, nem substituições das capas/documentos originais.
   o produto permanece em preparação. Ver assets/highlights/CREDITS.txt.
 - Logótipo LampMind original autorizado: mesma proporção e conteúdo; máscara
   circular apenas nos cantos exteriores, integrado em área coerente de marca.
+
+- Liga os Pares — Engenharia Eléctrica: captura autêntica do jogo original LampMind, redimensionada para 960×540 WebP; não é uma interface inventada.

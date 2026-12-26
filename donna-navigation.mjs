@@ -29,6 +29,7 @@ const pages=[
 ].map(([name,route,aliases])=>({name,route,aliases:[norm(name),...aliases.split('|').map(norm)],kind:'page'}));
 // Individual aliases are deliberately explicit. Product titles themselves use exact matching.
 const aliasMap={
+ "liga-os-pares":["liga os pares","jogo liga os pares","jogo de simbolos electricos","jogo de simbolos eletricos","electrical matching game","jeu de symboles electriques","juego de simbolos electricos"],
  'free-1':['programacao ladder','ladder','clp','plc','ladder programming','programmation ladder','programacion ladder'],
  'free-2':['comandos electricos','comandos eletricos','acionamento de motores','comandos electricos motores','electrical controls','commandes electriques','comandos electricos'],
  'free-3':['vida universitaria','a vida universitaria','university life','vie universitaire','vida universitaria'],

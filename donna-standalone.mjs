@@ -48,6 +48,7 @@ function intent(q){
 }
 function findProduct(raw){
  const q=L.norm(raw), aliases={
+ "liga-os-pares":["liga os pares","jogo de simbolos electricos","jogo de simbolos eletricos"],
  'free-1':['programacao ladder','ladder','clp','plc'],'free-2':['comandos electricos','comandos eletricos'],'free-3':['vida universitaria'],'free-4':['empreendedorismo para jovens mocambicanos'],'free-5':['pequenos experimentos'],'ia-pratica':['manual pratico de ia','100 prompts'],'gestor-stock':['gestor de stock','gestor stock'],'gestor-orcamentos':['gestor de orcamentos'],'calculadora-maquinas':['calculadora de maquinas electricas','calculadora maquinas electricas']
  };
  const hits=MANIFEST.products.filter(p=>[L.norm(p.name),...(aliases[p.id]||[])].some(a=>a.length>=3&&(' '+q+' ').includes(' '+a+' ')));
