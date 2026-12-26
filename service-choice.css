@@ -1,0 +1,72 @@
+/* LampMind: first-step choice, before service navigation. */
+.lm-service-choice-dialog{border:1px solid #dce8f3!important;border-radius:20px!important;padding:18px!important;width:min(920px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 28px);box-sizing:border-box;overflow-y:auto;color:#153c63!important;background:#f7faff!important;box-shadow:0 26px 100px #09264155;overscroll-behavior:contain;animation:lm-choice-arrive .3s ease-out both;}
+.lm-service-choice-dialog::backdrop{background:#071b36a6;backdrop-filter:blur(4px)}
+@keyframes lm-choice-arrive{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.lm-service-choice-dialog .lm-choice-dialog-header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:4px 2px 14px;background:transparent;border:0;color:#153c63;}
+.lm-service-choice-dialog .lm-choice-dialog-intro{min-width:0;flex:1}
+.lm-service-choice-dialog h2{font-size:clamp(22px,3vw,30px)!important;font-weight:700!important;line-height:1.16;color:#102e51!important;letter-spacing:-.03em;margin:0 0 6px!important;}
+.lm-service-choice-dialog .lm-choice-dialog-intro p{font-size:14px!important;color:#526e88!important;line-height:1.45;margin:0}
+.lm-service-choice-dialog .lm-choice-dialog-close{width:40px;height:40px;min-height:40px;flex:none;font-size:26px!important;line-height:1!important;background:#e9f1fa!important;color:#153c63!important;border:0!important;border-radius:100px!important;padding:0!important;}
+.lm-service-choice-dialog .lm-choice-dialog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.lm-service-choice-dialog .lm-choice-option{min-width:0;display:flex;flex-direction:column;color:#153c63!important;text-decoration:none!important;background:#fff!important;border:1px solid #d5e4f2;border-radius:15px;overflow:hidden;box-shadow:0 4px 17px #102f5010;transition:box-shadow .2s,border-color .2s,transform .2s;}
+.lm-service-choice-dialog .lm-choice-option:hover{border-color:#7eacd6;box-shadow:0 7px 24px #12365724;transform:translateY(-2px)}
+.lm-service-choice-dialog .lm-choice-option:focus-visible,.lm-service-choice-dialog .lm-choice-dialog-close:focus-visible{outline:3px solid #367ab6;outline-offset:3px}
+.lm-service-choice-dialog .lm-choice-option-visual{position:relative;isolation:isolate;height:170px;background:#dce9f3;overflow:hidden}
+.lm-service-choice-dialog .lm-choice-frame{position:absolute;inset:0;height:100%!important;width:100%!important;max-width:none!important;object-fit:cover;object-position:center;opacity:0;transform:scale(1.01);animation:lm-choice-frames 12s linear 2 both}
+.lm-service-choice-dialog .lm-choice-frame-0{opacity:1;animation-delay:0s;animation-name:lm-choice-first}
+.lm-service-choice-dialog .lm-choice-frame-1{animation-delay:0s;animation-name:lm-choice-second}
+.lm-service-choice-dialog .lm-choice-frame-2{animation-delay:0s;animation-name:lm-choice-third}
+@keyframes lm-choice-first{0%,26%{opacity:1;transform:scale(1.02)}33%,90%{opacity:0;transform:scale(1.07)}100%{opacity:1;transform:scale(1.02)}}
+@keyframes lm-choice-second{0%,26%{opacity:0;transform:scale(1.02)}33%,59%{opacity:1;transform:scale(1.05)}66%,100%{opacity:0;transform:scale(1.08)}}
+@keyframes lm-choice-third{0%,59%{opacity:0;transform:scale(1.02)}66%,90%{opacity:1;transform:scale(1.05)}100%{opacity:0;transform:scale(1.08)}}
+.lm-service-choice-dialog .lm-choice-option-pill{position:absolute;left:11px;top:10px;z-index:3;border-radius:30px;background:#fffc;color:#153c63;border:1px solid #dce7f1;font-size:12px;font-weight:650;padding:6px 10px;box-shadow:0 4px 12px #102a4a19}
+.lm-service-choice-dialog .lm-choice-option-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.lm-service-choice-dialog h3{font-size:21px!important;line-height:1.25;font-weight:680!important;color:#0f3458!important;margin:0!important;letter-spacing:-.025em}
+.lm-service-choice-dialog .lm-choice-description{font-size:14px!important;line-height:1.45;color:#41617d!important;margin:0;flex:1}
+.lm-service-choice-dialog .lm-choice-option-flow{margin:2px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;list-style:none}
+.lm-service-choice-dialog .lm-choice-option-flow li{min-width:0;display:flex;flex-direction:column;gap:3px;font-size:11px;line-height:1.3;align-items:flex-start;background:#eef5fc;border-radius:7px;color:#28587e;padding:6px 5px;overflow-wrap:anywhere}
+.lm-service-choice-dialog .lm-choice-num{display:grid;place-items:center;width:19px;height:19px;border-radius:100%;color:white;background:#276ca8;font-weight:650;font-size:11px;}
+.lm-service-choice-dialog .lm-choice-option-note{font-size:12px!important;line-height:1.35;color:#56718c!important;margin:2px 0 0;}
+.lm-service-choice-dialog .lm-choice-option-cta{display:flex;align-items:center;justify-content:space-between;gap:8px;color:white;background:#145c9c;border:1px solid #145c9c;padding:10px 12px;border-radius:9px;min-height:44px;line-height:1.3;font-size:14px!important;font-weight:650}
+.lm-service-choice-dialog .lm-choice-option-cta span{font-size:21px;flex:none}
+.lm-service-choice-dialog .lm-choice-custom .lm-choice-option-cta{background:#fff;color:#145c9c;}
+#lm58-root .lm-market-sections .lm-area-visual{position:relative;flex:none;display:block;width:54px;height:40px;border-radius:7px;overflow:hidden;background:#e4eff8}
+#lm58-root .lm-market-sections .lm-area-visual img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;border-radius:0}
+#lm58-root .lm-market-sections .lm-area-alternate{opacity:0;animation:lm-area-fade 4.8s ease-in-out 1 both}
+@keyframes lm-area-fade{0%,25%,100%{opacity:0;transform:scale(1)}40%,70%{opacity:1;transform:scale(1.05)}}
+@media(max-width:680px){
+ .lm-service-choice-dialog{width:calc(100% - 18px);max-height:calc(100dvh - 18px);padding:11px!important;border-radius:15px!important}
+ .lm-service-choice-dialog .lm-choice-dialog-header{padding:4px 1px 10px}
+ .lm-service-choice-dialog .lm-choice-dialog-grid{grid-template-columns:1fr;gap:9px}
+ .lm-service-choice-dialog .lm-choice-option-visual{height:86px}
+ .lm-service-choice-dialog .lm-choice-option-pill{left:8px;top:7px;padding:4px 7px;font-size:11px}
+ .lm-service-choice-dialog .lm-choice-option-body{padding:10px;gap:6px}
+ .lm-service-choice-dialog h3{font-size:18px!important}
+ .lm-service-choice-dialog .lm-choice-description{font-size:13px!important;line-height:1.35}
+ .lm-service-choice-dialog .lm-choice-option-flow li{flex-direction:row;align-items:center;padding:4px 3px;gap:3px;font-size:10px}
+ .lm-service-choice-dialog .lm-choice-option-note{font-size:11px!important}
+ .lm-service-choice-dialog .lm-choice-option-cta{padding:8px 10px}
+ #lm58-root .lm-market-sections .lm-area-visual{width:60px;height:35px;max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){.lm-service-choice-dialog,.lm-service-choice-dialog .lm-choice-frame,#lm58-root .lm-market-sections .lm-area-alternate{animation:none!important;transition:none!important;transform:none!important}.lm-service-choice-dialog .lm-choice-frame-0{opacity:1}.lm-service-choice-dialog .lm-choice-frame-1,.lm-service-choice-dialog .lm-choice-frame-2,#lm58-root .lm-market-sections .lm-area-alternate{opacity:0}.lm-service-choice-dialog .lm-choice-option{transition:none!important;transform:none!important}}
+
+.lm-service-choice-dialog .lm-choice-dialog-actions{display:flex;gap:5px;flex:none;align-items:flex-start}.lm-service-choice-dialog .lm-choice-dialog-motion{width:40px;height:40px;min-height:40px;flex:none;font-size:19px!important;line-height:1;background:#e9f1fa!important;color:#153c63!important;border:0!important;border-radius:100px!important;padding:0!important}.lm-service-choice-dialog .lm-choice-dialog-motion[hidden]{display:none!important}.lm-service-choice-dialog .lm-choice-dialog-motion:focus-visible{outline:3px solid #367ab6;outline-offset:3px}.lm-service-choice-dialog.lm-choice-motion-paused .lm-choice-frame{animation-play-state:paused!important}
+@media(max-width:680px){.lm-service-choice-dialog .lm-choice-dialog-motion,.lm-service-choice-dialog .lm-choice-dialog-close{width:34px!important;height:34px!important;min-height:34px!important}.lm-service-choice-dialog .lm-choice-dialog-actions{gap:3px}}
+/* Aires: keep the desktop's two-card comparison on mobile, rather than a different layout. */
+@media(max-width:680px){
+ .lm-service-choice-dialog{width:calc(100% - 12px);padding:9px!important;max-height:calc(100dvh - 12px)}
+ .lm-service-choice-dialog .lm-choice-dialog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-items:stretch}
+ .lm-service-choice-dialog .lm-choice-option{border-radius:11px;min-width:0}
+ .lm-service-choice-dialog .lm-choice-option-visual{height:clamp(78px,23vw,125px)}
+ .lm-service-choice-dialog .lm-choice-option-pill{max-width:calc(100% - 10px);left:5px;top:5px;padding:3px 5px;font-size:9px;line-height:1.2;overflow-wrap:anywhere}
+ .lm-service-choice-dialog .lm-choice-option-body{padding:8px;gap:6px}
+ .lm-service-choice-dialog h3{font-size:clamp(14px,4vw,17px)!important;line-height:1.23;overflow-wrap:normal}
+ .lm-service-choice-dialog .lm-choice-description{font-size:12px!important;line-height:1.38;overflow-wrap:anywhere}
+ .lm-service-choice-dialog .lm-choice-option-flow{gap:3px;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .lm-service-choice-dialog .lm-choice-option-flow li{flex-direction:column;align-items:flex-start;gap:3px;font-size:10px;line-height:1.2;padding:4px 3px;overflow-wrap:anywhere}
+ .lm-service-choice-dialog .lm-choice-num{height:16px;width:16px;font-size:10px}
+ .lm-service-choice-dialog .lm-choice-option-note{font-size:11px!important;line-height:1.35}
+ .lm-service-choice-dialog .lm-choice-option-cta{padding:7px 6px;min-height:44px;line-height:1.3;font-size:12px!important;gap:3px;overflow-wrap:anywhere}
+ .lm-service-choice-dialog .lm-choice-option-cta span{font-size:16px}
+}
+@media(max-width:359px){.lm-service-choice-dialog .lm-choice-option-flow{grid-template-columns:1fr}.lm-service-choice-dialog .lm-choice-option-flow li{flex-direction:row;align-items:center;font-size:10px;gap:4px}.lm-service-choice-dialog .lm-choice-option-body{padding:7px}.lm-service-choice-dialog .lm-choice-description{font-size:11.5px!important}}
