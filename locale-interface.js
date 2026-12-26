@@ -12,6 +12,7 @@ const rows=[
 ['Solicita uma proposta personalizada.','Request a tailored quote.','Demande un devis personnalisé.','Solicita una propuesta personalizada.'],
 ['AI Studio e projectos','AI Studio and projects','AI Studio et projets','AI Studio y proyectos'],
 ['Cursos e formação','Courses and training','Cours et formation','Cursos y formación'],
+['Editor de código','Code editor','Éditeur de code','Editor de código'],
 ['Cria por conta própria com as ferramentas LampMind ou solicita um projecto personalizado.','Create on your own with LampMind tools or request a tailored project.','Crée toi-même avec les outils LampMind ou demande un projet personnalisé.','Crea por tu cuenta con las herramientas LampMind o solicita un proyecto personalizado.'],
 ['Cria por conta própria','Create on your own','Crée toi-même','Crea por tu cuenta'],
 ['Websites, chatbots e documentos.','Websites, chatbots and documents.','Sites web, chatbots et documents.','Sitios web, chatbots y documentos.'],
