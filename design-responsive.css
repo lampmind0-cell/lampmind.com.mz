@@ -699,3 +699,28 @@ body.lm-design-workbench :is(header button,header nav a,.panel>button,.panel>lab
  #lm58-root .lm58-head .lm-nav-back{grid-column:1;grid-row:2;justify-self:start;width:100%}
  #lm58-root .lm58-head .lm-donna-store-help{grid-column:2;grid-row:2;justify-self:end;width:100%}
 }
+
+/* Focused visual regression repair: public Home and catalogue only. */
+@media(min-width:681px){
+ .main #explorar-solucoes>.lm-explore-heading{display:grid!important;grid-template-columns:minmax(0,1fr);justify-items:start;align-items:start;gap:8px!important}
+ .main #explorar-solucoes>.lm-explore-heading>.lm-explore-jump{justify-self:start;min-height:44px;display:inline-flex;align-items:center;gap:6px;white-space:normal}
+}
+/* Actual portrait assets only: the five free-library covers are landscape. */
+#lm58-root .lm59-product>.lm59-cover:is(.lm-portrait-cover,:has(.lm-book-image[src$="/modo-foco.webp"])){width:min(100%,21rem)!important;aspect-ratio:2/3!important;height:auto!important;min-height:0!important;max-height:none!important;justify-self:center;align-self:start;overflow:hidden}
+#lm58-root .lm59-product>.lm59-cover:is(.lm-portrait-cover,:has(.lm-book-image[src$="/modo-foco.webp"])) .lm-book-image{display:block;object-fit:contain;object-position:center;padding:6px!important}
+@media(max-width:800px){
+ #lm58-root .lm59-product>.lm59-cover:is(.lm-portrait-cover,:has(.lm-book-image[src$="/modo-foco.webp"])){width:min(100%,13rem)!important}
+}
+/* Restore two-up on ordinary phones without truncation; extreme widths retain one column. */
+@media(min-width:350px) and (max-width:420px){
+ #lm58-root #lm59-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;align-items:stretch}
+ #lm58-root #lm59-catalog-grid>.lm59-card:only-child{grid-column:1/-1;justify-self:center}
+ #lm58-root #lm59-catalog-grid>.lm59-card{min-width:0;max-width:100%}
+ #lm58-root #lm59-catalog-grid>.lm59-card .lm58-cardbody{min-width:0;padding:8px!important;gap:4px!important}
+ #lm58-root #lm59-catalog-grid>.lm59-card .lm58-cardbody h3{font-size:.9375rem!important;line-height:1.36!important;overflow-wrap:anywhere;white-space:normal;display:block;-webkit-line-clamp:unset;max-height:none}
+ #lm58-root #lm59-catalog-grid>.lm59-card .lm59-teaser{font-size:.8125rem!important;line-height:1.42!important;overflow-wrap:anywhere;white-space:normal;display:block;-webkit-line-clamp:unset;max-height:none}
+ #lm58-root #lm59-catalog-grid>.lm59-card .lm-product-meta{font-size:.8125rem!important;line-height:1.35;overflow-wrap:anywhere;white-space:normal}
+ #lm58-root #lm59-catalog-grid>.lm59-card .lm59-price{font-size:.9375rem!important;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+ #lm58-root #lm59-catalog-grid>.lm59-card .lm59-more{font-size:.8125rem!important;line-height:1.35;min-height:44px;display:flex;align-items:center;overflow-wrap:anywhere}
+ #lm58-root #lm59-catalog-grid>.lm59-card .lm-card-badge{white-space:normal;max-width:calc(100% - 8px)}
+}
