@@ -66,9 +66,18 @@ $('undo').addEventListener('click',()=>{if(!past.length)return;future.push(proje
 $('redo').addEventListener('click',()=>{if(!future.length)return;past.push(project);project=future.pop();syncForm();render();persist();report('Alteração refeita.')});
 for(const b of document.querySelectorAll('[data-width]'))b.addEventListener('click',()=>$('website-preview').style.width=b.dataset.width);
 function download(content,type,name){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-$('website-export').addEventListener('click',guard(()=>download(visualHTML(project),'text/html;charset=utf-8','lampmind-website.html')));
+// Derive filenames only from the public project name; never from its content or local files.
+function exportFileStem(name){
+ const fallback='lampmind-website';
+ if(typeof name!=='string')return fallback;
+ const normalized=name.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+ if(/[\\/@]/.test(normalized)||/^[a-z]:/.test(normalized))return fallback;
+ const stem=normalized.replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,64).replace(/-+$/,'');
+ return !stem||/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$/.test(stem)?fallback:stem;
+}
+$('website-export').addEventListener('click',guard(()=>download(visualHTML(project),'text/html;charset=utf-8',exportFileStem(project.brand)+'.html')));
 const current=()=>project||makeProject(data());
 $('draft-save').addEventListener('click',guard(()=>{if(read(savedKey)&&!confirm('Substituir a cópia guardada neste navegador?'))return;localStorage.setItem(savedKey,encodeVisual(current()));refreshSaved();draftReport('Cópia do projecto guardada.')}));$('draft-load').addEventListener('click',guard(()=>{const raw=read(savedKey)||read(v3SavedKey)||read(oldSavedKey)||read(oldKey);if(raw&&confirm('Substituir o projecto actual pela cópia guardada?'))load(decodeVisual(raw))}));
-$('draft-delete').addEventListener('click',guard(()=>{if(confirm('Eliminar a cópia guardada? O projecto actual e a recuperação automática ficam intactos.')){localStorage.removeItem(savedKey);refreshSaved();draftReport('Cópia actual guardada eliminada. As cópias anteriores foram preservadas.')}}));$('draft-export').addEventListener('click',guard(()=>download(encodeVisual(current()),'application/json;charset=utf-8','lampmind-website-projecto.json')));
+$('draft-delete').addEventListener('click',guard(()=>{if(confirm('Eliminar a cópia guardada? O projecto actual e a recuperação automática ficam intactos.')){localStorage.removeItem(savedKey);refreshSaved();draftReport('Cópia actual guardada eliminada. As cópias anteriores foram preservadas.')}}));$('draft-export').addEventListener('click',guard(()=>{const q=current();download(encodeVisual(q),'application/json;charset=utf-8',exportFileStem(q.brand)+'-projecto.json')}));
 $('draft-import').addEventListener('change',guard(async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>1800000)throw Error('Ficheiro demasiado grande.');const q=decodeVisual(await f.text());if(confirm('Substituir o projecto actual pelo ficheiro importado?')){load(q);$('studio-editor').scrollIntoView({block:'start'})}}));
 refreshSaved();const raw=read(autoKey)||read(v3AutoKey)||read(oldAutoKey);if(raw)try{load(decodeVisual(raw));report('Projecto recuperado automaticamente.')}catch{report('Não foi possível recuperar o projecto automático. Podes importar a cópia JSON.')}
