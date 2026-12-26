@@ -135,6 +135,19 @@ export function report(e){
  const lines=a=>a.map(x=>"- "+x.name+": "+x.value).join("\n");
  return ["LAMPMIND | RESUMO DO PLANO", e.context,"Estimativa sem compromisso. Não é encomenda, proposta vinculativa ou factura.","","INVESTIMENTO INICIAL: "+e.initialTotal,e.initialNote,lines(e.initial),"","MENSAL: "+e.monthlyTotal,e.monthlyNote,"ANUAL: "+e.annualTotal,e.annualNote,lines(e.recurring),"","LIMITES E UTILIZAÇÕES",textList(e.usage),"","OPÇÕES E CONDIÇÕES",e.hasWeb?"Website: "+(e.state.webStatus==="new"?"Novo":"Existente"):"Website: não seleccionado",e.hasDomain?"Domínio: "+domainLabels[e.state.domain]:"",e.hasChat?"Chatbot: "+levelLabels[e.state.chatLevel]:"",e.hasChat?"Canais: "+(e.state.channels.map(c=>channelLabels[c]).join(", ")||"Por definir"):"","Alojamento: "+hostingLabels[e.state.hosting],textList(e.flags),"","POR CONFIRMAR NO ORÇAMENTO",textList(e.pending),"",e.billing,e.fundsGate,"Não há renovação automática sem autorização. Nenhuma conta, domínio ou integração foi criada. Nenhuma informação foi enviada à LampMind."].join("\n");
 }
+function renderPrint(e){
+ const root=document.getElementById("lm-print-report");if(!root)return;
+ const make=(tag,content,className)=>{const x=document.createElement(tag);if(className)x.className=className;if(content!==undefined)x.textContent=content;return x};
+ const h=make("header",undefined,"lm-print-header"),logo=make("img");logo.src="./apps/gestor-stock/logo.png";logo.alt="LampMind";h.append(logo,make("div","LAMPMIND · SERVIÇOS DIGITAIS","lm-print-brand"));
+ const heading=make("h1","Estimativa de serviços"),ctx=make("p",e.context,"lm-print-context"),disclaimer=make("p","Estimativa sem compromisso. Valores de referência em MZN. Não é encomenda, proposta vinculativa ou factura.","lm-print-disclaimer");
+ const totals=make("div",undefined,"lm-print-totals");
+ for(const [label,value,note] of [["Investimento inicial",e.initialTotal,e.initialNote],["Mensal",e.monthlyTotal,e.monthlyNote],["Anual",e.annualTotal,e.annualNote]]){const box=make("div",undefined,"lm-print-total");box.append(make("small",label),make("strong",value),make("p",note));totals.append(box)}
+ function section(title,children){const sec=make("section",undefined,"lm-print-section");sec.append(make("h2",title),...children);return sec}
+ function lines(items){const dl=make("dl",undefined,"lm-print-lines");for(const x of items){const row=make("div");row.append(make("dt",x.name),make("dd",x.value));dl.append(row)}return dl}
+ function list(items){const ul=make("ul");for(const x of items)if(x)ul.append(make("li",x));return ul}
+ const selections=[e.hasWeb?"Website: "+(e.state.webStatus==="new"?"Novo":"Existente"):null,e.hasDomain?"Domínio: "+domainLabels[e.state.domain]:null,e.hasChat?"Chatbot: "+levelLabels[e.state.chatLevel]:null,e.hasChat?"Canais: "+(e.state.channels.map(c=>channelLabels[c]).join(", ")||"Por definir"):null,"Alojamento: "+hostingLabels[e.state.hosting]];
+ root.replaceChildren(h,heading,ctx,disclaimer,totals,section("Investimento inicial",[lines(e.initial)]),section("Despesas recorrentes",[lines(e.recurring)]),section("Opções seleccionadas",[list(selections)]),section("Limites e utilizações",[list(e.usage)]),section("Por confirmar no orçamento",[list([...e.flags,...e.pending])]),section("Condições",[make("p",e.billing),make("p",e.fundsGate),make("p","Nenhuma conta, pagamento ou integração foi activada. Nenhuma informação foi enviada à LampMind.")]));
+}
 function mount(){
  const $=id=>document.getElementById(id), f=$("planner"),scope=$("web-scope");
  const entries=name=>Array.from(f.querySelectorAll('input[name="'+name+'"]:checked'),x=>x.value);
@@ -161,6 +174,7 @@ function mount(){
  let latest;
  function render(){
   latest=estimate(read());
+  renderPrint(latest);
    $("country-panel").hidden=latest.state.market!=="international";$("website-panel").hidden=!latest.hasWeb;$("chatbot-panel").hidden=!latest.hasChat;$("domain-panel").hidden=!latest.hasDomain;$("hosting-cycle-panel").hidden=latest.state.hosting!=="managed";$("free-limits").hidden=latest.state.hosting!=="free";txt("chatbot-step",latest.hasWeb?"03":"02");txt("hosting-step",latest.hasWeb&&latest.hasChat?"04":"03");txt("activation-step",latest.hasWeb&&latest.hasChat?"05":"04");
   txt("summary-context",latest.context);txt("initial-total",latest.initialTotal);txt("initial-note",latest.initialNote);window.dispatchEvent(new CustomEvent("lampmind:currency-change"));
   txt("monthly-total",latest.monthlyTotal);txt("annual-total",latest.annualTotal);
@@ -178,6 +192,7 @@ function mount(){
  $("download").addEventListener("click",()=>{
   const object=URL.createObjectURL(new Blob([report(latest)],{type:"text/plain;charset=utf-8"})),a=document.createElement("a");a.href=object;a.download="LampMind_Plano_Servicos.txt";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(object),1000);txt("download-status","Resumo preparado para descarregar. Nenhuma informação foi enviada à LampMind.");
  });
+ $("print-plan").addEventListener("click",()=>{renderPrint(latest);window.print()});
  scopes(true);render();
 }
 if(typeof document!=="undefined"&&document.getElementById("planner"))mount();
