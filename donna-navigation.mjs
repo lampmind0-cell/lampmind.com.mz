@@ -26,7 +26,7 @@ const pages=[
  ['Calculadora de Máquinas Eléctricas','/apps/calculadora-maquinas/index.html','calculadora de maquinas electricas calculadora de maquinas eletricas calculadora maquinas electrical machines calculator calculatrice machines electriques calculadora maquinas electricas'],
  ['Configurador de serviços digitais','/servicos-digitais.html?servico=both','configurador de servicos digitais configurador de servicos service configurator configurateur de services configurador de servicios'],
  ['Planear website','/servicos-digitais.html?servico=website','planear website planear site website planning planifier un site web planificar sitio web'],
- ['Simular orçamento de chatbot','/servicos-digitais.html?servico=chatbot','planear chatbot chatbot planning planifier chatbot planificar chatbot'],
+ ['Estimar orçamento de chatbot','/servicos-digitais.html?servico=chatbot','planear chatbot chatbot planning planifier chatbot planificar chatbot'],
  ['Política de privacidade','/privacidade.html','politica de privacidade privacidade privacy policy politique de confidentialite politica de privacidad'],
  ['Termos de utilização','/termos.html','termos de utilizacao termos terms of use conditions d utilisation terminos de uso'],
 ].map(([name,route,aliases])=>({name,route,aliases:[norm(name),...aliases.split('|').map(norm)],kind:'page'}));

@@ -10,7 +10,7 @@ const channelLabels=Object.freeze({website:"Website",link:"Link dedicado",qr:"C�
 const extraLabels=Object.freeze({content:"Textos e conteúdos",design:"Design personalizado",seo:"SEO adicional",integrations:"Integrações avançadas"});
 const domainLabels=Object.freeze({undecided:"A decidir",owned:"Domínio próprio existente",lampmind:"Endereço LampMind (publicação futura)",custom:"Domínio personalizado gerido pela LampMind"});
 const countryLabels=Object.freeze({other:"Outro país / a confirmar",angola:"Angola",portugal:"Portugal",brasil:"Brasil","south-africa":"África do Sul","cabo-verde":"Cabo Verde",uk:"Reino Unido",usa:"Estados Unidos"});
-const hostingLabels=Object.freeze({undecided:"A decidir",owned:"Alojamento existente do cliente",free:"Publicação estática gratuita na LampMind (futura)",managed:"Alojamento independente gerido (pago)",local:"Protótipo local sem publicação"});
+const hostingLabels=Object.freeze({undecided:"A decidir",owned:"Alojamento existente do cliente",free:"Publicação estática gratuita na LampMind (futura)",managed:"Alojamento independente gerido (pago)",local:"Protótipo sem publicação"});
 const label=(obj,value,fallback)=>Object.prototype.hasOwnProperty.call(obj,value)?value:fallback;
 const money=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" MZN";
 const quoted="A cotar";
@@ -77,8 +77,8 @@ export function estimate(input={}) {
   for(const c of s.channels){
    if(c==="website")continue;
    if(c==="link"||c==="qr"){
-    addExtra(channelLabels[c]+" · protótipo",channelLabels[c]+": validação da publicação real do endereço e âmbito adicional.");
-    flags.push(channelLabels[c]+" é uma opção de protótipo; não é criado um endereço ou QR público neste configurador.");
+    addExtra(channelLabels[c]+" · a definir",channelLabels[c]+": validação da publicação real do endereço e âmbito adicional.");
+    flags.push(channelLabels[c]+" fica por definir; a estimativa não cria um endereço ou código QR público.");
    }else{
     addExtra(channelLabels[c]+" · integração futura",channelLabels[c]+": integração oficial e autorizações, permissões, fornecedor, implementação e custos a confirmar.");
     monthlyQuote=true;recurring.push(item(channelLabels[c]+" · eventuais taxas",quoted+" (utilização / mensal)"));
@@ -105,9 +105,9 @@ export function estimate(input={}) {
   if(s.hostingCycle==="annual")annualQuote=true;else monthlyQuote=true;
   usage.push("Capacidade de alojamento, limites de tráfego e armazenamento, periodicidade e termos do fornecedor autorizado: a definir na proposta.");
  }else if(s.hosting==="local"){
-  recurring.push(item("Alojamento","Sem publicação (protótipo local)"));
-  usage.push("Protótipo local: não inclui publicação online, domínio activo ou serviço de alojamento.");
-  if((hasDomain&&s.domain!=="undecided")||(hasChat&&s.channels.length)){flags.push("Escolheste um protótipo local: qualquer endereço, instalação no website ou canal público só poderá existir após acordo de publicação.");pending.push("Resolver a opção de publicação antes de activar domínio ou qualquer canal público.");}
+  recurring.push(item("Alojamento","Sem publicação (protótipo)"));
+  usage.push("Protótipo sem publicação: não inclui publicação online, domínio activo ou serviço de alojamento.");
+  if((hasDomain&&s.domain!=="undecided")||(hasChat&&s.channels.length)){flags.push("Escolheste um protótipo sem publicação: qualquer endereço, instalação no website ou canal público só poderá existir após acordo de publicação.");pending.push("Resolver a opção de publicação antes de activar domínio ou qualquer canal público.");}
  }else{
   recurring.push(item("Alojamento","A definir (mensal ou anual, se aplicável)"));monthlyQuote=true;usage.push("A capacidade, elegibilidade e periodicidade do alojamento serão definidas na proposta.");
  }
@@ -133,7 +133,7 @@ export function estimate(input={}) {
 }
 export function report(e){
  const lines=a=>a.map(x=>"- "+x.name+": "+x.value).join("\n");
- return ["LAMPMIND | RESUMO DO PLANO", e.context,"Planeamento local, sem compromisso. Não é encomenda, proposta vinculativa ou factura.","","INVESTIMENTO INICIAL: "+e.initialTotal,e.initialNote,lines(e.initial),"","MENSAL: "+e.monthlyTotal,e.monthlyNote,"ANUAL: "+e.annualTotal,e.annualNote,lines(e.recurring),"","LIMITES E UTILIZAÇÕES",textList(e.usage),"","OPÇÕES E CONDIÇÕES",e.hasWeb?"Website: "+(e.state.webStatus==="new"?"Novo":"Existente"):"Website: não seleccionado",e.hasDomain?"Domínio: "+domainLabels[e.state.domain]:"",e.hasChat?"Chatbot: "+levelLabels[e.state.chatLevel]:"",e.hasChat?"Canais: "+(e.state.channels.map(c=>channelLabels[c]).join(", ")||"Por definir"):"","Alojamento: "+hostingLabels[e.state.hosting],textList(e.flags),"","POR CONFIRMAR NO ORÇAMENTO",textList(e.pending),"",e.billing,e.fundsGate,"Não há renovação automática sem autorização. Nenhuma conta, domínio ou integração foi criada. Nenhuma informação foi enviada à LampMind."].join("\n");
+ return ["LAMPMIND | RESUMO DO PLANO", e.context,"Estimativa sem compromisso. Não é encomenda, proposta vinculativa ou factura.","","INVESTIMENTO INICIAL: "+e.initialTotal,e.initialNote,lines(e.initial),"","MENSAL: "+e.monthlyTotal,e.monthlyNote,"ANUAL: "+e.annualTotal,e.annualNote,lines(e.recurring),"","LIMITES E UTILIZAÇÕES",textList(e.usage),"","OPÇÕES E CONDIÇÕES",e.hasWeb?"Website: "+(e.state.webStatus==="new"?"Novo":"Existente"):"Website: não seleccionado",e.hasDomain?"Domínio: "+domainLabels[e.state.domain]:"",e.hasChat?"Chatbot: "+levelLabels[e.state.chatLevel]:"",e.hasChat?"Canais: "+(e.state.channels.map(c=>channelLabels[c]).join(", ")||"Por definir"):"","Alojamento: "+hostingLabels[e.state.hosting],textList(e.flags),"","POR CONFIRMAR NO ORÇAMENTO",textList(e.pending),"",e.billing,e.fundsGate,"Não há renovação automática sem autorização. Nenhuma conta, domínio ou integração foi criada. Nenhuma informação foi enviada à LampMind."].join("\n");
 }
 function mount(){
  const $=id=>document.getElementById(id), f=$("planner"),scope=$("web-scope");
