@@ -1,6 +1,6 @@
 export const MANIFEST=Object.freeze({
-  "sourceCommit": "9896726e19e96ba9e3c9f61a988e5d12a4df8a89",
-  "sourceIndexBlob": "653e3851f237f745753224800435c0687b968502",
+  "sourceCommit": "65ec13ca092e433c223370c85c2c71b1739ad5fc",
+  "sourceIndexBlob": "739199aa4250a93ce16b6717cab3adbf54d61466",
   "products": [
     {
       "id": "sim-eletrico",
@@ -18,9 +18,19 @@ export const MANIFEST=Object.freeze({
       "category": "E-books",
       "description": "Aprende a utilizar a inteligência artificial em tarefas de estudo e trabalho, com 100 prompts organizados e fluxos práticos.",
       "priceType": "paid",
-      "priceLabel": "Pagamento indisponível · preço por confirmar",
-      "availability": "pending",
+      "priceLabel": "40 MT · Em breve",
+      "availability": "coming-soon",
       "route": "/#produto-ia-pratica"
+    },
+    {
+      "id": "modo-foco",
+      "name": "Modo Foco — O Protocolo de 14 Dias",
+      "category": "E-books",
+      "description": "Guia prático de organização pessoal: prepara o teu ambiente, organiza prioridades e experimenta um protocolo de foco de 14 dias.",
+      "priceType": "paid",
+      "priceLabel": "15 MT · Em breve",
+      "availability": "coming-soon",
+      "route": "/#produto-modo-foco"
     },
     {
       "id": "curso-maquinas-electricas",

@@ -4,6 +4,17 @@
 'use strict';
 const L=window.lmLocale;if(!L)return;
 const rows=[
+["40 MT · Em breve", "40 MT · Coming soon", "40 MT · Bientôt", "40 MT · Próximamente"],
+["15 MT · Em breve", "15 MT · Coming soon", "15 MT · Bientôt", "15 MT · Próximamente"],
+["E-book em PDF · 52 páginas · 100 prompts", "PDF e-book · 52 pages · 100 prompts", "Livre numérique PDF · 52 pages · 100 prompts", "Libro electrónico PDF · 52 páginas · 100 prompts"],
+["PDF · 52 páginas · 100 prompts", "PDF · 52 pages · 100 prompts", "PDF · 52 pages · 100 prompts", "PDF · 52 páginas · 100 prompts"],
+["PDF · 14 páginas", "PDF · 14 pages", "PDF · 14 pages", "PDF · 14 páginas"],
+["E-book em PDF · 14 páginas", "PDF e-book · 14 pages", "Livre numérique PDF · 14 pages", "Libro electrónico PDF · 14 páginas"],
+["Produtividade", "Productivity", "Productivité", "Productividad"],
+["Organiza as tarefas e experimenta uma rotina de foco.", "Organise tasks and try a focus routine.", "Organise tes tâches et essaie une routine de concentration.", "Organiza tus tareas y prueba una rutina de concentración."],
+["Guia prático de organização pessoal: prepara o teu ambiente, organiza prioridades e experimenta um protocolo de foco de 14 dias.", "Practical personal organisation guide: prepare your environment, organise priorities and try a 14-day focus routine.", "Guide pratique d’organisation personnelle : prépare ton environnement, organise tes priorités et essaie un programme de concentration de 14 jours.", "Guía práctica de organización personal: prepara tu entorno, organiza prioridades y prueba un protocolo de enfoque de 14 días."],
+["Protocolo de foco de 14 dias", "14-day focus routine", "Programme de concentration de 14 jours", "Protocolo de enfoque de 14 días"],
+["Ficha semanal e listas de verificação", "Weekly worksheet and checklists", "Fiche hebdomadaire et listes de contrôle", "Ficha semanal y listas de verificación"],
 ["Cria, aprende e descarrega.","Create, learn and download.","Crée, apprends et télécharge.","Crea, aprende y descarga."],
 ["Cria websites, aprende engenharia e descarrega aplicativos e e-books gratuitos.","Create websites, learn engineering and download free apps and e-books.","Crée des sites web, apprends l’ingénierie et télécharge des applications et livres numériques gratuits.","Crea sitios web, aprende ingeniería y descarga aplicaciones y libros digitales gratuitos."],
 ["Websites, engenharia e recursos gratuitos.","Websites, engineering and free resources.","Sites web, ingénierie et ressources gratuites.","Sitios web, ingeniería y recursos gratuitos."],
