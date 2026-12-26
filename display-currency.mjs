@@ -33,7 +33,7 @@ export function multiplePriceLabels(native,c,s,t=now(),locale='pt-PT'){
  });
  return {text,usedRate};
 }
-function preference(){return selectedCurrency(globalThis.lmLocale?.current().currency||'MZN')}
+function preference(){const market=typeof document!=='undefined'?document.getElementById('market'):null;if(market?.form?.id==='planner'&&market.value==='moz')return 'MZN';return selectedCurrency(globalThis.lmLocale?.current().currency||'MZN')}
 function fromCache(){try{let s=JSON.parse(localStorage.getItem(CACHE)||'null');return validSnapshot(s)?s:null}catch{return null}}
 function status(c){
  if(c==='MZN')return '';
