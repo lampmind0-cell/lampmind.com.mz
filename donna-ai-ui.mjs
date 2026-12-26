@@ -29,7 +29,7 @@ function loadTurnstile(){
  turnstilePromise=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;s.defer=true;const timeout=setTimeout(()=>{s.remove();reject(Error('turnstile_timeout'))},12000);s.addEventListener('load',()=>{clearTimeout(timeout);window.turnstile?resolve(window.turnstile):reject(Error('unavailable'))},{once:true});s.addEventListener('error',()=>{clearTimeout(timeout);reject(Error('unavailable'))},{once:true});document.head.append(s)}).catch(e=>{turnstilePromise=null;throw e});
  return turnstilePromise
 }
-async function getJSON(url,init={},timeoutMs=12000){const c=new AbortController(),timer=setTimeout(()=>c.abort(),timeoutMs);try{const r=await fetch(url,{...init,signal:c.signal,credentials:'omit',mode:'cors',cache:'no-store',referrerPolicy:'no-referrer'});if(!r.ok)throw Error('unavailable');return await r.json()}finally{clearTimeout(timer)}}
+async function getJSON(url,init={},timeoutMs=12000,scope){const c=new AbortController(),timer=setTimeout(()=>c.abort(),timeoutMs),abort=()=>c.abort();if(scope?.aborted)abort();else scope?.addEventListener('abort',abort,{once:true});try{const r=await fetch(url,{...init,signal:c.signal,credentials:'omit',mode:'cors',cache:'no-store',referrerPolicy:'no-referrer'});if(!r.ok)throw Error('unavailable');return await r.json()}finally{clearTimeout(timer);scope?.removeEventListener('abort',abort)}}
 function verify(container,language,signal){
  return new Promise(async(resolve,reject)=>{let ts,id,timer,done=false;
  const finish=(error,token)=>{if(done)return;done=true;clearTimeout(timer);signal.removeEventListener('abort',abort);if(ts&&id!==undefined)try{ts.remove(id)}catch{};error?reject(error):resolve(token)};
@@ -75,14 +75,15 @@ function addOffer(card,destination,lang,updateReply){
  no.addEventListener('click',()=>{if(pendingNavigation!==offered)return;clearNavigation();box.replaceChildren(el('p','lm-donna-nav-question',w.declined))},{once:true});
 }
 document.getElementById('donna-close')?.addEventListener('click',clearNavigation);
-window.addEventListener('lampmind:route',clearNavigation);
+window.addEventListener('lampmind:route',()=>{clearNavigation();active?.abort()});
 window.addEventListener('lampmind:donna-visibility',e=>{if(e.detail?.open===false){clearNavigation();active?.abort();active=null}});
 let active=null;const consentKey='lm_donna_ai_session_consent';let consent=false;try{consent=sessionStorage.getItem(consentKey)==='yes'}catch{}
-function rememberConsent(value){consent=value;try{if(value)sessionStorage.setItem(consentKey,'yes');else sessionStorage.removeItem(consentKey)}catch{}}
+function rememberConsent(value){consent=value;try{if(value)sessionStorage.setItem(consentKey,'yes');else sessionStorage.removeItem(consentKey)}catch{};document.querySelectorAll('[data-lm-ai-consent-revoke]').forEach(b=>{b.hidden=!value})}
 window.lmDonnaEnhance=function(intent,raw,lang,updateReply){
  if(!LANGS.has(lang))return;
  // Cancel pending old conversation action without transmitting anything.
  active?.abort();active=null;
+ document.querySelectorAll('.lm-donna-ai-button').forEach(b=>b.remove());
  const confirmation=cleanReply(raw),previous=pendingNavigation,previousAction=pendingAction;clearNavigation();
  if(previousAction&&(affirm.test(confirmation)||deny.test(confirmation))){if(affirm.test(confirmation))doGuidedAction(previousAction,updateReply);else updateReply?.(actionText[previousAction.lang].declined);return}
  if(previous&&(affirm.test(confirmation)||deny.test(confirmation))){const w=navText[previous.lang];if(affirm.test(confirmation)){updateReply?.(w.going);navigatePublic(previous.destination)}else updateReply?.(w.declined);return}
@@ -115,19 +116,19 @@ window.lmDonnaEnhance=function(intent,raw,lang,updateReply){
  const w=text[lang],card=el('div','lm-donna-ai-card');
  const summary=el('p','lm-donna-ai-fact',q.fact);
  card.append(el('strong','lm-donna-ai-label',w.fact),summary,linkFor(q,lang));const destination=destinationFromQuestion(q);if(destination)addOffer(card,destination,lang,updateReply);
- if(window.lmDonnaLocalOnly===true){card.append(el('small','lm-donna-ai-notice',({pt:'Ajuda local nesta página; a consulta IA está disponível na página principal.',en:'Local guidance on this page; AI consultation is available on the main site.',fr:'Aide locale sur cette page ; la consultation IA est disponible sur le site principal.',es:'Ayuda local en esta página; la consulta IA está disponible en el sitio principal.'}[lang])));reply.append(card);body.scrollTop=body.scrollHeight;return}
- const button=el('button','lm-donna-ai-button',w.button);button.type='button';const privacy=el('details','lm-donna-ai-privacy');privacy.append(el('summary','',w.privacy),el('p','lm-donna-ai-notice',w.notice));const localOnly=el('button','lm-donna-ai-cancel',w.localOnly);localOnly.type='button';localOnly.hidden=!consent;privacy.append(localOnly);card.append(button,privacy);localOnly.addEventListener('click',()=>{rememberConsent(false);active?.abort();localOnly.hidden=true});
+ if(window.lmDonnaLocalOnly===true){card.append(el('small','lm-donna-ai-notice',({pt:'Ajuda local nesta página. Podes consultar a Donna com IA na página principal, quando disponível.',en:'Local guidance on this page. Ask Donna with AI on the main site when available.',fr:'Aide locale sur cette page. Consulte Donna avec IA sur le site principal, selon disponibilité.',es:'Ayuda local en esta página. Consulta a Donna con IA en el sitio principal, según disponibilidad.'}[lang])));reply.append(card);body.scrollTop=body.scrollHeight;return}
+ const button=el('button','lm-donna-ai-button',w.button);button.type='button';const privacy=el('details','lm-donna-ai-privacy');privacy.append(el('summary','',w.privacy),el('p','lm-donna-ai-notice',w.notice));const localOnly=el('button','lm-donna-ai-cancel',w.localOnly);localOnly.type='button';localOnly.dataset.lmAiConsentRevoke='1';localOnly.hidden=!consent;privacy.append(localOnly);card.append(button,privacy);localOnly.addEventListener('click',()=>{rememberConsent(false);active?.abort();localOnly.hidden=true});
  const status=el('p','lm-donna-ai-status');status.setAttribute('role','status');card.append(status);
  const widget=el('div','lm-donna-ai-turnstile');card.append(widget);reply.append(card);body.scrollTop=body.scrollHeight;
- button.addEventListener('click',async()=>{if(button.disabled)return;rememberConsent(true);localOnly.hidden=false;button.disabled=true;const scope=new AbortController();active=scope;let cancel=el('button','lm-donna-ai-cancel',w.cancel);cancel.type='button';cancel.addEventListener('click',()=>scope.abort(),{once:true});card.append(cancel);
- try{status.textContent=w.checking;const availability=await getJSON(API+'/status');if(!availability.available||scope.signal.aborted)throw Error('unavailable');status.textContent=w.challenge;const token=await verify(widget,lang,scope.signal);if(scope.signal.aborted)throw Error('cancelled');status.textContent=w.busy;
- const out=await getJSON(API+'/answer',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({requestId:crypto.randomUUID(),topic,language:lang,verificationToken:token})},18000);
+ button.addEventListener('click',async()=>{if(button.disabled||active||!reply.isConnected||latestReply()!==reply)return;rememberConsent(true);localOnly.hidden=false;button.disabled=true;const scope=new AbortController();active=scope;let cancel=el('button','lm-donna-ai-cancel',w.cancel);cancel.type='button';cancel.addEventListener('click',()=>scope.abort(),{once:true});card.append(cancel);
+ try{status.textContent=w.checking;const availability=await getJSON(API+'/status',{},12000,scope.signal);if(!availability.available||scope.signal.aborted)throw Error('unavailable');status.textContent=w.challenge;const token=await verify(widget,lang,scope.signal);if(scope.signal.aborted)throw Error('cancelled');status.textContent=w.busy;
+ const out=await getJSON(API+'/answer',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({requestId:crypto.randomUUID(),topic,language:lang,verificationToken:token})},18000,scope.signal);
  if(scope.signal.aborted||!reply.isConnected)return;
  if(out.source!=='ai'||out.topic!==topic||out.language!==q.locale||out.manifest!==MANIFEST.sourceCommit||out.fact!==q.fact||out.route!==q.route||typeof out.orientation!=='string'||!out.orientation.trim()||out.orientation.length>512)throw Error('local');
  status.textContent=w.ai;const ai=el('p','lm-donna-ai-generated',out.orientation);status.after(ai);button.remove();
  }catch{if(reply.isConnected)status.textContent=w.local}finally{cancel.remove();widget.replaceChildren();button.disabled=false;if(active===scope)active=null;body.scrollTop=body.scrollHeight}
  });
- if(consent)queueMicrotask(()=>{if(reply.isConnected&&consent)button.click()});
+ if(consent)queueMicrotask(()=>{if(reply.isConnected&&consent&&latestReply()===reply)button.click()});
 }
 
 if(typeof window.lmDonnaApplyPublicFilter==='function')queueMicrotask(consumeInterventionHandoff);
