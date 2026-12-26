@@ -18,6 +18,12 @@
    return {scale,x:v?.offsetLeft||0,y:v?.offsetTop||0,w:(v?.width||innerWidth)*scale,h:(v?.height||innerHeight)*scale,nav:bar?.getBoundingClientRect().height||0};
  }
  function bounds(v=viewport()){const a=safeArea();return {x:a.left,y:a.top,right:v.w-a.right,bottom:v.h-a.bottom-v.nav}}
+ function positionBounds(v,el){
+   const b=bounds(v);
+   if(el!==fab||v.scale!==1||!document.body.classList.contains('lm-design-workbench')||getComputedStyle(document.body).getPropertyValue('--lm-service-dock-active').trim()!=='1')return b;
+   const dockTop=(document.body.getBoundingClientRect().bottom-v.y)*v.scale;
+   return {...b,y:clamp(dockTop,b.y,b.bottom-el.offsetHeight)};
+ }
  function updateViewport(){const v=viewport(),r=document.documentElement;
    // Preserve existing layout variables for the rest of the site.
    r.style.setProperty('--lm-nav-clearance',v.nav+'px');r.style.setProperty('--lm-viewport-width',v.w/v.scale+'px');r.style.setProperty('--lm-viewport-height',v.h/v.scale+'px');
@@ -28,7 +34,7 @@
  function physical(el,v=viewport()){const r=el.getBoundingClientRect();return {x:(r.left-v.x)*v.scale,y:(r.top-v.y)*v.scale,w:r.width*v.scale,h:r.height*v.scale}}
  function place(el,x,y){
    if(!Number.isFinite(x)||!Number.isFinite(y)||!visible(el))return false;
-   const v=viewport(),r={w:el.offsetWidth,h:el.offsetHeight},b=bounds(v);
+   const v=viewport(),r={w:el.offsetWidth,h:el.offsetHeight},b=positionBounds(v,el);
    el.style.setProperty('--donna-x',(v.x+clamp(x,b.x,b.right-r.w)/v.scale)+'px');
    el.style.setProperty('--donna-y',(v.y+clamp(y,b.y,b.bottom-r.h)/v.scale)+'px');
    if(!el.classList.contains('donna-positioned'))el.classList.add('donna-positioned');
@@ -37,7 +43,7 @@
  // A fresh document always starts anchored bottom-right. Intentional moves survive navigation
  // inside this document, but not another visit or reload; ignore old persisted positions.
  function remember(k,el){const r=physical(el);positions.set(k,{x:r.x,y:r.y})}
- function defaultPosition(k,el){const v=viewport(),r={w:el.offsetWidth,h:el.offsetHeight},b=bounds(v);return {x:b.right-r.w-4,y:b.bottom-r.h-(k==='panel'?62:12)}}
+ function defaultPosition(k,el){const v=viewport(),r={w:el.offsetWidth,h:el.offsetHeight},b=positionBounds(v,el);return {x:b.right-r.w-4,y:b.bottom-r.h-(k==='panel'?62:12)}}
  let observedNav=null,navObserver=null;
  function reflow(){updateViewport();const nav=document.querySelector('.bottom,.reader-toolbar');if(nav!==observedNav){navObserver?.disconnect();observedNav=nav;if(nav&&'ResizeObserver' in window){navObserver=new ResizeObserver(schedule);navObserver.observe(nav)}}for(const [k,el] of els){if(!visible(el))continue;const pos=positions.get(k)||defaultPosition(k,el);place(el,pos.x,pos.y)}}
  // Hidden panel has no measurable dimensions. Position it only when actually open.

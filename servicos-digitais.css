@@ -35,3 +35,17 @@ main{max-width:1250px;padding:30px 24px 36px;margin:auto}.hero{background:linear
  .lm-print-lines>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:9px;padding:5px 0;border-bottom:1px solid #e3e9ef;break-inside:avoid}
  .lm-print-lines dt,.lm-print-lines dd{margin:0;overflow-wrap:anywhere}.lm-print-lines dd{font-weight:600;color:#204e75;text-align:right}
 }
+
+/* Reserve an unobstructed narrow-screen workspace for the closed assistant. */
+#donna-root.lm-donna-standalone #donna-fab{width:max-content;min-width:104px;white-space:nowrap;flex-shrink:0}
+@media screen and (max-width:740px), screen and (max-height:480px){
+ html:has(body > #donna-root.lm-donna-standalone:not(.donna-disabled)){overflow:hidden}
+ body.lm-design-workbench:has(> #donna-root.lm-donna-standalone:not(.donna-disabled)){
+  --lm-service-dock-active:1;--lm-service-dock-height:calc(72px + env(safe-area-inset-bottom,0px));
+  height:calc(100dvh - var(--lm-service-dock-height));min-height:0;overflow:auto;scroll-padding-block:12px;overscroll-behavior:contain
+ }
+ #donna-root.lm-donna-standalone:not(.donna-disabled)::before{
+  content:'';position:fixed;left:0;right:0;bottom:0;height:var(--lm-service-dock-height,72px);
+  z-index:10001;pointer-events:none;background:#fff;border-top:1px solid #d3e1ef
+ }
+}
