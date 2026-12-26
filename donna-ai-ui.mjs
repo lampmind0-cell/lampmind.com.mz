@@ -39,7 +39,7 @@ function verify(container,language,signal){
 }
 const el=(tag,className,value)=>{const n=document.createElement(tag);if(className)n.className=className;if(value)n.textContent=value;return n};
 function linkFor(q,lang){const a=el('a','lm-donna-ai-link',text[lang].open);a.href=q.route;a.addEventListener('click',e=>{if(q.route.startsWith('/#')&&typeof window.lmNavigateHash==='function'){e.preventDefault();document.getElementById('donna-close')?.click();window.lmNavigateHash(q.route.slice(1))}});return a}
-let pendingNavigation=null,pendingAction=null,pendingCreation=null;
+let pendingNavigation=null,pendingAction=null,pendingCreation=null,pendingChoice=null;
 const navText={
  pt:{offer:'Queres que te leve até lá?',yes:'Sim, leva-me',no:'Não, obrigado',going:'Vou levar-te até lá.',declined:'Tudo bem. Podes continuar a perguntar-me.',choices:'Encontrei mais de um destino. Escolhe o que queres abrir:',unknown:'Não encontrei um destino público exacto. Tenta indicar o nome da área ou do produto.',blocked:'Só posso abrir áreas e recursos públicos. Não posso abrir contas privadas, efectuar compras ou enviar dados.'},
  en:{offer:'Would you like me to take you there?',yes:'Yes, take me there',no:'No, thanks',going:'I’ll take you there.',declined:'No problem. You can keep asking me questions.',choices:'I found more than one destination. Choose where you want to go:',unknown:'I did not find an exact public destination. Try the area or product name.',blocked:'I can only open public areas and resources, not private accounts, purchases or data submissions.'},
@@ -49,9 +49,26 @@ const navText={
 const affirm=/^(?:sim|sim por favor|sim obrigado|sim obrigada|sim leva me|sim quero|sim claro|sim faz por mim|faz por mim|claro|pode levar|podes levar|pode fazer|podes fazer|yes|yes please|yes of course|yes take me there|yes do it|oui|oui merci|oui bien sur|oui s il vous plait|oui emmene moi|oui fais le|si|si por favor|si claro|si llevame|si hazlo)$/;
 const deny=/^(?:nao|nao obrigado|nao obrigada|nao quero|no|no thanks|non|non merci|no gracias)$/;
 const cleanReply=raw=>norm(raw).replace(/[^a-z0-9 ]+/g,' ').replace(/ +/g,' ').trim();
-function clearNavigation(){pendingNavigation=null;pendingAction=null;pendingCreation=null}
+function clearNavigation(){pendingNavigation=null;pendingAction=null;pendingCreation=null;if(pendingChoice){for(const b of pendingChoice.buttons)b.disabled=true;pendingChoice=null}}
 function latestReply(){const b=document.getElementById('donna-body');return b&&[...b.querySelectorAll('.donna-bubble:not(.user)')].at(-1)}
-function makeChoiceCard(destinations,lang){const r=latestReply();if(!r)return;const box=el('div','lm-donna-nav-offer');for(const destination of destinations){const b=el('button','lm-donna-nav-choice',destination.name);b.type='button';b.addEventListener('click',()=>{pendingNavigation=null;active?.abort();navigatePublic(destination)},{once:true});box.append(b)}r.append(box);r.parentElement.scrollTop=r.parentElement.scrollHeight}
+const routeChoiceLabels={
+ '/#studio':{pt:'Criar por mim · AI Studio',en:'Create myself · AI Studio',fr:'Créer moi-même · AI Studio',es:'Crear por mi cuenta · AI Studio'},
+ '/#servicos':{pt:'Planear projecto · Serviços',en:'Plan a project · Services',fr:'Planifier un projet · Services',es:'Planificar un proyecto · Servicios'}
+};
+function makeChoiceCard(destinations,lang){
+ const r=latestReply();if(!r)return;
+ const box=el('div','lm-donna-nav-offer'),offer={reply:r,hash:location.hash,buttons:[]};pendingChoice=offer;
+ for(const destination of destinations){
+  const label=routeChoiceLabels[destination.route]?.[lang]||destination.name;
+  const b=el('button','lm-donna-nav-choice',label);b.type='button';offer.buttons.push(b);
+  b.addEventListener('click',()=>{
+   if(pendingChoice!==offer||!r.isConnected||latestReply()!==r||location.hash!==offer.hash)return;
+   clearNavigation();active?.abort();navigatePublic(destination);
+  },{once:true});
+  box.append(b);
+ }
+ r.append(box);if(r.parentElement)r.parentElement.scrollTop=r.parentElement.scrollHeight;
+}
 function doGuidedAction(offered,updateReply){
  if(!offered||location.hash!==offered.hash){updateReply?.(actionText[offered?.lang||'pt'].stale);return false}
  clearNavigation();active?.abort();const w=actionText[offered.lang];updateReply?.(w.done);if(typeof window.lmDonnaSetOpen==='function')window.lmDonnaSetOpen(false);return executeIntervention(offered.id,offered.lang)

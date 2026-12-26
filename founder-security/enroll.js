@@ -7,7 +7,7 @@
     $("loginForm").hidden=true;tell("Por segurança, esta configuração está disponível exclusivamente no endereço oficial lampmind.pages.dev.");return;
   }
   // Password visibility is a local, explicit action only. Never persist or log it.
-  const setPasswordVisibility=visible=>{const input=$("password"),toggle=$("passwordToggle");input.type=visible?"text":"password";toggle.setAttribute("aria-pressed",String(visible));toggle.title=visible?"Ocultar palavra-passe":"Mostrar palavra-passe";$("eyeOpen").toggleAttribute("hidden",visible);$("eyeClosed").toggleAttribute("hidden",!visible)};
+  const setPasswordVisibility=visible=>{const input=$("password"),toggle=$("passwordToggle");input.type=visible?"text":"password";toggle.setAttribute("aria-pressed",String(visible));toggle.title=visible?"Ocultar palavra-passe":"Mostrar palavra-passe";toggle.setAttribute("aria-label",toggle.title);$("eyeOpen").toggleAttribute("hidden",visible);$("eyeClosed").toggleAttribute("hidden",!visible)};
   const remaskPassword=()=>setPasswordVisibility(false);
   remaskPassword();
   $("passwordToggle").addEventListener("click",()=>{if(!$("passwordToggle").disabled)setPasswordVisibility($("password").type==="password")});

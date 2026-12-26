@@ -628,3 +628,6 @@ body.lm-design-workbench :is(header button,header nav a,.panel>button,.panel>lab
 #lm58-root .lm-shop-advanced summary:focus-visible,.main .lm-service-conditions summary:focus-visible{outline:3px solid #386fac;outline-offset:2px}
 @media(max-width:680px){#lm58-root .lm-shop-advanced summary{padding-inline:9px!important;min-width:118px;gap:7px}}
 @media(prefers-reduced-motion:reduce){#lm58-root .lm-shop-advanced .lm-disclosure-chevron,.main .lm-service-conditions .lm-disclosure-chevron{transition:none}}
+
+@media(max-width:1024px) and (pointer:coarse){.top .header-search input,#lm58-root .lm59-content .lm-shop-find input,#lm58-root .lm59-content .lm59-filters :is(input,select),#lm58-root .lm59-content :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea),.main :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea){font-size:max(1rem,16px)!important}}
+#lm58-root .lm59-content .lm59-cardlink:focus-visible{outline:3px solid #386fac!important;outline-offset:-3px!important}

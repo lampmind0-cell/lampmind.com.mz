@@ -1,6 +1,6 @@
 # Guia — Configurar o Painel Admin (Supabase)
 
-Segue estes passos uma única vez. Depois disto, o admin fica pronto a usar.
+**Arquivo histórico.** Este documento não descreve o painel ou a Loja actuais. Não executar os procedimentos de instalação num ambiente real.
 
 ## 1. Criar a tabela de materiais e a tabela de configuração
 
@@ -162,7 +162,7 @@ create policy visitas_leitura_autenticada on visitas for select using (auth.role
 
 **No admin.html (upload de materiais):**
 - Para carregar um ebook ou vídeo novo: abre `https://teudominio.com/admin.html`, faz login, na aba **Materiais** preenche título/descrição/categoria, escolhe **Gratuito** ou **Pago**, escolhe o ficheiro, clica **Publicar no site**
-- Se marcares **Pago**, preenche o preço e um link de pagamento (Stripe Payment Link, PayPal.me, ou um link de WhatsApp/M-Pesa) — o site mostra o preço e um botão "Comprar"
+- A apresentação de preços não activa encomendas. O pagamento, os recibos e a entrega protegida exigem um fluxo interno validado.
 - Vídeos (.mp4, .webm) aparecem com pré-visualização direta no site
 - Para remover um material, usa o botão **Remover** na lista dentro do `admin.html`
 
