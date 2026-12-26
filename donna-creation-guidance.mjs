@@ -1,0 +1,44 @@
+// Local deterministic decision support. No inference, raw-data handoff, account or payment.
+import {PUBLIC_DESTINATIONS} from './donna-navigation.mjs';
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const forbidden=/\b(?:admin|administracao|administrator|password|senha|token|nuit|bilhete|identidade|identidad|identite|identity|passport|passaporte|pasaporte|passeport|dados pessoais|dados bancarios|cartao|credit card|carte bancaire|contrasena|cuenta bancaria|pagamento|pagar|payment|pay|purchase|comprar|compra|checkout|enviar|send|publicar|publish|publication|aprovar|approve|transferir|transfer|levantamento|withdrawal|whatsapp|instagram|telegram|tiktok|facebook|api key|chave api|secret|secreto|credentials|credenciais|credential|delete|apagar|eliminar)\b/;
+const domains={
+ website:/\b(?:website[s]?|site[s]?|sitio web|page web|pagina web)\b/,
+ chatbot:/\b(?:chatbot[s]?|bot[s]? faq|assistant faq|asistente faq)\b/,
+ documents:/\b(?:documento[s]?|document[s]?|rapport[s]?|informe[s]?|relatorio[s]?|report[s]?|apresentacao|apresentacoes|presentation[s]?|presentacion|slides?|diapositivo[s]?|powerpoint|pptx|folha de calculo|spreadsheet|excel|xlsx|ebook|e book)\b/,
+ graphic:/\b(?:convite[s]?|flyer[s]?|panfleto[s]?|cartaz|cartazes|poster[s]?|banner[s]?|design grafico|graphic design|diseno grafico|invitation[s]?|affiche[s]?|folleto[s]?|imagen|imagem|image[s]?|foto[s]?)\b/,
+ video:/\b(?:video[s]?)\b/,
+ restaurant:/\b(?:ementa[s]?|pizzaria|pizzeria|restaurante|restaurant|menu de restaurante|restaurant menu|menu interactivo|menu interactif)\b/
+};
+const request=/\b(?:criar|cria|crie|criar meu|minha|fazer|faca|elaborar|elabore|preparar|prepare|construir|montar|desenvolver|desenvolva|editar|edita|edite|edit|modifier|modificar|gerar|gere|quero|queria|preciso|gostaria|ajuda|como|create|build|make|generate|draft|write|want|need|help|how|creer|cree|faire|fais|generer|rediger|preparer|je veux|j aimerais|aide|comment|crear|crea|hacer|haz|generar|redactar|preparar|quiero|necesito|ayuda|como)\b/;
+const managed=/\b(?:orcamento|cotacao|quanto custa|preco|precos|contratar|encomenda|encomendar|feito por|fazer por mim|quote|estimate|pricing|price|cost|hire|commission|fait par|devis|tarif|cout|presupuesto|precio|cotizacion|contratar|hecho por)\b/;
+const local=/\b(?:editor|modelo|template|sozinho|por mim|eu mesmo|eu propria|eu proprio|gratuito|gratis|free|myself|my own|editeur|modele|moi meme|gratuit|plantilla|yo mismo|yo misma|gratuita)\b/;
+const labels={
+ pt:{website:'website',chatbot:'chatbot FAQ',documents:'documento',editor:'Abrir editor gratuito',quote:'Planear orçamento',choose:(n)=>'Para criar um '+n+', podes usar o editor local gratuito ou planear um projecto personalizado da LampMind. A geração por IA e a contratação online ainda não estão disponíveis. Escolhe o caminho que preferes.',self:(n)=>'O editor local permite preparar e editar um '+n+' gratuitamente. A geração por IA não está disponível. Não vou publicar nem enviar dados.',managed:(n)=>'Podes simular um orçamento de '+n+' personalizado. A contratação online ainda não está disponível. Não vou gerar nem enviar um pedido.',doc:'O editor local permite preparar, editar e descarregar documentos. A geração por IA ainda não está disponível. Os dados ficam no editor; não vou enviar ou publicar nada.'},
+ en:{website:'website',chatbot:'FAQ chatbot',documents:'document',editor:'Open free editor',quote:'Plan an estimate',choose:n=>'To create a '+n+', use the free local editor or plan a custom LampMind project. AI generation and online ordering are not yet available. Choose your preferred path.',self:n=>'The free local editor lets you prepare and edit a '+n+'. AI generation is not available. I will not publish or send data.',managed:n=>'You can plan a custom '+n+' estimate. Online ordering is not yet available. I will not create or send an order.',doc:'The local editor lets you prepare, edit and download documents. AI generation is not yet available. I will not send or publish data.'},
+ fr:{website:'site web',chatbot:'chatbot FAQ',documents:'document',editor:'Ouvrir l’éditeur gratuit',quote:'Préparer un devis',choose:n=>'Pour créer un '+n+', utilise l’éditeur local gratuit ou prépare un projet personnalisé LampMind. La génération IA et la commande en ligne ne sont pas encore disponibles. Choisis ton parcours.',self:n=>'L’éditeur local gratuit permet de préparer et modifier un '+n+'. La génération IA n’est pas disponible. Je ne publierai ni n’enverrai de données.',managed:n=>'Tu peux préparer un devis de '+n+' personnalisé. La commande en ligne n’est pas encore disponible. Je ne transmettrai aucune commande.',doc:'L’éditeur local permet de préparer, modifier et télécharger des documents. La génération IA n’est pas encore disponible. Je ne publierai ni n’enverrai de données.'},
+ es:{website:'sitio web',chatbot:'chatbot FAQ',documents:'documento',editor:'Abrir editor gratuito',quote:'Planificar presupuesto',choose:n=>'Para crear un '+n+', puedes usar el editor local gratuito o planificar un proyecto personalizado LampMind. La generación con IA y contratación en línea aún no están disponibles. Elige tu opción.',self:n=>'El editor local gratuito permite preparar y editar un '+n+'. La generación IA no está disponible. No publicaré ni enviaré datos.',managed:n=>'Puedes simular un presupuesto de '+n+' personalizado. La contratación en línea aún no está disponible. No enviaré un pedido.',doc:'El editor local permite preparar, editar y descargar documentos. La generación IA aún no está disponible. No enviaré ni publicaré datos.'}
+};
+const editor={website:'/website-studio.html',chatbot:'/chatbot-studio.html',documents:'/document-studio.html',graphic:'/media-studio.html',restaurant:'/restaurante-studio.html'};
+const quote={website:'/servicos-digitais.html?servico=website',chatbot:'/servicos-digitais.html?servico=chatbot',restaurant:'/servicos-digitais.html?servico=website'};
+function destination(route){return PUBLIC_DESTINATIONS.find(d=>d.route===route)||null}
+export function creationGuidance(raw,lang='pt'){
+ if(typeof raw!=='string'||!Object.hasOwn(labels,lang)||raw.length>240||/@|https?:|www\.|\b\d{6,}\b|[<>]/i.test(raw))return null;
+ const q=norm(raw);
+ if(!q||forbidden.test(q)||/^(?:nao|no|don t|do not|ne pas|je ne veux)\b/.test(q)||/\b(?:nao quero|no quiero|do not want|don t want|je ne veux)\b/.test(q)||!request.test(q))return null;
+ let kinds=Object.keys(domains).filter(k=>domains[k].test(q));
+ if(kinds.includes('restaurant')&&kinds.includes('website')&&kinds.length===2)kinds=['restaurant'];
+ if(kinds.length!==1)return null;
+ const kind=kinds[0],w=labels[lang];
+ if(kind==='video'){const unavailable={pt:'A geração de vídeo ainda não está disponível na LampMind. Não posso criar ou enviar um pedido de vídeo nesta página.',en:'Video generation is not yet available at LampMind. I cannot create or submit a video request here.',fr:'La génération de vidéo n’est pas encore disponible. Je ne peux pas créer ni transmettre de commande vidéo ici.',es:'La generación de vídeo aún no está disponible. No puedo crear ni enviar un pedido de vídeo aquí.'};return{kind,mode:'unavailable',message:unavailable[lang],options:[]}}
+ const e=destination(editor[kind]);if(!e)return null;
+ if(kind==='graphic'){const m={pt:'Podes compor convites, panfletos, capas e imagens num editor gratuito e descarregar PNG. Não há geração de fotografias ou vídeo por IA.',en:'You can design flyers, invitations, covers and graphics in a free editor and export PNG. AI photo or video generation is not available.',fr:'Tu peux composer invitations, prospectus, couvertures et visuels dans un éditeur gratuit et exporter en PNG. La génération IA de photos ou vidéo n’est pas disponible.',es:'Puedes componer invitaciones, folletos, portadas e imágenes en un editor gratuito y exportar PNG. La generación IA de fotos o vídeos no está disponible.'};return{kind,mode:'editor',message:m[lang],options:[{destination:e,label:w.editor}]}}
+ 
+ const localOnly=local.test(q),managedOnly=managed.test(q);
+ if(kind==='documents'){if(managedOnly&&!localOnly)return null;return{kind,mode:'editor',message:w.doc,options:[{destination:e,label:w.editor}]}}
+ const s=destination(quote[kind]);if(!s)return null;
+ const subject=kind==='restaurant'?({pt:'website com ementa interactiva',en:'website with an interactive menu',fr:'site web avec un menu interactif',es:'sitio web con un menú interactivo'}[lang]):w[kind];
+ if(localOnly&&!managedOnly)return{kind,mode:'editor',message:w.self(subject),options:[{destination:e,label:w.editor}]};
+ if(managedOnly&&!localOnly)return{kind,mode:'estimate',message:w.managed(subject),options:[{destination:s,label:w.quote}]};
+ return{kind,mode:'choice',message:w.choose(subject),options:[{destination:e,label:w.editor},{destination:s,label:w.quote}]}
+}

@@ -13,3 +13,46 @@
 .local-recovery-note{font-size:.8rem;color:#52708b;max-width:250px;align-self:center;line-height:1.4}@media(max-width:800px){.local-recovery-note{max-width:none;flex:1 1 100%}}
 
 #controls{scroll-margin-top:78px}
+.lm-paper{--pad:20mm;--leading:1.55;--face:Georgia,serif;--alignment:left}
+.lm-paper.lm-narrow{--pad:12mm}
+.lm-paper.lm-wide{--pad:28mm}
+.lm-paper.lm-sans{--face:system-ui,sans-serif}
+.lm-paper.lm-double{--leading:2}
+.lm-paper.lm-compact{--leading:1.25}
+.lm-paper.lm-justify{--alignment:justify}
+.lm-paper .doc-section .body{font:12pt/var(--leading) var(--face);text-align:var(--alignment);white-space:pre-wrap;orphans:3;widows:3}
+.lm-paper .document-cover{border-bottom:2px solid #176999;padding:0 0 16px;margin:0 0 26px}
+.lm-paper .document-cover h1{font:700 clamp(25px,3vw,36px)/1.15 var(--face);margin:12px 0;color:#102e48}
+.lm-paper .doc-section{margin:24px 0}
+.lm-paper .doc-section h2,.lm-paper .doc-toc h2{font:700 15pt/1.25 var(--face);margin:0 0 9px;break-after:avoid;color:#17466d}
+.lm-paper figure img{max-height:360px}
+.lm-paper .doc-toc a{color:#165a89}
+@media screen{
+ .document.lm-paper{width:100%;max-width:210mm;min-height:min(297mm,110vw);padding:min(var(--pad),10%);margin:12px auto;background:white;box-shadow:0 2px 6px #14365a18,0 16px 36px #14365a10;border:1px solid #d3dfe6}
+ .lm-paper .lm-break{border-top:2px dashed #a8bdcb;padding-top:22px;margin-top:34px}
+ .lm-paper .lm-break:before{content:"Nova página na impressão";display:block;color:#46667e;font:12px system-ui;margin-bottom:14px}
+}
+@page lmNormal{size:A4;margin:20mm}
+@page lmNarrow{size:A4;margin:12mm}
+@page lmWide{size:A4;margin:28mm}
+@media print{
+ body[data-document-print="normal"]{page:lmNormal}
+ body[data-document-print="narrow"]{page:lmNarrow}
+ body[data-document-print="wide"]{page:lmWide}
+ #donna-root,.lm-donna-standalone{display:none!important}
+ .document.lm-paper{margin:0!important;padding:0!important;max-width:none;box-shadow:none;border:0}
+ .lm-paper .lm-break{break-before:page}
+ .lm-paper .document-cover h1{font-size:24pt}
+ .lm-paper figure,.lm-paper .document-cover{break-inside:avoid}
+}
+.lm-page-tools:not([hidden]){display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:12px 0}
+.lm-page-tools label{display:grid;gap:4px;font-size:13px;color:#294760;flex:1 1 112px;min-width:0}
+.lm-page-tools select,.lm-page-tools button{min-height:42px;max-width:100%;border-radius:7px}
+.lm-page-tools select{width:100%;padding:6px;border:1px solid #b5c9d8;background:white;color:#14324a}
+.lm-page-tools small{flex-basis:100%;color:#405b70}
+.lm-break-option{display:flex;align-items:center;gap:8px;padding:10px 0}
+.lm-break-option input{width:auto}
+@media print{.lm-page-tools,#edit-guidance,#correction,#reference-quick{display:none!important}}
+#controls .sections,#controls .section-card,#controls .field,#controls .image-control,#controls .image-control input,#controls .table-row{min-width:0;max-width:100%}
+#controls .sections,#controls .image-control{grid-template-columns:minmax(0,1fr)}
+@media(max-width:480px){#controls .section-head{align-items:stretch;flex-direction:column;gap:0}#controls .section-head button{align-self:flex-end}}

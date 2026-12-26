@@ -8,6 +8,9 @@ const pages=[
 ['Biblioteca gratuita','Áreas','E-books gratuitos na Loja','#biblioteca','livros leitura pdf descarregar gratuitos download library bibliotheque biblioteca'],
 ['AI Studio','Áreas','Editores locais gratuitos; IA generativa ainda indisponível','#studio','inteligência artificial editor ferramentas criar'],
 ['Editor de websites','Ferramentas','Cria, personaliza, testa e exporta HTML gratuitamente','./website-studio.html','página site construção design html portefólio landing page'],
+['Editor de ementas','Ferramentas','Personaliza a ementa, preços, imagens e testa pedidos sem pagamento','./restaurante-studio.html','restaurante pizzaria ementa menu interactivo cartas pratos reservas restaurant menu editor'],
+['Soluções digitais e engenharia','Áreas','Conhece as soluções, ferramentas e formação LampMind','/solucoes/','solucoes digitais engenharia ferramentas formacao digital solutions solutions numeriques soluciones digitales'],
+['Serviços técnicos','Serviços','Conhece as opções de apoio técnico e formação','./technical-services.html','servicos tecnicos formacao tecnica plc comandos electricos technical services'],
 ['Criar um chatbot básico','Ferramentas','Editor de chatbots: FAQ local: sem IA generativa nem integração de canais','./chatbot-studio.html','editor de chatbots assistente bot atendimento faq respostas whatsapp instagram telegram'],
 ['Editor de documentos','Ferramentas','Prepara, edita e descarrega documentos','./document-studio.html','relatório monografia proposta currículo carta ebook apresentação slides folha cálculo word documento'],
 ['Designer gráfico','Ferramentas','Edita composições gráficas e exporta PNG','./media-studio.html','imagem foto convite panfleto cartaz flyer poster post capa banner publicidade design'],
@@ -37,19 +40,21 @@ const pages=[
 ['Termos de utilização','Informação','Condições públicas de utilização','./termos.html','termos legal regras condições']
 ].map(([name,category,desc,route,aliases])=>({name,category,desc,route,aliases,kind:'page'}));
 const aliases={
+ 'foco-diario-pwa':'foco diario first app mini course tutorial beginner première application cours débutant primera aplicación curso principiantes',
+ 'liga-os-pares':'liga os pares jogo de memoria simbolos electricos simbole elektrico electrical symbols matching memory game jeu symboles électriques mémoire asociación juego memoria símbolos eléctricos android iphone ios',
  'sim-eletrico':'rede circuito eletricidade electricidade ohm corrente tensão voltage simulator',
- 'ia-pratica':'manual ia prompts inteligência artificial guia pago paid',
+ 'ia-pratica':'manual ia prompts inteligência artificial guia pago paid artificial intelligence practical guide intelligence artificielle inteligencia artificial',
  'website':'criar site webpage web página portefólio',
  'chatbot-service':'criar bot faq atendimento assistente',
  'curso-maquinas-electricas':'curso motor transformador electrical machines',
- 'gestor-stock':'estoque inventário existências armazém inventory',
- 'gestor-orcamentos':'proposta cotação orçamento budget',
- 'calculadora-maquinas':'motor transformador escorregamento binário torque cálculo calculator',
- 'free-1':'clp plc ladder automação industrial programmable logic controller',
- 'free-2':'comandos arranque partida acionamento accionamento motor contactor contator estrela triângulo',
- 'free-3':'universidade estudante carreira study',
- 'free-4':'negócios empreendedor startup business',
- 'free-5':'ciências experiências experimentos física química biologia'
+ 'gestor-stock':'estoque inventário existências armazém inventory stock manager inventory gestionnaire stock inventaire gestor inventario',
+ 'gestor-orcamentos':'proposta cotação orçamento budget budget manager quotation estimate devis gestionnaire budget presupuestos cotizaciones',
+ 'calculadora-maquinas':'motor transformador escorregamento binário torque cálculo calculator electrical machines calculator electric motors calculatrice machines électriques calculadora máquinas eléctricas',
+ 'free-1':'clp plc ladder automação industrial programmable logic controller ladder programming programmation industrial programación',
+ 'free-2':'comandos arranque partida acionamento accionamento motor contactor contator estrela triângulo electrical controls motor starting commandes électriques arranque motores',
+ 'free-3':'universidade estudante carreira study university life student career vie universitaire estudiante universitario vida universitaria',
+ 'free-4':'negócios empreendedor startup business young entrepreneurs mozambique jeunes entrepreneurs mozambique jóvenes emprendedores mozambique',
+ 'free-5':'ciências experiências experimentos física química biologia science experiments expériences scientifiques experimentos científicos'
 };
 const groupMap={'E-books':'E-books','Aplicações':'Aplicativos','Cursos':'Cursos e aulas','Serviços':'Serviços','Simuladores':'Simuladores'};
 const stops=new Set('a o os as um uma uns umas de do da dos das em no na nos nas e ou por para com que qual quais quem onde como posso pode consigo quero preciso gostaria gostaria saber tem existe encontrar ver mostra mostre encontrar gostaria abrir fazer meu minha teus suas teu tua gostaria se me nos eu voce voces gostaria the a an of for in on to and how where can i is are what please find show my le la les un une des du de en et ou comment ou est puis je quiero como donde puedo el los las una de del para y'.split(' '));

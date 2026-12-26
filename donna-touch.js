@@ -14,7 +14,7 @@
  // Coordinates stored in screen-relative CSS pixels at pinch scale 1.
  // The document still zooms normally; only Donna is inverse-scaled.
  function viewport(){
-   const v=window.visualViewport,scale=Math.max(1,v?.scale||1),bar=document.querySelector('.bottom');
+   const v=window.visualViewport,scale=Math.max(1,v?.scale||1),bar=document.querySelector('.bottom,.reader-toolbar');
    return {scale,x:v?.offsetLeft||0,y:v?.offsetTop||0,w:(v?.width||innerWidth)*scale,h:(v?.height||innerHeight)*scale,nav:bar?.getBoundingClientRect().height||0};
  }
  function bounds(v=viewport()){const a=safeArea();return {x:a.left,y:a.top,right:v.w-a.right,bottom:v.h-a.bottom-v.nav}}
@@ -39,7 +39,7 @@
  function remember(k,el){const r=physical(el);positions.set(k,{x:r.x,y:r.y})}
  function defaultPosition(k,el){const v=viewport(),r={w:el.offsetWidth,h:el.offsetHeight},b=bounds(v);return {x:b.right-r.w-4,y:b.bottom-r.h-(k==='panel'?62:12)}}
  let observedNav=null,navObserver=null;
- function reflow(){updateViewport();const nav=document.querySelector('.bottom');if(nav!==observedNav){navObserver?.disconnect();observedNav=nav;if(nav&&'ResizeObserver' in window){navObserver=new ResizeObserver(schedule);navObserver.observe(nav)}}for(const [k,el] of els){if(!visible(el))continue;const pos=positions.get(k)||defaultPosition(k,el);place(el,pos.x,pos.y)}}
+ function reflow(){updateViewport();const nav=document.querySelector('.bottom,.reader-toolbar');if(nav!==observedNav){navObserver?.disconnect();observedNav=nav;if(nav&&'ResizeObserver' in window){navObserver=new ResizeObserver(schedule);navObserver.observe(nav)}}for(const [k,el] of els){if(!visible(el))continue;const pos=positions.get(k)||defaultPosition(k,el);place(el,pos.x,pos.y)}}
  // Hidden panel has no measurable dimensions. Position it only when actually open.
  let wasOpen=panel.classList.contains('open');const observer=new MutationObserver(()=>{const open=panel.classList.contains('open');if(open&&!wasOpen)reflow();wasOpen=open});
  observer.observe(panel,{attributes:true,attributeFilter:['class']});
