@@ -631,3 +631,71 @@ body.lm-design-workbench :is(header button,header nav a,.panel>button,.panel>lab
 
 @media(max-width:1024px) and (pointer:coarse){.top .header-search input,#lm58-root .lm59-content .lm-shop-find input,#lm58-root .lm59-content .lm59-filters :is(input,select),#lm58-root .lm59-content :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea),.main :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea){font-size:max(1rem,16px)!important}}
 #lm58-root .lm59-content .lm59-cardlink:focus-visible{outline:3px solid #386fac!important;outline-offset:-3px!important}
+
+/* Home and shop: keep lightweight mobile hierarchy, full product descriptions and
+   the existing routes. The native pause toggle honours the existing motion policy. */
+.main .lm-home-journey .lm-journey-card[data-nav="store"]{background:#145c9c!important;border-color:#145c9c!important;color:#fff!important}
+.main .lm-home-journey .lm-journey-card[data-nav="store"] :is(strong,small,.lm-journey-arrow){color:#fff!important}
+.main .lm-home-journey .lm-journey-card[data-nav="store"]:hover{background:#104b82!important}
+.main .lm-home-journey .lm-journey-card[data-nav="store"] .lm-journey-icon{background:#fff!important;color:#145c9c!important;border-radius:8px}
+.main .lm-home-journey .lm-journey-card:focus-visible,.main .lm65-real-highlights .lm65-motion-toggle:focus-visible{outline:3px solid #386fac;outline-offset:2px}
+.main .lm65-real-highlights .lm65-motion-toggle{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;padding:0!important;background:#fff!important;color:#155b9d!important;border:1px solid #c9ddef!important;border-radius:8px;box-shadow:none!important}
+.main .lm65-real-highlights .lm65-motion-toggle svg{width:18px;height:18px;pointer-events:none}
+.main .lm65-real-highlights .lm65-motion-toggle .lm65-resume-icon,.main .lm65-real-highlights .lm65-motion-toggle[aria-pressed="true"] .lm65-pause-icon{display:none}
+.main .lm65-real-highlights .lm65-motion-toggle[aria-pressed="true"] .lm65-resume-icon{display:block}
+.main .lm65-real-highlights .lm65-motion-toggle:disabled{opacity:.55;cursor:default}
+#lm58-root #lm59-catalog-grid>.lm59-card:only-child{width:100%;max-width:min(100%,20rem);justify-self:start}
+@media(max-width:680px){
+ .main .lm-home-journey .lm-journey-title p{display:block!important;font-size:.875rem;line-height:1.4;margin:3px 0 8px;overflow-wrap:anywhere}
+ .main .lm65-real-highlights .lm65-nav{display:grid!important;grid-template-columns:44px minmax(0,1fr) 44px 44px;gap:2px!important;padding:2px 4px!important;align-items:center;justify-content:center}
+ .main .lm65-real-highlights .lm65-dots{display:flex!important;flex-wrap:wrap;width:100%;max-width:100%;min-width:0;justify-content:center;gap:0!important}
+ .main .lm65-real-highlights .lm65-slide-status{display:none}
+}
+@media(max-width:460px){
+ .main .lm-home-journey .lm-journey-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px}
+ .main .lm-home-journey .lm-journey-card{flex-direction:row!important;justify-content:flex-start;text-align:left;min-height:56px!important;padding:7px 8px!important;gap:7px!important}
+ .main .lm-home-journey .lm-journey-card[data-nav="store"]{grid-column:1/-1;min-height:58px!important}
+ .main .lm-home-journey .lm-journey-icon{width:27px;height:27px;flex:0 0 27px}
+ .main .lm-home-journey .lm-journey-icon svg{width:20px;height:20px}
+ .main .lm-home-journey .lm-journey-card>span:nth-child(2){display:block;flex:1;min-width:0;min-height:0;text-align:left}
+ .main .lm-home-journey .lm-journey-card strong{font-size:.875rem;line-height:1.3;overflow-wrap:anywhere}
+ .main .lm-home-journey .lm-journey-card[data-nav="store"] strong{font-size:.9375rem}
+ .main .lm-home-journey .lm-journey-card[data-nav="store"] small{position:static;width:auto;height:auto;clip:auto;overflow:visible;white-space:normal;font-size:.75rem;line-height:1.3;margin:2px 0 0}
+ .main #lm-explore-grid{grid-template-columns:minmax(0,1fr)!important;gap:7px}
+ .main #lm-explore-grid>.lm-explore-card{display:grid!important;grid-template-columns:48px minmax(0,1fr);align-items:stretch}
+ .main #lm-explore-grid>.lm-explore-card .lm-explore-card-art:not(.has-photo){display:flex;align-items:center;justify-content:center;height:auto!important;min-height:100%!important;padding:0 3px!important}
+ .main #lm-explore-grid>.lm-explore-card .lm-explore-card-body{padding:8px 10px;min-width:0;gap:3px}
+ .main #lm-explore-grid .lm-explore-card-body h3{font-size:1rem!important;line-height:1.3!important;overflow-wrap:anywhere}
+ .main #lm-explore-grid .lm-explore-card-body p{font-size:.875rem!important;line-height:1.45!important;overflow-wrap:anywhere}
+ .main #lm-explore-grid .lm-explore-link{font-size:.875rem!important;min-height:44px;overflow-wrap:anywhere}
+}
+@media(max-width:420px){
+ #lm58-root #lm59-catalog-grid{grid-template-columns:minmax(0,1fr)!important;gap:9px}
+ #lm58-root #lm59-catalog-grid>.lm59-card:only-child{justify-self:center}
+ #lm58-root #lm59-catalog-grid>.lm59-card .lm58-cover{height:auto!important;min-height:0!important;aspect-ratio:16/9!important;max-height:12.5rem}
+ #lm58-root #lm59-catalog-grid>.lm59-card .lm58-cardbody{padding:10px!important;gap:6px!important}
+ #lm58-root #lm59-catalog-grid>.lm59-card .lm58-cardbody h3{font-size:1rem!important;line-height:1.35!important}
+ #lm58-root #lm59-catalog-grid>.lm59-card .lm59-teaser{font-size:.875rem!important;line-height:1.45!important;min-height:0}
+ #lm58-root #lm59-catalog-grid>.lm59-card .lm-product-meta{font-size:.8125rem!important}
+ #lm58-root #lm59-catalog-grid>.lm59-card .lm-product-category{font-size:.75rem!important}
+ #lm58-root #lm59-catalog-grid>.lm59-card .lm59-price{font-size:1rem!important}
+}
+@media(max-width:340px){
+ .main .lm-home-journey .lm-journey-grid{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:300px){
+ .main .lm65-real-highlights .lm65-nav{grid-template-columns:repeat(3,44px);gap:4px!important}
+ .main .lm65-real-highlights .lm65-arrow[data-direction="-1"]{grid-column:1;grid-row:1}
+ .main .lm65-real-highlights .lm65-arrow[data-direction="1"]{grid-column:2;grid-row:1}
+ .main .lm65-real-highlights .lm65-motion-toggle{grid-column:3;grid-row:1}
+ .main .lm65-real-highlights .lm65-dots{grid-column:1/-1;grid-row:2}
+}
+
+/* Avoid breaking LampMind's brand word on compact store headers. */
+@media(max-width:360px){
+ #lm58-root .lm58-head{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px!important}
+ #lm58-root .lm58-head .lm-shop-brand{grid-column:1/-1;grid-row:1;justify-content:center;min-width:0}
+ #lm58-root .lm58-head .lm-shop-brand strong{word-break:normal;overflow-wrap:normal}
+ #lm58-root .lm58-head .lm-nav-back{grid-column:1;grid-row:2;justify-self:start;width:100%}
+ #lm58-root .lm58-head .lm-donna-store-help{grid-column:2;grid-row:2;justify-self:end;width:100%}
+}
