@@ -109,3 +109,13 @@
   X-Robots-Tag: noindex, nofollow
   Cache-Control: public, max-age=300
   X-Content-Type-Options: nosniff
+
+/apps/liga-os-pares
+  X-Robots-Tag: noindex, nofollow
+/apps/liga-os-pares/*
+  X-Robots-Tag: noindex, nofollow
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+/apps/liga-os-pares/sw.js
+  Cache-Control: no-cache

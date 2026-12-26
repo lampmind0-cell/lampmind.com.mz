@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-MZ"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Liga os Pares"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><title>Liga os Pares | LampMind Engenharia</title>
+<link rel="stylesheet" href="estilo.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="192.png"><meta name="theme-color" content="#102952">
+<header><strong><img src="logo.svg" width="48" alt=""> LampMind</strong><div id="modes" role="group" aria-label="Modo de jogo"><button id="campaignMode" aria-pressed="true">Campanha</button><button id="classicMode" aria-pressed="false">Clássico</button></div>
+<button id="help">Guia</button></header>
+<main id="campaign">
+<section class="map">
+<small>ENGENHARIA ELÉCTRICA</small>
+<h1>Liga os <em>Pares</em></h1>
+<div class="town">
+<svg viewBox="0 0 420 145" role="img" aria-label="Vila costeira que se ilumina ao concluir missões">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#112552"/><stop offset="1" stop-color="#6050a3"/></linearGradient></defs>
+<rect width="420" height="145" fill="url(#sky)"/>
+<circle cx="328" cy="38" r="20" fill="#ffdb83"/><circle cx="319" cy="30" r="19" fill="#27306a"/>
+<path stroke="#afeaff" stroke-width="3" stroke-linecap="round" d="M79 27h.2M130 46h.2M205 15h.2M241 54h.2M383 34h.2M281 18h.2"/>
+<path fill="#263b71" d="M0 99L83 67L132 87L192 59L298 94L365 58L420 83V145H0"/>
+<path fill="#0a2543" d="M0 85Q75 124 178 98T420 98V145H0"/>
+<path fill="#135875" d="M0 117Q150 108 420 116V145H0"/>
+<path stroke="#3b99aa" stroke-width="2" d="M23 127h44m8 0h11m58 9h52m20-12h76m46 9h36m-293 5h22"/>
+<g fill="#0b203b" stroke="#72a0cc" stroke-width="2"><path d="M27 106V73L50 53L73 73V106ZM97 111V86L119 68L141 86V111ZM161 107V53H212V107ZM228 105V78L251 57L274 78V105ZM336 104L342 55H358L364 104ZM339 55V41L350 32L361 41V55Z"/></g>
+<g id="lights" fill="#416282"><path d="M39 76h8v15h-8zm15 0h8v15h-8z"/><path d="M107 87h23v9h-23z"/><path d="M171 63h10v10h-10zm19 0h10v10h-10zm-19 18h10v10h-10zm19 0h10v10h-10z"/><path d="M241 78h20v15h-20z"/><path d="M343 43h14v9h-14zM364 46l56-19v34z"/></g>
+</svg>
+<div><span id="village"></span><strong id="stars"></strong></div></div>
+<div id="route" role="group" aria-label="Missões"></div>
+</section>
+<article id="challenge" aria-label="Desafio"></article>
+</main>
+<div id="storage" role="status"></div>
+<main id="classic" hidden><section><button id="reset">↻ Reiniciar</button><br>
+
+<small>ENGENHARIA ELÉCTRICA</small>
+<h1>Liga os <em>Pares</em></h1>
+<p>Associa cada símbolo ao nome do componente. Podes começar por qualquer carta.</p>
+<nav aria-label="Nível"><button value="4">Fácil</button><button value="6">Médio</button><button value="10">Difícil</button></nav>
+<div id="stats"><div>Pares<b id="pairs"></b></div><div>Movimentos<b id="moves"></b></div><div>Tempo<b id="time"></b></div><div>Pontos<b id="points"></b></div></div>
+<div id="best"></div>
+<button id="study">Consultar símbolos ↗</button></section><article><div id="board"></div><div id="info" role="status"></div></article></main>
+<div id="note">Simulação educativa de baixa tensão · Sem ligações reais ou certificação.</div><footer><details><summary>Como jogar</summary>Campanha · Cada acerto vale 100 pontos. Com 2, 3 ou 4 acertos ganhas 1, 2 ou 3 estrelas. O melhor resultado conta para a experiência (XP). As três primeiras repetições dão 2 XP cada. Revê erros sem ganhar XP ou acerta nos dois cenários do desafio para ganhar 10 XP uma vez. Mudar de missão reinicia o treino. Clássico · Toca nas cartas ou usa as setas e Enter. Cada tentativa com duas cartas conta como um movimento. Ganhas 100 pontos por par e perdes 10 por erro, até ao mínimo de zero. O recorde é a maior pontuação neste dispositivo, por nível. Mudar de nível inicia outra partida.</details><span id="offline"></span></footer>
+<dialog><small>NÍVEL COMPLETO</small><h2>Encontraste todos os pares!</h2><p id="result"></p><button id="again">Jogar de novo</button></dialog>
+<dialog id="guide"><form method="dialog"><button>Voltar ao jogo</button></form><h2>Guia de símbolos</h2><div id="list"></div></dialog><script src="jogo.js"></script></html>
+

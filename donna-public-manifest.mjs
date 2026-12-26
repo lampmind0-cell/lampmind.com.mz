@@ -66,7 +66,7 @@ export const MANIFEST=Object.freeze({
       "id": "liga-os-pares",
       "name": "Liga os Pares — Engenharia Eléctrica",
       "category": "Aplicativos",
-      "description": "Jogo didáctico para associar símbolos eléctricos aos nomes dos componentes e praticar a memória visual.",
+      "description": "Aprende símbolos e conceitos eléctricos num jogo didáctico: ilumina a vila através de cinco missões ou treina a memória no modo clássico.",
       "priceType": "free",
       "priceLabel": "Gratuito · 0 MZN",
       "availability": "available",
