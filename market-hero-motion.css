@@ -1,0 +1,18 @@
+/* Three matching hero photographs. Original photo remains the first and default. */
+#lm58-root .lm59-content .lm-shop-search-hero .lm-market-banner .lm-market-hero-gallery{position:absolute;inset:0 0 0 auto;margin:0;padding:0;width:32.5%;height:100%;isolation:isolate;overflow:hidden;pointer-events:none}
+#lm58-root .lm59-content .lm-shop-search-hero .lm-market-banner .lm-market-hero-gallery .lm-market-hero-image{position:absolute;inset:0!important;width:100%!important;height:100%!important;object-fit:cover;opacity:0;transition:opacity .42s ease-in-out;object-position:58% 28%;pointer-events:none}
+#lm58-root .lm59-content .lm-shop-search-hero .lm-market-banner .lm-market-hero-gallery[data-slide="0"] .lm-market-hero-image:nth-child(1),#lm58-root .lm59-content .lm-shop-search-hero .lm-market-banner .lm-market-hero-gallery[data-slide="1"] .lm-market-hero-image:nth-child(2),#lm58-root .lm59-content .lm-shop-search-hero .lm-market-banner .lm-market-hero-gallery[data-slide="2"] .lm-market-hero-image:nth-child(3){opacity:1}
+#lm58-root .lm59-content .lm-shop-search-hero .lm-market-banner .lm-market-hero-gallery .lm-market-hero-image:nth-child(2){object-position:49% 29%}
+#lm58-root .lm59-content .lm-shop-search-hero .lm-market-banner .lm-market-hero-gallery .lm-market-hero-image:nth-child(3){object-position:64% 28%}
+#lm58-root .lm-market-hero-dots{position:absolute;z-index:5;bottom:3px;right:5px;background:#102e51a6;display:flex;border-radius:99px;padding:1px 2px;gap:0;pointer-events:auto}
+#lm58-root .lm-market-hero-dots button{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;border:0!important;background:transparent!important;outline:none;padding:0!important;display:grid!important;place-items:center;position:relative;cursor:pointer}
+#lm58-root .lm-market-hero-dots button::before{content:'';display:block;width:7px;height:7px;border-radius:12px;background:#e4eff994;transition:width .2s,background .2s}
+#lm58-root .lm-market-hero-dots button[aria-pressed="true"]::before{width:14px;background:white}
+#lm58-root .lm-market-hero-dots button:focus-visible{outline:2px solid white;outline-offset:-3px;border-radius:99px}
+@media(max-width:680px){#lm58-root .lm59-content .lm-shop-search-hero .lm-market-banner .lm-market-hero-gallery{width:42.5%}#lm58-root .lm-market-hero-dots{bottom:2px;right:3px}#lm58-root .lm-market-hero-dots button{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important}}
+@media(max-width:340px){#lm58-root .lm59-content .lm-shop-search-hero .lm-market-banner .lm-market-hero-gallery{width:45%}}
+@media(prefers-reduced-motion:reduce){#lm58-root .lm-market-hero-gallery .lm-market-hero-image,#lm58-root .lm-market-hero-dots button::before{transition:none!important}}
+/* Keep indicators visually discreet while preserving accessible hit targets. */
+#lm58-root .lm59-content .lm-shop-search-hero .lm-market-banner .lm-market-hero-gallery .lm-market-hero-dots{background:#0c244e99;box-shadow:none;padding:0 2px!important;border-radius:30px;}
+#lm58-root .lm59-content .lm-shop-search-hero .lm-market-banner .lm-market-hero-gallery .lm-market-hero-dots button{background:transparent!important;border:0!important;box-shadow:none!important;color:inherit!important;border-radius:30px!important;width:27px!important;height:26px!important;min-width:27px!important;min-height:26px!important;padding:0!important}
+#lm58-root .lm59-content .lm-shop-search-hero .lm-market-banner .lm-market-hero-gallery .lm-market-hero-dots button:hover{background:#ffffff20!important}

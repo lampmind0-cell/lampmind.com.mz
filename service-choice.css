@@ -12,7 +12,7 @@
 .lm-service-choice-dialog .lm-choice-option:hover{border-color:#7eacd6;box-shadow:0 7px 24px #12365724;transform:translateY(-2px)}
 .lm-service-choice-dialog .lm-choice-option:focus-visible,.lm-service-choice-dialog .lm-choice-dialog-close:focus-visible{outline:3px solid #367ab6;outline-offset:3px}
 .lm-service-choice-dialog .lm-choice-option-visual{position:relative;isolation:isolate;height:170px;background:#dce9f3;overflow:hidden}
-.lm-service-choice-dialog .lm-choice-frame{position:absolute;inset:0;height:100%!important;width:100%!important;max-width:none!important;object-fit:cover;object-position:center;opacity:0;transform:scale(1.01);animation:lm-choice-frames 12s linear 2 both}
+.lm-service-choice-dialog .lm-choice-frame{position:absolute;inset:0;height:100%!important;width:100%!important;max-width:none!important;object-fit:cover;object-position:center;opacity:0;transform:scale(1.01);animation:lm-choice-frames 4.8s ease-in-out 1 both}
 .lm-service-choice-dialog .lm-choice-frame-0{opacity:1;animation-delay:0s;animation-name:lm-choice-first}
 .lm-service-choice-dialog .lm-choice-frame-1{animation-delay:0s;animation-name:lm-choice-second}
 .lm-service-choice-dialog .lm-choice-frame-2{animation-delay:0s;animation-name:lm-choice-third}
