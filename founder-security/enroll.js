@@ -15,7 +15,7 @@
   let client,factorId=null,busy=false,currentSection='dashboard',consultationTimer=null,consultationUntil=0;
   const display=id=>panels.forEach(p=>{$(p).hidden=p!==id});
   const sections=new Set(["dashboard","catalog","orders","clients","affiliates","partners","services","content","ai","feedback","notifications","security"]);
-  const clearMetrics=()=>document.querySelectorAll('[data-metric]').forEach(n=>n.textContent='');
+  const clearMetrics=()=>{document.querySelectorAll('[data-metric],[data-market-metric]').forEach(n=>n.textContent='');$('marketSnapshotMetrics').hidden=true;$('marketSnapshotStatus').textContent=''};
   const clearTimer=()=>{if(consultationTimer!==null)clearTimeout(consultationTimer);consultationTimer=null};
   const clearSummary=()=>{clearTimer();consultationUntil=0;clearMetrics();$('workspace').hidden=true;$('protectedContent').hidden=true;$('authCard').hidden=false;$('workspaceNotice').textContent='';currentSection='dashboard'};
   const renderSection=(section,focus)=>{currentSection=sections.has(section)?section:'dashboard';document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.id!=='section-'+currentSection);document.querySelectorAll('[data-section]').forEach(b=>{if(b.dataset.section===currentSection)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(focus)$('section-'+currentSection).querySelector('h2')?.focus({preventScroll:true})};
@@ -100,6 +100,12 @@
       const keys=["legacy_free_materials","legacy_applications","legacy_service_requests","legacy_feedback"];
       if(result?.access!=="read_only"||result?.native_payments_enabled!==false||keys.some(key=>!Number.isSafeInteger(result[key])||result[key]<0))throw Error("invalid-summary");
       document.querySelectorAll("[data-metric]").forEach(n=>{const key=n.dataset.metric;if(keys.includes(key))n.textContent=String(result[key])});
+      // Only the production founder's guarded RPC can read the cached verified source aggregate.
+      let market=null;try{const r=await client.rpc("lampmind_founder_market_snapshot");if(!r.error)market=r.data}catch(_){}
+      const snapshot=window.lmMarketSnapshot?.project(market)||{status:"unavailable",message:"Consulta comercial indisponível.",metrics:[]};
+      $("marketSnapshotStatus").textContent=snapshot.message;
+      if(snapshot.status==="ready"){document.querySelectorAll("[data-market-metric]").forEach(n=>{n.textContent=snapshot.metrics[Number(n.dataset.marketMetric)]||""});$("marketSnapshotMetrics").hidden=false;}
+
       $("authCard").hidden=true;$("workspace").hidden=false;$("workspaceNotice").textContent="";
       $("protectedContent").hidden=document.hidden;renderSection(section,focus);armTimer();
     }catch(_){clearSummary();tell("O servidor não autorizou esta consulta. Termina sessão e volta a autenticar-te para continuar.")}
@@ -113,3 +119,4 @@
   addEventListener("pagehide",()=>{remaskPassword();clearQR();clearSummary();$("code").value="";$("password").value="";$("email").value="";client=null;factorId=null});
   addEventListener("pageshow",e=>{if(e.persisted){remaskPassword();clearSummary();display("login");$("signout").hidden=true;tell("Inicia uma nova sessão para continuar.")}});
 })();
+
