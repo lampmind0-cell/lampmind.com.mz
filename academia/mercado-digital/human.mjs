@@ -59,18 +59,18 @@ export async function load({market=false}={}){
  })
  let prev=null,origin=null
  return function frame(name,time,speech=null){
-  const clip=speech?'Talk':({welcome:market?'Idle':'Wave',ask:'Think',explain:'Talk',point:'Idle',rest:'Idle'})[name]
+  const clip=speech&&!speech.narrated?'Talk':({welcome:market?'Idle':'Wave',ask:'Think',explain:'Talk',point:'Idle',rest:'Idle'})[name]
   const nodes=g.nodes.map(n=>({...n})),world=[]
   for(const sample of clips[clip])sample(nodes,speech?speech.time%35:time*(name==='ask'?2.5:1.45))
   if(time===0)origin=prev
-  const mix=Math.min(1,time*3)
+  const t=Math.min(1,time*2.4),mix=t*t*(3-2*t)
   if(origin&&mix<1)for(let i=0;i<80;i++)for(const k of ['translation','rotation','scale']){
    const a=origin[i][k],v=nodes[i][k],sign=k==='rotation'&&a.reduce((r,x,j)=>r+x*v[j],0)<0?-1:1
    const q=Array.from(v,(x,j)=>a[j]*(1-mix)+x*mix*sign)
    nodes[i][k]=k==='rotation'?q.map(x=>x/Math.hypot(...q)):q
   }
   prev=nodes
-  const point=name==='point'?mix:0
+  const point=name==='point'?mix*(speech?.narrated ? .92+.08*Math.cos(speech.time*1.8):1):0
   function walk(i,parent){
    let m=parent.multiply(local(nodes[i]))
    if(point){
@@ -82,7 +82,7 @@ export async function load({market=false}={}){
   }
   walk(89,new DOMMatrix())
   const mats=skin.joints.map((j,i)=>world[j].multiply(inv[i]).toFloat32Array())
-  const blink=Math.max(0,1-Math.abs(time-.55)*10)
+  const blink=Math.max(0,1-Math.abs((speech?speech.time%3.9:time)-.55)*10)
   for(const m of meshes){
    const {base,norm,weights,joints,eyes}=m
    const p=m.p??=new Float32Array(base.length),light=m.light??=new Float32Array(base.length/3)

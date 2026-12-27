@@ -33,17 +33,28 @@ const gesture=professor($('teacher'))
 const mouth=presentation(gesture)
 const labels=['Conceito','Exemplo',digital?'Prática':'Simular','Desafio']
 const synth=window.speechSynthesis
+// Local OS speech only. No recordings or external voice service. Voice name alone
+// may not establish gender: select an explicitly identified voice or let learner choose.
+let voiceChoice=null
 function voices(){
+ const previousVoice=voice?.voiceURI||null
  const list=(synth?.getVoices()||[]).filter(v=>v.localService===true&&/^pt(-|$)/i.test(v.lang))
- voice=window.SpeechSynthesisUtterance&&(list.find(v=>v.voiceURI===voice?.voiceURI)||portuguese(list))
+ const malePortuguese=list.find(v=>/^pt-(MZ|PT)$/i.test(v.lang)&&/\b(Duarte|António|Antonio|João|Joao|Manuel)\b/i.test(v.name))
  if(digital){
-  $('speaker').replaceChildren(...list.map((v,i)=>new Option(v.name+' · '+v.lang,i,false,v===voice)))
-  if(!voice)$('speaker').add(new Option('Sem voz local'))
-  $('speaker').disabled=$('speed').disabled=!voice
-  $('speaker').onchange=()=>{voice=list[$('speaker').selectedIndex];$('audio').textContent='Voz local · '+voice.lang}
- }
+  const menu=$('speaker')
+  if(voiceChoice===null&&malePortuguese)voiceChoice=malePortuguese.voiceURI
+  voice=list.find(x=>x.voiceURI===voiceChoice)||null
+  menu.replaceChildren(new Option('Leitura sem voz',''),...list.map(v=>new Option(v.name+' · '+v.lang,v.voiceURI,false,v===voice)))
+  menu.value=voice?.voiceURI||''
+  menu.onchange=()=>{guide.pause();stop();voiceChoice=menu.value;voice=list.find(x=>x.voiceURI===voiceChoice)||null;updateVoice()}
+ }else voice=malePortuguese||null
+ updateVoice(previousVoice!==(voice?.voiceURI||null))
+}
+function updateVoice(enable=true){
  $('narrate').disabled=$('speak').disabled=!voice
- $('audio').textContent=voice?'Voz local · '+voice.lang:'Voz local em português indisponível'
+ if(!voice||enable)$('narrate').checked=!!voice
+ $('audio').textContent=voice?'Voz do dispositivo · '+voice.lang:'Leitura por texto · escolhe uma voz local disponível'
+ if(!digital&&!voice)$('audio').textContent='Leitura por texto · sem voz masculina portuguesa identificada'
 }
 let manual=null,watchdog
 function stop(){
@@ -52,15 +63,18 @@ function stop(){
  speaking=false;$('speak').setAttribute('aria-pressed','false');$('speak').querySelector('span').textContent='Ouvir'
 }
 voices();synth?.addEventListener('voiceschanged',voices)
-$('speak').onclick=()=>{guide.pause();
+$('speak').onclick=()=>{
+ if(guide.isActive()){guide.listen();return}
+ guide.pause();
  if(speaking||!voice){stop();return}
- const u=new SpeechSynthesisUtterance(spoken(step.voice.text))
+ const u=new SpeechSynthesisUtterance(spoken((digital&&$('feedback').hidden&&$('text').textContent===guide.line()?guide.line():null)||step.voice.text))
  manual=u;u.lang=voice.lang;u.voice=voice;u.rate=.95
  u.onend=()=>{if(manual!==u)return;speaking=false;stop()};u.onerror=()=>{if(manual!==u)return;speaking=false;stop();$('audio').textContent='Leitura interrompida.'}
  speaking=true;$('speak').setAttribute('aria-pressed','true');$('speak').querySelector('span').textContent='Parar'
  watchdog=setTimeout(()=>{if(manual===u){stop();$('audio').textContent='Continua a leitura no quadro.'}},45000)
  gesture.speech(u);mouth.bind(u,'manual');try{synth.speak(u)}catch{u.onerror()}
 }
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
 addEventListener('pagehide',stop)
 function save(){
  try{localStorage.setItem('lampmind-academia-mercado-v1:progress:last',course);localStorage.setItem(key,JSON.stringify({lesson:course,...state}));$('save').textContent='Progresso guardado neste navegador'}
@@ -146,7 +160,7 @@ function show(data,automatic=false){
  $('back').disabled=i===0;$('next').textContent=i===3?'Rever aula ↺':'Seguinte →'
  const ctrl=$('control');ctrl.replaceChildren();feedback(step.answer)
  if(digital){
-  $('result').hidden=true
+  $('chart').classList.remove('money');$('equation').classList.remove('answer');$('result').hidden=true
   $('activity').removeAttribute('data-verdict')
   $('study').textContent=['Ver exemplo →','Praticar →','Ir à prática ↓','Responder ↓'][i]
   $('heading').textContent=['Ideia principal','Exemplo fictício','Pratica sem enviar dados','Testa o que aprendeste'][i]
