@@ -39,3 +39,6 @@
  .lm-model-dialog .lm-model-detail-preview{min-height:110px}
  .lm-model-dialog .lm-model-detail-preview>img{max-height:160px;object-fit:contain}
 }
+
+/* Personalização independente dos modelos: mesmo cartão e navegação horizontal. */
+.lm-model-custom .lm-custom-art{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:radial-gradient(circle at 78% 0%,#325879,#142f4c 67%);color:#fff;text-align:center;padding:12px}.lm-custom-symbol{display:grid;place-items:center;width:48px;height:48px;border:1px solid #ffda92;border-radius:50%;font-size:37px;line-height:1;font-weight:500;color:#ffda92}.lm-custom-caption{font-size:.76rem;letter-spacing:.04em;font-weight:700}.lm-model-custom .lm-model-more{color:#195b92;font-weight:750}.lm-custom-intro{font-weight:650}.lm-model-custom:focus-visible{outline:3px solid #cb8a25;outline-offset:2px}@media(max-width:680px){.lm-custom-symbol{width:36px;height:36px;font-size:28px}.lm-model-custom .lm-custom-art{gap:4px}}

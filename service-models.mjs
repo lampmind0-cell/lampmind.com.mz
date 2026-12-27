@@ -15,6 +15,10 @@ const languages=['pt','en','fr','es']
 const labels={
  "title":["Serviços e modelos","Services and templates","Services et modèles","Servicios y modelos"],
  "intro":["Cria documentos directamente. Nos outros serviços, personaliza a prévia e pede orçamento à LampMind.","Create documents directly; customise other service previews and request a quote.","Créez vos documents directement ; personnalisez les autres aperçus et demandez un devis.","Crea documentos directamente; personaliza las demás vistas previas y pide presupuesto."],
+ "custom":["Criar à medida","Create to order","Créer sur mesure","Crear a medida"],
+ "customDesc":["Tens uma ideia própria? Descreve-a ou junta uma amostra.","Have your own idea? Describe it or add a reference.","Vous avez une idée ? Décrivez-la ou joignez une référence.","¿Tienes una idea propia? Descríbela o añade una referencia."],
+ "customBadge":["O teu projecto","Your project","Votre projet","Tu proyecto"],
+ "customHint":["Sem modelo obrigatório","No template required","Sans modèle imposé","Sin modelo obligatorio"],
  "model":["Ver modelo","View template","Voir le modèle","Ver modelo"],
  "edit":["Personalizar prévia","Customise preview","Personnaliser l’aperçu","Personalizar vista previa"],"createDoc":["Criar documento","Create document","Créer un document","Crear documento"],
  "order":["Pedir orçamento","Request a quote","Demander un devis","Pedir presupuesto"],
@@ -154,7 +158,7 @@ function orderPanel(d,item,t,brief){
    document.body.append(a);a.click();status.textContent=t.saved
   }catch{status.textContent=t.error}finally{a.remove()}
  }
- if(['website','premium','chatbot'].includes(item.kind)){
+ if(!item.custom&&['website','premium','chatbot'].includes(item.kind)){
   const estimate=link(t.estimate,'./servicos-digitais.html?servico='+(item.kind==='chatbot'?'chatbot':'website')+'&modelo='+encodeURIComponent(item.id),'lm-model-secondary')
   estimate.addEventListener('click',e=>{if(e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&draftOpen(d)&&!confirm(t.leaveQuote))e.preventDefault()})
   f.append(estimate)
@@ -163,7 +167,7 @@ function orderPanel(d,item,t,brief){
  const back=button('← '+item.name,()=>{
   f.hidden=true;body.hidden=false;d.scrollTop=0;body.querySelector('.lm-model-actions button').focus()
  },'lm-model-secondary')
- if(!brief){f.prepend(back);body.hidden=true}d.append(f);d.scrollTop=0;focusRequest(f)
+ if(!brief&&body){f.prepend(back);body.hidden=true}d.append(f);d.scrollTop=0;focusRequest(f)
 }
 export function websiteRequest(id,brief,trigger){
  const source=groups.find(g=>g.id==='website').items.find(x=>x.id===id)
@@ -198,8 +202,28 @@ async function detail(item,trigger){
  if(item.kind==='document'){const sample=n('div','lm-model-doc-preview');sample.append(n('h3','',item.name));for(const section of (item.sections||TYPES[item.id].sections).slice(0,6))sample.append(n('p','',section));if(item.id==='sheet')sample.append(n('p','',t.columns));preview.replaceChildren(sample)}
  if(item.kind==='chatbot'){const sample=n('div','lm-model-chat-preview');sample.append(n('strong','',item.name),n('p','lm-chat-bubble',t.hello),n('p','lm-chat-user',t.more),n('p','lm-chat-bubble',item.description));preview.replaceChildren(sample)}
 }
+function customItem(group,t){return {id:group.id+'-medida',name:t[group.id]+' · '+t.custom,description:t.customDesc,kind:group.id,custom:true}}
+function customRequest(group,trigger){
+ if(dialog?.open)return;
+ const t=current(),item=customItem(group,t),d=n('dialog','lm-model-dialog'),header=n('header','lm-model-dialog-header');
+ dialog=d;d.lang=t.lang;d.setAttribute('aria-label',item.name);
+ header.append(n('div','lm-model-kicker',item.name),button(t.back,close,'lm-model-close'));
+ d.append(header);document.body.append(d);d.oncancel=e=>{e.preventDefault();close()};
+ d.onclose=()=>{d.remove();dialog=null;if(trigger.isConnected)trigger.focus()};
+ d.showModal();orderPanel(d,item,t);
+ const form=d.querySelector('.lm-model-request');form.prepend(n('p','lm-custom-intro',t.customDesc),n('p','lm-model-note',t.quote));
+}
+function customCard(group){
+ const t=current(),b=button('',()=>{if(group.id==='website'){remember(customItem(group,t));location.assign('./website-studio.html?modo=medida')}else customRequest(group,b)},'lm-model-card lm-model-custom');
+ b.dataset.model=group.id+'-medida';
+ const art=n('div','lm-model-art lm-custom-art');
+ const icon=n('span','lm-custom-symbol','+');icon.setAttribute('aria-hidden','true');
+ art.append(icon,n('span','lm-custom-caption',t.customBadge));
+ const info=n('div','lm-model-card-info');info.append(n('strong','',t.custom),n('small','',t.customHint),n('span','lm-model-more',(group.id==='website'?t.edit:t.order)+' →'));
+ b.append(art,info);return b
+}
 function card(source){const t=current(),item=localItem(source,t);const b=button('',()=>detail(source,b),'lm-model-card');b.dataset.model=item.id;const art=n('div','lm-model-art'),image=n('img');image.src=item.image;image.alt='';image.loading='lazy';art.append(image);if(item.kind==='premium'){art.classList.add('lm-pizza-preview');const alternate=n('img','lm-pizza-alternate');alternate.src=item.alternateImage;alternate.alt='';alternate.setAttribute('aria-hidden','true');alternate.loading='lazy';art.append(alternate)}if(item.kind==='document')art.append(n('span','lm-model-badge',item.name));if(item.kind==='chatbot')art.append(n('span','lm-model-badge','FAQ'));const info=n('div','lm-model-card-info');info.append(n('strong','',item.name),n('small','',item.brand||item.description),n('span','lm-model-more',(item.kind==='technical'?t.service:t.model)+' →'));b.append(art,info);return b}
-function render(root){const t=current();root.lang=t.lang;root.replaceChildren();const top=n('div','lm-model-heading');const heading=n('div');heading.append(n('h3','',t.title),n('p','',t.intro));top.append(heading);root.append(top);const tabs=n('div','lm-model-tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label',t.services);const rail=n('div','lm-model-rail');rail.tabIndex=0;rail.setAttribute('aria-label',t.title);const draw=()=>{rail.replaceChildren(...groups.find(x=>x.id===tab).items.map(card));for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.group===tab))};for(const g of groups){const b=button(t[g.id],()=>{tab=g.id;draw()},'lm-model-tab');b.dataset.group=g.id;tabs.append(b)}root.append(tabs,rail);draw()}
+function render(root){const t=current();root.lang=t.lang;root.replaceChildren();const top=n('div','lm-model-heading');const heading=n('div');heading.append(n('h3','',t.title),n('p','',t.intro));top.append(heading);root.append(top);const tabs=n('div','lm-model-tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label',t.services);const rail=n('div','lm-model-rail');rail.tabIndex=0;rail.setAttribute('aria-label',t.title);const draw=()=>{const group=groups.find(x=>x.id===tab);rail.replaceChildren(customCard(group),...group.items.map(card));for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.group===tab))};for(const g of groups){const b=button(t[g.id],()=>{tab=g.id;draw()},'lm-model-tab');b.dataset.group=g.id;tabs.append(b)}root.append(tabs,rail);draw()}
 function mount(){const slot=document.getElementById('lm-service-models');if(slot&&!slot.dataset.mounted){slot.dataset.mounted='true';render(slot);if(restoreGroup){restoreGroup=false;requestAnimationFrame(()=>requestAnimationFrame(()=>{const live=document.getElementById('lm-service-models');if(!live)return;live.scrollIntoView({block:'start',behavior:'instant'});restoreSelection(live);try{const url=new URL(location.href);url.searchParams.delete('modelGroup');history.replaceState(history.state,'',url.pathname+url.search+url.hash)}catch{}}))}}}
 if(!document.getElementById('website-form'))new MutationObserver(mount).observe(document.body,{childList:true,subtree:true});mount();
 function goServices(){const target=()=>{const s=document.getElementById('lm-service-models');if(s){s.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});return true}return false};if(target())return;location.hash='#loja';let tries=0;const i=setInterval(()=>{if(target()||++tries>40)clearInterval(i)},50)}
