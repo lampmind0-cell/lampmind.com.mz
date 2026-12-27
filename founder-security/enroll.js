@@ -15,7 +15,7 @@
   let client,factorId=null,busy=false,currentSection='dashboard',consultationTimer=null,consultationUntil=0;
   const display=id=>panels.forEach(p=>{$(p).hidden=p!==id});
   const sections=new Set(["dashboard","catalog","orders","clients","affiliates","partners","services","content","ai","feedback","notifications","security"]);
-  const clearMetrics=()=>{clearDonna();document.querySelectorAll('[data-metric],[data-market-metric]').forEach(n=>n.textContent='');$('marketSnapshotMetrics').hidden=true;$('marketSnapshotStatus').textContent=''};
+  const clearMetrics=()=>{clearDonna();document.querySelectorAll('[data-metric],[data-market-metric],[data-history-metric]').forEach(n=>n.textContent='');$('marketSnapshotMetrics').hidden=true;$('marketSnapshotStatus').textContent='';$('marketHistory').hidden=true;$('marketHistoryStatus').textContent=''};
   const clearTimer=()=>{if(consultationTimer!==null)clearTimeout(consultationTimer);consultationTimer=null};
   const clearSummary=()=>{clearTimer();consultationUntil=0;clearMetrics();$('workspace').hidden=true;$('protectedContent').hidden=true;$('authCard').hidden=false;$('workspaceNotice').textContent='';currentSection='dashboard'};
   const renderSection=(section,focus)=>{currentSection=sections.has(section)?section:'dashboard';document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.id!=='section-'+currentSection);document.querySelectorAll('[data-section]').forEach(b=>{if(b.dataset.section===currentSection)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(focus)$('section-'+currentSection).querySelector('h2')?.focus({preventScroll:true})};
@@ -105,6 +105,8 @@
       const snapshot=window.lmMarketSnapshot?.project(market)||{status:"unavailable",message:"Consulta comercial indisponível.",metrics:[]};
       $("marketSnapshotStatus").textContent=snapshot.message;
       if(snapshot.status==="ready"){document.querySelectorAll("[data-market-metric]").forEach(n=>{n.textContent=snapshot.metrics[Number(n.dataset.marketMetric)]||""});$("marketSnapshotMetrics").hidden=false;}
+
+      if(snapshot.status==="ready"&&snapshot.reconciliation){$("marketHistoryStatus").textContent=snapshot.reconciliation.message;document.querySelectorAll("[data-history-metric]").forEach(n=>{n.textContent=snapshot.reconciliation.metrics[Number(n.dataset.historyMetric)]||""});$("marketHistory").hidden=false;}
 
       $("authCard").hidden=true;$("workspace").hidden=false;$("workspaceNotice").textContent="";
       $("protectedContent").hidden=document.hidden;renderSection(section,focus);armTimer();
