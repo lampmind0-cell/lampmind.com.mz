@@ -2,7 +2,7 @@ import {creationGuidance} from './donna-creation-guidance.mjs';
 import {publicQuestion,MANIFEST} from './donna-knowledge.mjs';
 import {resolveNavigation,destinationFromQuestion,destinationUrl,navigatePublic,PUBLIC_DESTINATIONS} from './donna-navigation.mjs';
 import {resolveIntervention,interventionDescription,executeIntervention,consumeInterventionHandoff,actionText,capabilities,capabilityRequest} from './donna-intervention.mjs';
-const API='https://lampmind-donna-public.lampmind0.workers.dev/api/donna',SITEKEY='0x4AAAAAAHAeW9BnKMiKv_nT',LANGS=new Set(['pt','en','fr','es']);
+const API='https://fggxyjgwuybzagzzniwx.supabase.co/functions/v1/lm-donna-public-gemini',SITEKEY='0x4AAAAAAHEknMOl3G-unLx0',LANGS=new Set(['pt','en','fr','es']);
 const text={
  pt:{button:'Consultar Donna com IA',privacy:'Privacidade: só tema e idioma',notice:'A IA não recebe a conversa. A verificação de segurança usa dados técnicos do navegador. Consulta gratuita, conforme a disponibilidade. A autorização fica activa nesta sessão; podes desactivar em Responder sem IA.',checking:'A verificar…',challenge:'Confirma a verificação de segurança, se solicitada.',busy:'A preparar a resposta…',local:'IA indisponível neste momento. A resposta acima continua válida.',ai:'Com IA',fact:'Informação confirmada da LampMind',open:'Abrir recurso',cancel:'Cancelar',localOnly:'Responder sem IA',limit:'IA gratuita sujeita a disponibilidade.'},
  en:{button:'Ask Donna with AI',privacy:'Privacy: topic and language only',notice:'AI does not receive your conversation. The security check uses browser technical data. Free consultation subject to availability. Your permission remains active for this session; choose Answer without AI to turn it off.',checking:'Checking availability…',challenge:'Complete the security check if requested.',busy:'Donna is checking…',local:'AI unavailable at the moment. The answer above remains valid.',ai:'With AI',fact:'Verified LampMind information',open:'Open resource',cancel:'Cancel',localOnly:'Answer without AI',limit:'Free AI subject to availability.'},
@@ -151,25 +151,35 @@ function publicQuestionSafe(raw){
 }
 const safeRoute=r=>r===null||typeof r==='string'&&/^\/(?:#(?:loja|biblioteca|servicos|academia|produto-[a-z0-9-]+)|ebook-reader\.html\?book=free-[1-5]&from=(?:academia|produto)|servicos-digitais\.html\?servico=(?:website|chatbot))$/.test(r);
 const publicFailure={pt:{input:'Esta pergunta não foi enviada à IA por segurança.',status:'Não foi possível ligar à IA neste momento.',verify:'Não foi possível concluir a verificação de segurança. Tenta novamente.',provider:'A consulta à IA não foi concluída.'},en:{input:'This question was not sent to AI for safety.',status:'Could not connect to AI at the moment.',verify:'The security check could not be completed. Try again.',provider:'The AI consultation did not complete.'},fr:{input:'Cette question n’a pas été envoyée à l’IA par sécurité.',status:'Connexion à l’IA momentanément impossible.',verify:'Le contrôle de sécurité n’a pas abouti. Réessaie.',provider:'La consultation IA n’a pas abouti.'},es:{input:'Esta pregunta no se envió a la IA por seguridad.',status:'No se pudo conectar a la IA en este momento.',verify:'No se completó la verificación de seguridad. Inténtalo de nuevo.',provider:'No se completó la consulta de IA.'}};
+// Natural low-cost social replies, no provider call or history transfer.
+export function localSocial(raw,lang){
+ const q=norm(raw).replace(/['’]/g,' ').replace(/[.!?]+$/,'').trim(), kinds=[/^(?:oi|ola|bom dia|boa tarde|boa noite|hello|hi|bonjour|salut|hola)$/, /^(?:como (?:voce )?esta(?:s)?|como vai(?:s)?|tudo bem|how are you|comment ca va|como estas)$/, /^(?:(?:eu )?tenho uma duvida|posso perguntar|quero fazer uma pergunta|i have a question|can i ask something|j ai une question|tengo una pregunta)$/, /^(?:(?:muito )?obrigad[oa]|thanks|thank you|merci|gracias)$/], k=kinds.findIndex(r=>r.test(q));
+ const lines={pt:['Olá! Como posso ajudar-te hoje?','Estou pronta para ajudar-te. Obrigada por perguntares!','Claro! Faz a tua pergunta; estou aqui para te ajudar.','De nada! Se precisares de mais alguma coisa, estou por aqui.'],en:['Hello! How can I help you today?','I am ready to help. Thanks for asking!','Of course! Ask away; I am here to help.','You’re welcome! Let me know if you need anything else.'],fr:['Bonjour ! Comment puis-je t’aider ?','Je suis prête à t’aider. Merci de demander !','Bien sûr ! Pose ta question, je suis là pour t’aider.','Avec plaisir ! Je suis là si tu as besoin d’autre chose.'],es:['¡Hola! ¿Cómo puedo ayudarte hoy?','¡Estoy lista para ayudarte! Gracias por preguntar.','¡Claro! Haz tu pregunta; estoy aquí para ayudarte.','¡De nada! Estoy aquí si necesitas algo más.']};
+ return k>=0?lines[lang]?.[k]||lines.pt[k]:null;
+}
 window.lmDonnaAskPublic=async function(intent,raw,lang,commit){
  if(!LANGS.has(lang)||window.lmDonnaLocalOnly===true||['security','admin','language'].includes(intent)||resolveNavigation(raw).kind!=='none'||capabilityRequest(raw)||affirm.test(cleanReply(raw))||deny.test(cleanReply(raw)))return;
  const reply=latestReply(),body=document.getElementById('donna-body'),w=publicLabels[lang],question=publicQuestionSafe(raw);
  if(!reply||!body)return;
+ const social=localSocial(raw,lang);if(social){commit({source:'local',answer:social,lang,route:null});return}
  if(!question){commit({source:'local',detail:publicFailure[lang].input});return}
  active?.abort();const scope=new AbortController();active=scope;
  const box=el('div','lm-donna-ai-card'),status=el('p','lm-donna-ai-status',w.checking),widget=el('div','lm-donna-ai-turnstile'),cancel=el('button','lm-donna-ai-cancel',text[lang].cancel);status.setAttribute('role','status');cancel.type='button';cancel.addEventListener('click',()=>scope.abort(),{once:true});box.append(status,widget,cancel);reply.append(box);body.scrollTop=body.scrollHeight;
  let phase='status';try{
-  const availability=await getJSON(API+'/chat-status',{},18000,scope.signal);if(!availability.available||scope.signal.aborted)throw Error('unavailable');
+  // Only retry the idempotent status GET once. Never retry the provider POST or reuse a Turnstile token.
+  let availability;try{availability=await getJSON(API,{},12000,scope.signal)}catch(e){if(scope.signal.aborted)throw e;availability=await getJSON(API,{},12000,scope.signal)}
+if(scope.signal.aborted)return;if(!availability.available){const messages={pt:'A IA gratuita está indisponível neste momento. Podes continuar com orientação local.',en:'Free AI is currently unavailable. Local guidance is still available.',fr:'L’IA gratuite est indisponible. L’aide locale reste disponible.',es:'La IA gratuita no está disponible. Puedes continuar con orientación local.'};const ask={pt:'Posso ajudar-te a encontrar informação no site. Qual é a tua dúvida?',en:'I can help you find information on the site. What is your question?',fr:'Je peux t’aider à trouver des informations sur le site. Quelle est ta question ?',es:'Puedo ayudarte a encontrar información en el sitio. ¿Cuál es tu duda?'};commit({source:'local',detail:messages[lang],...(intent==='fallback'?{answer:ask[lang]}:{})});return}
   phase='verify';status.textContent=w.challenge;const token=await verify(widget,lang,scope.signal);if(scope.signal.aborted||!reply.isConnected||latestReply()!==reply)throw Error('cancelled');
   phase='provider';status.textContent=w.busy;
-  const out=await getJSON(API+'/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({requestId:crypto.randomUUID(),question,priorTopic:publicPrior,consent:true,verificationToken:token})},18000,scope.signal);
+  const out=await getJSON(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({requestId:crypto.randomUUID(),question,priorTopic:publicPrior,consent:true,verificationToken:token})},35000,scope.signal);
   if(scope.signal.aborted||!reply.isConnected||latestReply()!==reply)return;
   if((out.source!=='ai'&&out.source!=='local')||!LANGS.has(out.language)||typeof out.answer!=='string'||!out.answer.trim()||out.answer.length>1200||!safeRoute(out.route)||typeof out.topic!=='string')throw Error('unavailable');
   publicPrior=out.topic;
-  commit({source:out.source,answer:out.answer,lang:out.language,route:out.route});
+  const facts=out.source==='ai'&&Array.isArray(out.facts)&&out.facts.length<=3&&out.facts.every(f=>typeof f==='string'&&f.length<=500)?out.facts:[];commit({source:out.source,answer:out.answer,lang:out.language,route:out.route,facts});
  }catch{if(!scope.signal.aborted&&reply.isConnected&&latestReply()===reply)commit({source:'local',detail:publicFailure[lang][phase]})}
  finally{box.remove();if(active===scope)active=null}
 };
 
 
 if(typeof window.lmDonnaApplyPublicFilter==='function')queueMicrotask(consumeInterventionHandoff);
+
