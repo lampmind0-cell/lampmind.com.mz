@@ -13,3 +13,29 @@
 
 /* Pizzaria: reveal the actual editor template after a brief, optional food-image crossfade. */
 .lm-pizza-preview{position:relative;overflow:hidden}.lm-pizza-preview>img:first-child{object-position:center top}.lm-model-detail-preview.lm-pizza-preview{aspect-ratio:1000/690;min-height:0;display:block}.lm-model-detail-preview.lm-pizza-preview>img:first-child{height:100%;object-fit:contain;background:#f7efdf}.lm-pizza-preview .lm-pizza-alternate{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;pointer-events:none;opacity:0;animation:lm-pizza-reveal 3.5s ease-in-out 1 both}.lm-pizza-preview>img:first-child{transition:transform .3s ease}.lm-model-card:hover .lm-pizza-preview>img:first-child,.lm-model-card:focus-visible .lm-pizza-preview>img:first-child{transform:scale(1.035)}@keyframes lm-pizza-reveal{0%,20%{opacity:.95}70%,100%{opacity:0}}@media(prefers-reduced-motion:reduce){.lm-pizza-preview .lm-pizza-alternate{animation:none!important;opacity:0!important}.lm-pizza-preview>img:first-child{transition:none!important;transform:none!important}}
+
+.lm-model-request summary{cursor:pointer;line-height:1.45;padding:12px 0;color:#12599a;font-weight:600}
+.lm-model-request details[open]{display:grid;gap:10px}
+.lm-model-request :is(details,label,input,textarea){min-width:0}
+.lm-model-request :is(input,textarea){font-size:16px;width:100%;box-sizing:border-box}
+.lm-model-request [role=status]:empty{display:none}
+.lm-model-contact{display:inline-block;color:#07599e;text-decoration:underline;padding-block:10px;overflow-wrap:anywhere}
+.lm-model-dialog :is(.lm-model-primary,.lm-model-secondary,.lm-model-close){min-height:44px;box-sizing:border-box}
+.lm-model-dialog :focus-visible,#lm-service-models .lm-model-card:focus-visible{outline:3px solid #096abd;outline-offset:2px}
+.lm-model-dialog .lm-model-dialog-header{flex-wrap:wrap;position:sticky;top:0;z-index:3;background:white;padding-block:4px}
+.lm-model-dialog{scroll-padding-top:64px}
+
+.lm-model-dialog :is(.lm-model-request,.lm-model-dialog-body)[hidden]{display:none!important}
+
+.lm-model-dialog,.lm-model-dialog *{overflow-wrap:anywhere}
+.lm-model-dialog :is(.lm-model-dialog-header,.lm-model-actions){gap:8px}
+.lm-model-dialog :is(.lm-model-dialog-body,.lm-model-detail-preview,.lm-model-request,.lm-model-request>*,.lm-model-dialog-header>*){min-width:0}
+.lm-model-dialog :is(button,a){white-space:normal;max-width:100%;height:auto}
+.lm-model-request h3{scroll-margin-top:5rem}
+.lm-model-request h3:focus{outline:2px solid #096abd;outline-offset:2px}
+@media(max-width:480px){
+ .lm-model-dialog .lm-model-dialog-header{position:static}
+ .lm-model-dialog .lm-model-dialog-body{grid-template-columns:minmax(0,1fr)}
+ .lm-model-dialog .lm-model-detail-preview{min-height:110px}
+ .lm-model-dialog .lm-model-detail-preview>img{max-height:160px;object-fit:contain}
+}
