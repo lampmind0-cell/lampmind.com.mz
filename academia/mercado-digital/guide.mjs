@@ -13,7 +13,7 @@ const scripts=[
  ]]
 export function guided({$,gesture,stop,feedback,get,advance}){
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
- let active=false,index=0,ms=0,start,timer,token=0,utterance,paused=false,last=0,failed=false
+ let active=false,index=0,ms=0,start,timer,token=0,utterance,paused=false,last=0,failed=false,previousFront=-1,previousEquation=null
  const parts=()=>courses.find(m=>m.id===get().course)?.pages[get().state.i][3]??scripts[Number(get().course==='associacao-02')][get().state.i]
  const duration=()=>Math.max(4100,parts()[index].length*62)
  const key=()=>'lampmind-academia-mercado-v1:guide:'+get().course
@@ -35,7 +35,7 @@ export function guided({$,gesture,stop,feedback,get,advance}){
    }))
   }
   const tokens=[...e.children],n=Math.min(tokens.length,Math.floor(portion*tokens.length)+1)
-  tokens.forEach((word,i)=>word.style.opacity=i<n?'1':'0')
+  if(previousEquation!==e.firstElementChild||previousFront!==n){tokens.forEach((word,i)=>word.style.opacity=i<n?'1':'0');previousEquation=e.firstElementChild;previousFront=n}
   if(n===tokens.length)return 1
   const r=e.getBoundingClientRect()
   return (tokens[n-1].getBoundingClientRect().right-r.left)/Math.max(1,r.width)
@@ -49,7 +49,7 @@ export function guided({$,gesture,stop,feedback,get,advance}){
   for(const svg of [document.querySelector('.circuit'),$('pairBoard')])svg.style.clipPath='inset(0 '+(100-100*diagram)+'% 0 0)'
   gesture.target()
   $('meter').value=state.i+fraction
-  $('status').textContent=finished?'A tua vez':(paused?'Pausa':'Fala')+' · '+(index+1)+' de '+parts().length
+  $('status').textContent=finished?'A tua vez':(paused?'Pausa':utterance?'A narrar':'Explicação')+' · '+(index+1)+' de '+parts().length
   $('play').textContent=active?'Pausar':paused?'Retomar':'Iniciar aula'
  }
  let resumeAt=null
@@ -103,7 +103,7 @@ export function guided({$,gesture,stop,feedback,get,advance}){
    if(index+1<parts().length){index++;ms=0;run();return}
    if(state.i<3){index=ms=0;advance(state.i+1);run();return}
    active=false;cancel();store(true);paint(true);index=ms=0
-  },$('light').checked?100:55)
+  },$('light').checked?140:100)
  }
  $('play').onclick=()=>{if(active)return pause();failed=false;run()}
  $('narrate').onchange=()=>{if(active){pause();failed=false;run()}}

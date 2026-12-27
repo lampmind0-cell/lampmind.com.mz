@@ -7,7 +7,7 @@ function align(m,end,v,t){
  const u=[end.m41-m.m41,end.m42-m.m42,end.m43-m.m43],a=u[1]*v[2]-u[2]*v[1],b=u[2]*v[0]-u[0]*v[2],c=u[0]*v[1]-u[1]*v[0]
  return new DOMMatrix().translate(m.m41,m.m42,m.m43).rotateAxisAngle(a,b,c,t*rad*Math.atan2(Math.hypot(a,b,c),u.reduce((r,x,i)=>r+x*v[i],0))).translate(-m.m41,-m.m42,-m.m43).multiply(m)
 }
-export async function load(){
+export async function load({market=false}={}){
  const b=await (await fetch('./Professor-Realista-MIT-Movel.glb')).arrayBuffer()
  if(b.byteLength!==4748248)throw Error('GLB')
  const len=new DataView(b).getUint32(12,true),g=JSON.parse(new TextDecoder().decode(new Uint8Array(b,20,len))),offset=len+28
@@ -31,8 +31,18 @@ export async function load(){
  for(const m of g.materials){
   const im=g.images[g.textures[m.pbrMetallicRoughness.baseColorTexture.index].source],i=im.bufferView
   const img=await createImageBitmap(new Blob([new Uint8Array(b,view(i),g.bufferViews[i].byteLength)],{type:im.mimeType}))
-  const size=textures.length?512:1024,ctx=new OffscreenCanvas(size,size).getContext('2d')
-  ctx.drawImage(img,0,0,size,size);img.close();const pixels=ctx.getImageData(0,0,size,size).data
+  const size=textures.length?512:1024,textureCanvas=typeof OffscreenCanvas==='function'?new OffscreenCanvas(size,size):Object.assign(document.createElement('canvas'),{width:size,height:size}),ctx=textureCanvas.getContext('2d',{willReadFrequently:true})
+  ctx.drawImage(img,0,0,size,size);img.close()
+  // The original LampMind mark is composited into the shirt texture at a verified upper-left-chest UV island.
+  // It travels with the weighted clothing vertices and never floats on the screen.
+  if(textures.length===1){
+   try{
+    const response=await fetch(new URL('./marca.png',import.meta.url));if(!response.ok)throw Error('logo')
+    const badge=await createImageBitmap(await response.blob()),cx=.585*size,cy=.519*size,rx=.023*size,ry=.022*size
+    ctx.save();ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);ctx.clip();ctx.drawImage(badge,cx-rx,cy-ry,rx*2,ry*2);ctx.restore();badge.close()
+   }catch{/* Preserve the coat and lesson if the mark fails to decode. */}
+  }
+  const pixels=ctx.getImageData(0,0,size,size).data
   const factor=m.pbrMetallicRoughness.baseColorFactor
   if(factor)for(let k=0;k<3;k++){
    const lut=Uint8ClampedArray.from({length:256},(_,v)=>{
@@ -49,7 +59,7 @@ export async function load(){
  })
  let prev=null,origin=null
  return function frame(name,time,speech=null){
-  const clip=speech?'Talk':({welcome:document.body.classList.contains('market')?'Idle':'Wave',ask:'Think',explain:'Talk',point:'Idle',rest:'Idle'})[name]
+  const clip=speech?'Talk':({welcome:market?'Idle':'Wave',ask:'Think',explain:'Talk',point:'Idle',rest:'Idle'})[name]
   const nodes=g.nodes.map(n=>({...n})),world=[]
   for(const sample of clips[clip])sample(nodes,speech?speech.time%35:time*(name==='ask'?2.5:1.45))
   if(time===0)origin=prev
@@ -75,7 +85,8 @@ export async function load(){
   const blink=Math.max(0,1-Math.abs(time-.55)*10)
   for(const m of meshes){
    const {base,norm,weights,joints,eyes}=m
-   const p=m.p=new Float32Array(base.length),light=m.light=new Float32Array(base.length/3)
+   const p=m.p??=new Float32Array(base.length),light=m.light??=new Float32Array(base.length/3)
+   p.fill(0);light.fill(0)
    for(let i=0,v=0;i<p.length;i+=3,v++){
     let x=base[i],y=base[i+1],z=base[i+2]
     if(m.lips&&speech)for(let j=0;j<2;j++){

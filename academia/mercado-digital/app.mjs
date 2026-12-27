@@ -166,7 +166,7 @@ function route(){
  $('classroom').hidden=$('exit').hidden=n<0
  $('academy').hidden=$('local').hidden=n>=0
  if(n<0){
-  let done=0
+  gesture.suspend();let done=0
   ids.forEach((id,i)=>{
    let raw
    try{raw=localStorage.getItem('lampmind-academia-mercado-v1:progress:'+id)}catch{}
@@ -181,7 +181,7 @@ function route(){
   document.title=(digital?'Mercado digital':'Circuitos')+' · LampMind Academia'
   $('courseTitle').focus()
  }else{
-  changeCourse(digital?n:n===1)
+  gesture.resume();changeCourse(digital?n:n===1)
   document.title=$('title').textContent+' · LampMind Academia'
   $('title').focus()
  }
