@@ -1,53 +1,46 @@
-/* Academy landing: editorial covers from existing authentic approved imagery.
-   No course, availability, pricing, lesson, or checkout changes. */
-.main .lm-academy-page .lm-academy-welcome{
- display:flex;align-items:center;justify-content:space-between;gap:20px;
- padding:clamp(16px,2.2vw,28px);border:1px solid #d2e0ed;border-radius:16px;
- background:linear-gradient(115deg,#f8fbff,#e9f0fb)
-}
-.main .lm-academy-page .lm-academy-summary{flex:0 0 175px;padding:14px;border-left:3px solid #d8a73c;background:#fff;border-radius:10px;color:#163b58}
-.main .lm-academy-page .lm-academy-summary strong{display:block;font-size:23px;line-height:1.2}
-.main .lm-academy-page .lm-academy-summary span{display:block;margin-top:5px;font-size:12px;line-height:1.45;color:#4e657c}
-.main .lm-academy-page .lm-academy-section-title{margin:0 0 12px}
-.main .lm-academy-page .lm-academy-section-title h2{margin:0 0 4px}
-.main .lm-academy-page .lm-academy-section-title p{margin:0}
-.main .lm-academy-page .lm-academy-course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.8vw,22px)}
-.main .lm-academy-page .lm-academy-course-grid .lm-quality-course{
- display:flex;flex-direction:column;align-items:stretch;gap:0!important;overflow:hidden;
- padding:0!important;border:1px solid #dce5f0!important;border-radius:15px!important;
- background:#fff;box-shadow:0 4px 18px #1837540b!important
-}
-.main .lm-academy-page .lm-academy-course-grid .lm-academy-cover{
- position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;
- width:100%;aspect-ratio:4/3;padding:0!important;border-radius:0;overflow:hidden;
- background:#0c223f;min-width:0
-}
-.main .lm-academy-page .lm-academy-course-grid .lm-academy-cover img{display:block;max-height:none!important;height:100%;width:100%;object-fit:contain;border-radius:0}
-.main .lm-academy-page .lm-academy-course-grid .lm-academy-cover-machines img{object-fit:contain}
-.main .lm-academy-page .lm-academy-course-grid .lm-academy-cover-market{
- display:grid;grid-template-rows:auto minmax(0,1fr) auto;align-items:stretch;
- background:radial-gradient(ellipse at 100% 105%,#1e577f 0%,transparent 55%),linear-gradient(145deg,#0a1c34,#163651);
- padding:4% 4% 3%!important;gap:7px;box-sizing:border-box
-}
-.main .lm-academy-page .lm-academy-cover-name{position:relative;z-index:1;color:#fff;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:end}
-.main .lm-academy-page .lm-academy-cover-name span{grid-column:1/-1;font-size:clamp(9px,1vw,13px);font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:#eaca7c}
-.main .lm-academy-page .lm-academy-cover-name strong{font-size:clamp(24px,3.2vw,48px);line-height:.99;letter-spacing:-.03em;color:#fff}
-.main .lm-academy-page .lm-academy-cover-name small{justify-self:end;text-align:right;font-size:clamp(10px,1.3vw,15px);line-height:1.25;max-width:155px;color:#f4c970;font-weight:750;border-left:1px solid #e0ae4b;padding-left:8px}
-.main .lm-academy-page .lm-academy-cover-screen{min-height:0;border:1px solid #54799b;border-radius:8px;overflow:hidden;background:#c9d5e0;box-shadow:0 12px 24px #050f2380}
-.main .lm-academy-page .lm-academy-course-grid .lm-academy-cover-screen img{object-fit:contain}
-.main .lm-academy-page .lm-academy-course-body{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:8px;padding:clamp(14px,2vw,20px)}
-.main .lm-academy-page .lm-academy-course-body h2{margin:0!important}
-.main .lm-academy-page .lm-academy-course-body p{margin:0!important}
-.main .lm-academy-page .lm-academy-course-body .lm-academy-link{margin-top:auto;align-self:stretch;display:flex;align-items:center;justify-content:center;text-align:center}
-.main .lm-academy-page .lm-academy-course-body .lm-quality-course-goals{margin:2px 0 8px}
-@media(max-width:720px){
- .main .lm-academy-page .lm-academy-course-grid{grid-template-columns:minmax(0,1fr)}
- .main .lm-academy-page .lm-academy-welcome{display:grid;gap:12px}
- .main .lm-academy-page .lm-academy-summary{padding:10px;display:flex;gap:10px;align-items:center}
- .main .lm-academy-page .lm-academy-summary strong{font-size:17px;white-space:nowrap}
- .main .lm-academy-page .lm-academy-summary span{margin:0}
- .main .lm-academy-page .lm-academy-cover-name strong{font-size:clamp(28px,8vw,48px)}
-}
-
+/* The Academy catalogue adopts the Marketplace card system: identical 4:3 image,
+   four/three/two-column grid, compact type and metadata. No delegated shop events. */
+.main .lm-academy-page .lm-academy-welcome{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(12px,1.8vw,20px);border:1px solid #d2e0ed;border-radius:14px;background:linear-gradient(115deg,#f8fbff,#e9f0fb)}
+.main .lm-academy-page .lm-academy-welcome p{margin:0 0 10px}
+.main .lm-academy-page .lm-academy-summary{flex:0 0 172px;padding:10px;border-left:3px solid #d8a73c;background:#fff;border-radius:10px;color:#163b58}
+.main .lm-academy-page .lm-academy-summary strong{display:block;font-size:19px;line-height:1.2}
+.main .lm-academy-page .lm-academy-summary span{display:block;margin-top:4px;font-size:12px;line-height:1.35;color:#4e657c}
+.main .lm-academy-page .lm-academy-section-title{margin:0 0 8px}
+.main .lm-academy-page .lm-academy-section-title h2,.main .lm-academy-page .lm-academy-section-title p{margin:0 0 4px}
+.main .lm-academy-page .lm-academy-course-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:stretch}
+.main .lm-academy-page .lm-academy-course-grid>.lm59-card{min-width:0;border:1px solid #e6edf3;border-radius:15px;background:#fff;box-shadow:0 4px 16px #142e540d;overflow:hidden}
+.main .lm-academy-page .lm-academy-course-grid .lm59-cardlink{display:flex;height:100%;flex-direction:column;text-align:left;text-decoration:none;color:inherit;background:#fff;border:0;padding:0;overflow:hidden;box-sizing:border-box}
+.main .lm-academy-page .lm-academy-course-grid .lm59-cardlink:focus-visible{outline:3px solid #095ca8!important;outline-offset:-3px}
+.main .lm-academy-page .lm-academy-course-grid .lm-academy-cover{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/3;height:auto;min-height:0;min-width:0;padding:0;border:0;border-radius:0;overflow:hidden;background:#102441}
+.main .lm-academy-page .lm-academy-course-grid .lm-academy-cover img{display:block;max-height:none;height:100%;width:100%;object-fit:contain;border-radius:0}
+.main .lm-academy-page .lm-academy-course-grid .lm-academy-cover-market{display:grid;grid-template-rows:auto minmax(0,1fr) auto;align-items:stretch;background:radial-gradient(ellipse at 100% 105%,#1e577f 0%,transparent 55%),linear-gradient(145deg,#0a1c34,#163651);padding:4% 4% 3%;gap:4px;box-sizing:border-box;container-type:inline-size}
+.main .lm-academy-page .lm-academy-cover-name{position:relative;z-index:1;color:#fff;display:grid;grid-template-columns:auto 1fr;gap:2px 5px;align-items:end}
+.main .lm-academy-page .lm-academy-cover-name span{grid-column:1/-1;font-size:clamp(7px,4cqw,10px);font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:#eaca7c;line-height:1.15}
+.main .lm-academy-page .lm-academy-cover-name strong{font-size:clamp(17px,11cqw,30px);line-height:.99;letter-spacing:-.03em;color:#fff}
 .main .lm-academy-page .lm-academy-cover-name em{color:#f2c36e;font-style:normal}
-.main .lm-academy-page .lm-academy-cover-caption{color:#e6c580;font-size:clamp(9px,1vw,12px);letter-spacing:.02em;font-weight:650;text-align:right;line-height:1.25}
+.main .lm-academy-page .lm-academy-cover-name small{justify-self:end;text-align:right;font-size:clamp(7px,4.4cqw,11px);line-height:1.25;color:#f4c970;font-weight:700;border-left:1px solid #e0ae4b;padding-left:4px}
+.main .lm-academy-page .lm-academy-cover-screen{min-height:0;border:1px solid #54799b;border-radius:5px;overflow:hidden;background:#c9d5e0;box-shadow:0 6px 12px #050f2360}
+.main .lm-academy-page .lm-academy-cover-caption{color:#e6c580;font-size:clamp(7px,3.7cqw,10px);font-weight:650;text-align:right;line-height:1.15}
+.main .lm-academy-page .lm-academy-course-grid .lm58-cardbody{display:flex;flex:1;flex-direction:column;gap:3px;padding:9px;min-width:0}
+.main .lm-academy-page .lm-academy-course-grid .lm-market-card-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 6px}
+.main .lm-academy-page .lm-academy-course-grid .lm-product-category{color:#37618a;font-size:11px;font-weight:650;letter-spacing:.07em;text-transform:uppercase}
+.main .lm-academy-page .lm-academy-course-grid .lm-card-badge{display:inline-flex;align-items:center;max-width:100%;white-space:normal;padding:2px 6px;border-radius:999px;background:#dfefe6;color:#17603e;font-size:10px;line-height:1.35;font-weight:650}
+.main .lm-academy-page .lm-academy-course-grid .lm58-cardbody h3{font-size:15px!important;line-height:1.35!important;font-weight:600!important;color:#102844;margin:0}
+.main .lm-academy-page .lm-academy-course-grid .lm59-price{margin:auto 0 0;padding-top:3px;font-size:15px!important;line-height:1.35!important;font-weight:650!important;color:#17603e!important}
+.main .lm-academy-page .lm-academy-course-grid .lm-product-meta{font-size:11px;color:#4d6880;line-height:1.35}
+.main .lm-academy-page .lm-academy-course-grid .lm59-more{display:flex;align-items:center;min-height:28px;color:#1264b3;font-size:13px;line-height:1.35;font-weight:600}
+.main .lm-academy-page .lm-academy-course-grid .lm59-cardlink:hover .lm59-more{text-decoration:underline;text-underline-offset:3px}
+.main .lm-academy-page .lm-academy-course-note{margin:8px 0;color:#4e657c;font-size:12px!important;line-height:1.45!important}
+.main .lm-academy-page .lm-academy-course-details{border:1px solid #e0e8f0;border-radius:10px;background:#fff;padding:10px 12px;color:#153b61}
+.main .lm-academy-page .lm-academy-course-details summary{cursor:pointer;font-weight:650;min-height:30px;line-height:30px;font-size:13px}
+.main .lm-academy-page .lm-academy-course-details div{padding-top:8px}
+@media(max-width:1050px){.main .lm-academy-page .lm-academy-course-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){
+ .main .lm-academy-page .lm-academy-course-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .main .lm-academy-page .lm-academy-welcome{display:grid;gap:8px}
+ .main .lm-academy-page .lm-academy-summary{display:flex;gap:8px;align-items:center}
+ .main .lm-academy-page .lm-academy-summary strong{font-size:16px;white-space:nowrap}
+ .main .lm-academy-page .lm-academy-summary span{margin:0}
+ .main .lm-academy-page .lm-academy-course-grid .lm58-cardbody{padding:7px;gap:3px}
+ .main .lm-academy-page .lm-academy-course-grid .lm58-cardbody h3,.main .lm-academy-page .lm-academy-course-grid .lm59-price{font-size:14px!important;line-height:1.37!important}
+}
