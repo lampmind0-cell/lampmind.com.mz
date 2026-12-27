@@ -15,7 +15,7 @@
   let client,factorId=null,busy=false,currentSection='dashboard',consultationTimer=null,consultationUntil=0;
   const display=id=>panels.forEach(p=>{$(p).hidden=p!==id});
   const sections=new Set(["dashboard","catalog","orders","clients","affiliates","partners","services","content","ai","feedback","notifications","security"]);
-  const clearMetrics=()=>{document.querySelectorAll('[data-metric],[data-market-metric]').forEach(n=>n.textContent='');$('marketSnapshotMetrics').hidden=true;$('marketSnapshotStatus').textContent=''};
+  const clearMetrics=()=>{clearDonna();document.querySelectorAll('[data-metric],[data-market-metric]').forEach(n=>n.textContent='');$('marketSnapshotMetrics').hidden=true;$('marketSnapshotStatus').textContent=''};
   const clearTimer=()=>{if(consultationTimer!==null)clearTimeout(consultationTimer);consultationTimer=null};
   const clearSummary=()=>{clearTimer();consultationUntil=0;clearMetrics();$('workspace').hidden=true;$('protectedContent').hidden=true;$('authCard').hidden=false;$('workspaceNotice').textContent='';currentSection='dashboard'};
   const renderSection=(section,focus)=>{currentSection=sections.has(section)?section:'dashboard';document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.id!=='section-'+currentSection);document.querySelectorAll('[data-section]').forEach(b=>{if(b.dataset.section===currentSection)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(focus)$('section-'+currentSection).querySelector('h2')?.focus({preventScroll:true})};
@@ -111,6 +111,31 @@
     }catch(_){clearSummary();tell("O servidor não autorizou esta consulta. Termina sessão e volta a autenticar-te para continuar.")}
     finally{lock(false)}
   }
+  // Private founder-only experiment; normal authenticated session stays in memory.
+  let donnaEpoch=0;
+  function clearDonna(){donnaEpoch++;$("donnaFounderQuestion").value="";$("donnaFounderConsent").checked=false;$("donnaFounderAnswer").textContent="";$("donnaFounderStatus").textContent="Disponibilidade por confirmar."}
+  $("donnaFounderVerify").addEventListener("click",async()=>{
+    if(busy||!client||$("workspace").hidden||$("protectedContent").hidden||currentSection!=="ai"||Date.now()>=consultationUntil)return;
+    const myClient=client,epoch=++donnaEpoch,btn=$("donnaFounderVerify");btn.disabled=true;$("donnaFounderStatus").textContent="A verificar acesso ao modelo, sem gerar texto…";
+    try{const r=await myClient.functions.invoke("lm-donna-founder-preview",{body:{mode:"verify"}});if(epoch!==donnaEpoch||client!==myClient||$("workspace").hidden||$("protectedContent").hidden||currentSection!=="ai"||Date.now()>=consultationUntil)return;
+      if(r.error||r.data?.status!=="metadata_verified")throw Error();
+      $("donnaFounderStatus").textContent="Ligação Gemini confirmada (metadados). Quota e geração ainda por confirmar.";
+    }catch(_){if(epoch===donnaEpoch&&client===myClient)$("donnaFounderStatus").textContent="Ligação Gemini indisponível ou não autorizada."}
+    finally{if(epoch===donnaEpoch)btn.disabled=false}
+  });
+  $("donnaFounderForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    if(busy||!client||$("workspace").hidden||$("protectedContent").hidden||currentSection!=="ai"||Date.now()>=consultationUntil||!$("donnaFounderConsent").checked)return;
+    const question=$("donnaFounderQuestion").value.trim(),language=$("donnaFounderLang").value,topic=$("donnaFounderTopic").value,epoch=++donnaEpoch;
+    const myClient=client,btn=$("donnaFounderAsk");if(btn.disabled)return;btn.disabled=true;$("donnaFounderConsent").checked=false;$("donnaFounderQuestion").value="";$("donnaFounderAnswer").textContent="";$("donnaFounderStatus").textContent="A verificar acesso e quota gratuita…";
+    try{
+      const r=await myClient.functions.invoke("lm-donna-founder-preview",{body:{requestId:crypto.randomUUID(),question,language,topic,consent:true}});
+      if(epoch!==donnaEpoch||client!==myClient||$("workspace").hidden||$("protectedContent").hidden||currentSection!=="ai"||Date.now()>=consultationUntil)return;
+      if(r.error||r.data?.source!=="ai"||typeof r.data?.answer!=="string"||r.data.answer.length>1200)throw Error("unavailable");
+      $("donnaFounderStatus").textContent="Resposta fundamentada com IA";$("donnaFounderAnswer").textContent=r.data.answer;
+    }catch(_){if(epoch===donnaEpoch&&client===myClient)$("donnaFounderStatus").textContent="IA indisponível, quota ou autorização por confirmar. Nenhuma resposta simulada."}
+    finally{if(epoch===donnaEpoch)btn.disabled=false}
+  });
   $("summaryBtn").addEventListener("click",()=>void loadSummary("dashboard",{focus:true}));
   $("adminNav").addEventListener("click",e=>{const button=e.target.closest("button[data-section]");if(!button||$("workspace").hidden)return;void loadSummary(button.dataset.section,{focus:true})});
   $("refreshSummary").addEventListener("click",()=>{if(!$("workspace").hidden)void loadSummary(currentSection)});
@@ -119,4 +144,5 @@
   addEventListener("pagehide",()=>{remaskPassword();clearQR();clearSummary();$("code").value="";$("password").value="";$("email").value="";client=null;factorId=null});
   addEventListener("pageshow",e=>{if(e.persisted){remaskPassword();clearSummary();display("login");$("signout").hidden=true;tell("Inicia uma nova sessão para continuar.")}});
 })();
+
 
