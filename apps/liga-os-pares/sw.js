@@ -1,5 +1,5 @@
 /* Isolated LampMind game cache; increment on every new app release. */
-const prefix='lampmind-liga-os-pares:'+self.registration.scope+':',version=prefix+'2.0.0-release';
+const prefix='lampmind-liga-os-pares:'+self.registration.scope+':',version=prefix+'2.0.0-navigation';
 const assetNames=['./','index.html','jogo.js','estilo.css','manifest.webmanifest','logo.svg','192.png','512.png','apple-touch-icon.png'];
 const scope=new URL(self.registration.scope),assets=assetNames.map(p=>new URL(p,scope).href),allowed=new Set(assets);
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(assets))));

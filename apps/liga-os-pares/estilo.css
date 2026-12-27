@@ -180,3 +180,6 @@ header{padding:13px 0}
 @media(max-width:350px){#classic h1{font-size:21px}}
 #campaign .choices button.right i{background:#006544;color:white}
 #campaign .choices button.wrong i{background:#8b3210;color:white}
+
+.lm-game-return{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:7px 12px;border:1px solid #10295250;border-radius:30px;color:#102952;background:#fff;text-decoration:none;font:650 14px/1.2 system-ui;text-align:center;white-space:nowrap}.lm-game-return:hover{background:#d7eaff}
+@media(max-width:560px){.lm-game-return{padding:7px 9px;font-size:13px;white-space:normal}header strong{font-size:16px;min-width:0;gap:4px}}
