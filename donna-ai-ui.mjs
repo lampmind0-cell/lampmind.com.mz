@@ -137,6 +137,7 @@ window.lmDonnaEnhance=function(intent,raw,lang,updateReply){
 
  reply.append(card);body.scrollTop=body.scrollHeight;
 }
+window.lmDonnaClearPending=()=>{clearNavigation();active?.abort();active=null};
 let publicPrior=null;
 const publicLabels={
  pt:{checking:'A verificar disponibilidade…',challenge:'Confirma a verificação de segurança, se solicitada.',busy:'A Donna está a pensar…',local:'Orientação local · IA indisponível',ai:'Com IA',open:'Abrir recurso'},
@@ -175,7 +176,7 @@ if(scope.signal.aborted)return;if(!availability.available){const messages={pt:'A
   if(scope.signal.aborted||!reply.isConnected||latestReply()!==reply)return;
   if((out.source!=='ai'&&out.source!=='local')||!LANGS.has(out.language)||typeof out.answer!=='string'||!out.answer.trim()||out.answer.length>1200||!safeRoute(out.route)||typeof out.topic!=='string')throw Error('unavailable');
   publicPrior=out.topic;
-  const facts=out.source==='ai'&&Array.isArray(out.facts)&&out.facts.length<=3&&out.facts.every(f=>typeof f==='string'&&f.length<=500)?out.facts:[];commit({source:out.source,answer:out.answer,lang:out.language,route:out.route,facts});
+  const facts=out.source==='ai'&&Array.isArray(out.facts)&&out.facts.length<=3&&out.facts.every(f=>typeof f==='string'&&f.length<=500)?out.facts:[];const safeReasons=['format','incomplete','unsupported','unavailable'];const msg=out.source==='local'&&safeReasons.includes(out.reason)?({pt:'A IA não forneceu uma resposta que eu pudesse confirmar. Esta orientação é local.',en:'AI did not provide an answer I could verify. This guidance is local.',fr:'L’IA n’a pas fourni de réponse vérifiable. Cette aide est locale.',es:'La IA no proporcionó una respuesta verificable. Esta orientación es local.'})[lang]:undefined;commit({source:out.source,answer:out.answer,lang:out.language,route:out.route,facts,detail:msg});
  }catch{if(!scope.signal.aborted&&reply.isConnected&&latestReply()===reply)commit({source:'local',detail:publicFailure[lang][phase]})}
  finally{box.remove();if(active===scope)active=null}
 };
