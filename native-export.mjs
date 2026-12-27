@@ -1,4 +1,4 @@
-import{TYPES,progress,validateDraft,computeRows}from './document-model.mjs';
+import{TYPES,progress,validateDraft,computeRows,pageOptions}from './document-model.mjs';
 const UTF=new TextEncoder(),enc=s=>UTF.encode(s);
 const XML='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
 const x=s=>String(s??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
@@ -32,9 +32,19 @@ function common(d,root,partType){
 const corePart=['docProps/core.xml','application/vnd.openxmlformats-package.core-properties+xml'];
 const isDraft=d=>{const p=progress(d);return !(p.reviewed&&p.complete===p.total&&p.validTitle)};
 const paras=s=>String(s??'').split(/\r?\n/);
-const wp=(s,style='Normal')=>'<w:p><w:pPr><w:pStyle w:val="'+style+'"/></w:pPr><w:r><w:t xml:space="preserve">'+x(s)+'</w:t></w:r></w:p>';
+const wp=(s,style='Normal',pageBreak=false)=>'<w:p><w:pPr><w:pStyle w:val="'+style+'"/>'+(pageBreak?'<w:pageBreakBefore/>':'')+'</w:pPr><w:r><w:t xml:space="preserve">'+x(s)+'</w:t></w:r></w:p>';
 const styles=XML+'<w:styles xmlns:w="'+W+'"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:sz w:val="22"/><w:color w:val="183957"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="140" w:line="280" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style><w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:qFormat/><w:pPr><w:spacing w:before="260" w:after="180"/></w:pPr><w:rPr><w:b/><w:sz w:val="48"/><w:color w:val="12395C"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:spacing w:before="260" w:after="100"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:sz w:val="30"/><w:color w:val="164875"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Caption"><w:name w:val="Caption"/><w:basedOn w:val="Normal"/><w:rPr><w:i/><w:sz w:val="18"/><w:color w:val="54728D"/></w:rPr></w:style></w:styles>';
-// PNG decode conversion done by browser; no remote fetch. Container stores only PNG.
+// Native Word layout shares the same fixed author-selected page options as the HTML/PDF preview.
+ function wordLayout(d){
+  const p=pageOptions(d),margin={normal:1134,narrow:680,wide:1587}[p.margin],line={regular:372,double:480,compact:300}[p.spacing];
+  const font=p.font==='sans'?'Arial':'Georgia',align=p.align==='justify'?'both':'left';
+  return {margin,header:Math.min(720,Math.floor(margin/2)),breaks:new Set(p.breaks),
+   styles:styles.replace('w:ascii="Calibri" w:hAnsi="Calibri"','w:ascii="'+font+'" w:hAnsi="'+font+'"')
+    .replace('<w:sz w:val="22"/>','<w:sz w:val="24"/>')
+    .replace('w:line="280" w:lineRule="auto"/>','w:line="'+line+'" w:lineRule="auto"/><w:jc w:val="'+align+'"/>')
+  };
+ }
+ // PNG decode conversion done by browser; no remote fetch. Container stores only PNG.
 export async function rasterPng(fig){
  if(!fig||!/^data:image\/(png|jpeg|webp);base64,/.test(fig.data))throw Error('Figura inválida.');
  const b64=fig.data.split(',')[1],raw=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
@@ -58,12 +68,12 @@ function docxFigure(img,id,rid){
  return '<w:p><w:r><w:drawing><wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" distT="0" distB="0" distL="0" distR="0"><wp:extent cx="'+cx+'" cy="'+cy+'"/><wp:docPr id="'+id+'" name="Figura '+id+'" descr="'+x(img.caption)+'"/><a:graphic xmlns:a="'+A+'"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="0" name="Figura '+id+'"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="'+rid+'"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+cx+'" cy="'+cy+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>'+wp(img.caption||'[Legenda por preencher]','Caption');
 }
 async function docx(d,convert){
- const imgs=await prepareImages(d,convert),f=common(d,'word/document.xml'),relationships=[['rId1','styles','styles.xml']];
+ const layout=wordLayout(d),imgs=await prepareImages(d,convert),f=common(d,'word/document.xml'),relationships=[['rId1','styles','styles.xml']];
  const body=[wp(TYPES[d.type].label,'Caption'),wp(d.title||'Sem título','Title'),...(d.author?[wp(d.author)]:[]),...(isDraft(d)?[wp('Rascunho — por completar ou rever','Caption')]:[])];
  if(['monograph','ebook'].includes(d.type)){body.push(wp('Índice','Heading1'));d.sections.forEach((s,i)=>body.push(wp((i+1)+'. '+(s.title||'Secção'))))}
- d.sections.forEach((s,i)=>{body.push(wp(s.title||'Secção','Heading1'),...paras(s.body||'[Por preencher]').map(t=>wp(t)));const a=imgs.find(x=>x.index===i);if(a){const id=imgs.indexOf(a)+2,rid='rId'+id;f['word/media/image'+id+'.png']=a.bytes;relationships.push([rid,'image','media/image'+id+'.png']);body.push(docxFigure(a,id,rid))}});
- f['word/document.xml']=XML+'<w:document xmlns:w="'+W+'" xmlns:r="'+R+'"><w:body>'+body.join('')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr></w:body></w:document>';
- f['word/styles.xml']=styles;f['word/_rels/document.xml.rels']=rels(relationships);
+ d.sections.forEach((s,i)=>{body.push(wp(s.title||'Secção','Heading1',layout.breaks.has(s.id)),...paras(s.body||'[Por preencher]').map(t=>wp(t)));const a=imgs.find(x=>x.index===i);if(a){const id=imgs.indexOf(a)+2,rid='rId'+id;f['word/media/image'+id+'.png']=a.bytes;relationships.push([rid,'image','media/image'+id+'.png']);body.push(docxFigure(a,id,rid))}});
+ f['word/document.xml']=XML+'<w:document xmlns:w="'+W+'" xmlns:r="'+R+'"><w:body>'+body.join('')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="'+layout.margin+'" w:right="'+layout.margin+'" w:bottom="'+layout.margin+'" w:left="'+layout.margin+'" w:header="'+layout.header+'" w:footer="'+layout.header+'" w:gutter="0"/></w:sectPr></w:body></w:document>';
+ f['word/styles.xml']=layout.styles;f['word/_rels/document.xml.rels']=rels(relationships);
  f['[Content_Types].xml']=contentTypes([corePart,['word/document.xml',M+'wordprocessingml.document.main+xml'],['word/styles.xml',M+'wordprocessingml.styles+xml']],imgs.length>0);
  return zipStore(f);
 }

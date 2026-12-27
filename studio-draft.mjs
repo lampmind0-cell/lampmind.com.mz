@@ -29,7 +29,7 @@ export function downloadDraft(kind,data){
  const url=URL.createObjectURL(new Blob([encodeDraft(kind,data)],{type:'application/json;charset=utf-8'}));
  const a=document.createElement('a');a.href=url;a.download='lampmind-'+kind+'-projecto.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-export function bindDraft({kind,getData,apply,status,validate}){
+export function bindDraft({kind,getData,apply,status,validate,allowExport=true}){
  const key=prefix+kind;
  const $=id=>document.getElementById(id);
  const report=(message)=>{status.textContent=message};
@@ -55,7 +55,7 @@ export function bindDraft({kind,getData,apply,status,validate}){
   try{localStorage.removeItem(key)}catch{throw Error('Não foi possível eliminar a cópia.')}
   baseline=null;refresh();report('Cópia local eliminada. Os campos actuais não foram alterados.');
  }));
- $('draft-export').addEventListener('click',guard(()=>{downloadDraft(kind,verified(getData()));report('Ficheiro de projecto preparado para descarga.');}));
+ if(allowExport)$('draft-export').addEventListener('click',guard(()=>{downloadDraft(kind,verified(getData()));report('Ficheiro de projecto preparado para descarga.');}));
  $('draft-import').addEventListener('change',guard(async()=>{
    const el=$('draft-import'),file=el.files[0];el.value='';if(!file)return;
    if(file.size>100000)throw Error('Ficheiro de projecto demasiado grande.');

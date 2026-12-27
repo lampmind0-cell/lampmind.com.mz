@@ -14,14 +14,14 @@ const n=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=
 const languages=['pt','en','fr','es']
 const labels={
  "title":["Serviços e modelos","Services and templates","Services et modèles","Servicios y modelos"],
- "intro":["Edita um modelo gratuitamente ou prepara um pedido para a equipa LampMind.","Edit a template for free or prepare a request for the LampMind team.","Modifiez gratuitement un modèle ou préparez une demande pour l’équipe LampMind.","Edita gratis un modelo o prepara una solicitud para el equipo de LampMind."],
+ "intro":["Cria documentos directamente. Nos outros serviços, personaliza a prévia e pede orçamento à LampMind.","Create documents directly; customise other service previews and request a quote.","Créez vos documents directement ; personnalisez les autres aperçus et demandez un devis.","Crea documentos directamente; personaliza las demás vistas previas y pide presupuesto."],
  "model":["Ver modelo","View template","Voir le modèle","Ver modelo"],
- "edit":["Editar gratuitamente","Edit for free","Modifier gratuitement","Editar gratis"],
- "order":["Preparar pedido à medida","Prepare a custom request","Préparer une demande sur mesure","Preparar una solicitud a medida"],
+ "edit":["Personalizar prévia","Customise preview","Personnaliser l’aperçu","Personalizar vista previa"],"createDoc":["Criar documento","Create document","Créer un document","Crear documento"],
+ "order":["Pedir orçamento","Request a quote","Demander un devis","Pedir presupuesto"],
  "back":["Voltar à Loja","Back to store","Retour à la boutique","Volver a la tienda"],
  "services":["Serviços","Services","Services","Servicios"],
  "service":["Ver serviço","View service","Voir le service","Ver servicio"],
- "quote":["A equipa avalia o projecto e propõe um orçamento.","The team reviews your project and prepares a quote.","L’équipe étudie votre projet et vous propose un devis.","El equipo evalúa el proyecto y prepara un presupuesto."],
+ "quote":["Pedir orçamento é gratuito. A encomenda só fica confirmada após aceitares a proposta e o pagamento ser confirmado.","The team reviews your project; payment follows your approval of the quote.","L’équipe étudie votre projet ; paiement après acceptation du devis.","El equipo evalúa el proyecto; se acuerda el pago después de aceptar el presupuesto."],
  "notice":["Guarda o pedido neste dispositivo. Para pedir orçamento, anexa o ficheiro a um e-mail para a LampMind. Nada é enviado ou cobrado aqui.","Save the request on this device. To ask for a quote, attach the file to an email to LampMind. Nothing is sent or charged here.","Enregistrez la demande sur cet appareil. Pour obtenir un devis, joignez le fichier à un e-mail à LampMind. Aucun envoi ni paiement ici.","Guarda la solicitud en este dispositivo. Para pedir presupuesto, adjunta el archivo a un correo para LampMind. Aquí no se envía ni se cobra nada."],
  "question":["O que queres que a equipa prepare?","What would you like the team to prepare?","Que souhaitez-vous que l’équipe prépare ?","¿Qué quieres que prepare el equipo?"],
  "example":["Exemplo: Preciso de uma proposta e do prazo de entrega.","Example: I need a proposal and a delivery date.","Exemple : Je souhaite une proposition et un délai de livraison.","Ejemplo: Necesito una propuesta y un plazo de entrega."],
@@ -183,13 +183,15 @@ async function detail(item,trigger){
  info.append(n('div','lm-model-kicker',t[tab]||t.services),n('h2','',item.name),n('p','',item.description));
  if(item.brand)info.append(n('p','lm-model-brand',item.brand));
  const actions=n('div','lm-model-actions');if(item.href){
-  const edit=link(t.edit,item.href,'lm-model-primary')
+  const edit=link(item.kind==='document'?t.createDoc:t.edit,item.href,'lm-model-primary')
   edit.addEventListener('click',e=>{
    if(draftOpen(d)&&!confirm(t.leaveEdit)){e.preventDefault();return}
    remember(item)
   })
   actions.append(edit)
- }else info.append(n('p','lm-model-note',t.quote))
+ }
+ if(item.kind!=='document')info.append(n('p','lm-model-note',t.quote));
+ const prices={website:['Desde 4 500 MZN','From 4,500 MZN','Dès 4 500 MZN','Desde 4 500 MZN'],chatbot:['Desde 2 000 MZN','From 2,000 MZN','Dès 2 000 MZN','Desde 2 000 MZN'],premium:['Sob orçamento','Quote required','Sur devis','Bajo presupuesto'],design:['Sob orçamento','Quote required','Sur devis','Bajo presupuesto'],technical:['Sob orçamento','Quote required','Sur devis','Bajo presupuesto']};if(prices[item.kind])info.append(n('strong','lm-model-note',prices[item.kind][languages.indexOf(t.lang)]))
  actions.append(button(t.order,()=>{if(!d.querySelector('.lm-model-request'))orderPanel(d,item,t);else{body.hidden=true;d.querySelector('.lm-model-request').hidden=false;d.scrollTop=0;focusRequest(d.querySelector('form'))}},item.href?'lm-model-secondary':'lm-model-primary'));
  info.append(actions);body.append(preview,info);d.append(body);document.body.append(d);d.addEventListener('close',()=>{d.remove();if(dialog===d){dialog=null;if(trigger?.isConnected)trigger.focus()}});d.addEventListener('cancel',e=>{e.preventDefault();close()});d.showModal();
  if(item.kind==='website'){try{const project=await templateProject(item.id);if(!d.open)return;const frame=n('iframe','lm-model-website-preview');frame.title=t.preview+' '+item.name;frame.setAttribute('sandbox','');frame.srcdoc=visualHTML(project);preview.classList.add('lm-web-mini');preview.replaceChildren(frame);const size=()=>preview.style.setProperty('--lm-mini-scale',String(preview.clientWidth/900));size();const ro=new ResizeObserver(size);ro.observe(preview);d.addEventListener('close',()=>ro.disconnect(),{once:true})}catch{}}

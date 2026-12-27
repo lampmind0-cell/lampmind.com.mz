@@ -35,3 +35,6 @@
  .dg .dg-page button{font-size:.88rem}
 }
 @media print{.dg,#dg-more{display:none!important}}
+
+/* Export only the finished page, never the model replacement prompt or application background. */
+@media print{body,main,.work,.preview-panel,.document,.document.lm-paper{background:#fff!important}.document,.document.lm-paper{min-height:0!important}.lm-model-replace-choice{display:none!important}}

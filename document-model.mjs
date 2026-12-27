@@ -9,10 +9,12 @@ const TYPES={
  technical:{label:'Documento técnico',family:'Engenharia',desc:'Requisitos, premissas, cálculos e validação técnica.',sections:['Objectivo e âmbito','Referências e normas consultadas','Requisitos e dados de entrada','Premissas e limitações','Desenvolvimento técnico','Cálculos e resultados','Verificação e testes','Conclusão e recomendações','Anexos']}
 };
 export {TYPES};
+export const PROPOSAL_FIELDS=Object.freeze({proposalDeliverables:2000,proposalDeadline:1200,proposalCommercial:2000,proposalNext:1200});
+export const BRIEF_LIMITS=Object.freeze({title:180,author:150,audience:300,objective:1500,constraints:2000,...PROPOSAL_FIELDS});
 export function sectionId(){return "s-"+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2));}
 export function makeDraft(type){
  if(!Object.hasOwn(TYPES,type))throw Error('Tipo inválido');
- return {version:1,type,title:'',author:'',audience:'',objective:'',constraints:'',sections:TYPES[type].sections.map(title=>({id:sectionId(),title,body:'',figure:null})),rows:type==='sheet'?[{item:'',quantity:'',price:''}]:[],review:{facts:false,refs:false,privacy:false}};
+ return {version:1,type,title:'',author:'',audience:'',objective:'',constraints:'',...(type==='proposal'?Object.fromEntries(Object.keys(PROPOSAL_FIELDS).map(k=>[k,''])):{}),sections:TYPES[type].sections.map(title=>({id:sectionId(),title,body:'',figure:null})),rows:type==='sheet'?[{item:'',quantity:'',price:''}]:[],review:{facts:false,refs:false,privacy:false}};
 }
 const cap=(v,n)=>typeof v==='string'?v.slice(0,n):'';
 const figureOK=f=>f&&typeof f==='object'&&/^(data:image\/(png|jpeg|webp);base64,)[A-Za-z0-9+/]+={0,2}$/.test(f.data)&&f.data.length<2700000&&typeof f.caption==='string';
@@ -35,7 +37,7 @@ export function paperClass(d){
 export function validateDraft(input){
  if(!input||input.version!==1||!Object.hasOwn(TYPES,input.type))throw Error('Ficheiro de projecto inválido.');
  const d=makeDraft(input.type);
- for(const [k,n] of Object.entries({title:180,author:150,audience:300,objective:1500,constraints:2000}))d[k]=cap(input[k],n);
+ for(const [k,n] of Object.entries(BRIEF_LIMITS))if(Object.hasOwn(d,k))d[k]=cap(input[k],n);
  if(!Array.isArray(input.sections)||input.sections.length>35||!Array.isArray(input.rows)||input.rows.length>100)throw Error('Limite de secções ou linhas excedido.');
  const ids=new Set();d.sections=input.type==='sheet'?[]:input.sections.map(s=>{let id=typeof s?.id==='string'&&/^s-[a-zA-Z0-9-]{8,64}$/.test(s.id)&&!ids.has(s.id)?s.id:sectionId();ids.add(id);return {id,title:cap(s?.title,120),body:cap(s?.body,10000),figure:figureOK(s?.figure)?{data:s.figure.data,caption:cap(s.figure.caption,400)}:null}});
  if(d.sections.reduce((a,s)=>a+(s.figure?.data.length||0),0)>5000000)throw Error('Limite total de imagens excedido.');
@@ -46,6 +48,31 @@ export function validateDraft(input){
  if(input.layout && typeof input.layout==='object' && !['slides','sheet'].includes(d.type))d.layout=pageOptions({...d,layout:input.layout});
  return d;
 }
+// Only fill untouched, originally named proposal sections. Keep entered facts verbatim;
+ // no generated claims, price, deadline, warranty, contact or signatures.
+ export function fillProposalFromBrief(d){
+  if(!d||d.type!=='proposal'||!Array.isArray(d.sections))return 0;
+  const value=k=>cap(d[k],BRIEF_LIMITS[k]).trim();
+  const context=value('audience');
+  const spec=[
+   ['Contexto do cliente',context?'Destinatário da proposta: '+context:''],
+   ['Objectivo da proposta',value('objective')],
+   ['Solução e entregáveis',value('proposalDeliverables')],
+   ['Prazo e etapas',value('proposalDeadline')],
+   ['Investimento e condições',value('proposalCommercial')],
+   ['Exclusões e responsabilidades',value('constraints')],
+   ['Validade e próximos passos',value('proposalNext')]
+  ];
+  let changed=0;
+  for(const [title,body] of spec){
+   if(!body)continue;
+   const s=d.sections.find(s=>s.title===title);
+   if(!s||s.body.trim())continue;
+   s.body=body;changed++;
+  }
+  if(changed)d.review={facts:false,refs:false,privacy:false};
+  return changed;
+ }
 export const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function amount(s,max){
  if(typeof s!=='string'||!/^\d{1,9}(?:[.,]\d{1,2})?$/.test(s.trim()))return null;
@@ -95,5 +122,5 @@ export function htmlExport(d){return '<!doctype html><html lang="pt-MZ"><head><m
 export function briefExport(d,lane){
  const instruction={structure:'Propõe apenas uma estrutura para o documento. Não inventes resultados ou fontes.',review:'Revê coerência, clareza, termos e lacunas. Não inventes citações, factos ou credenciais.',visual:'Sugere figuras e respectivos propósitos. Não cries evidência, dados ou imagens de resultados que não existam.'}[lane];
  if(!instruction)throw Error('Tarefa inválida.');
- return ['BRIEFING PARA COLABORAÇÃO EXTERNA (revê antes de partilhar)',instruction,'Tipo: '+TYPES[d.type].label,'Título: '+d.title,'Público: '+d.audience,'Objectivo: '+d.objective,'Requisitos: '+d.constraints,'Estrutura proposta: '+d.sections.map(s=>s.title).join('; '),'Não incluir informação pessoal ou confidencial. Solicitar identificação de suposições e fontes verificáveis.'].join('\n');
+ return ['BRIEFING PARA COLABORAÇÃO EXTERNA (revê antes de partilhar)',instruction,'Tipo: '+TYPES[d.type].label,'Título: '+d.title,'Público: '+d.audience,'Objectivo: '+d.objective,'Requisitos: '+d.constraints,...(d.type==='proposal'?[['Solução e entregáveis','proposalDeliverables'],['Prazo e etapas','proposalDeadline'],['Investimento e condições','proposalCommercial'],['Validade e próximos passos','proposalNext']].map(([label,k])=>label+': '+(d[k]||'')):[]),'Estrutura proposta: '+d.sections.map(s=>s.title).join('; '),'Não incluir informação pessoal ou confidencial. Solicitar identificação de suposições e fontes verificáveis.'].join('\n');
 }

@@ -5,10 +5,10 @@ import {capabilities} from './donna-intervention.mjs';
 const page=location.pathname.replace(/\.html$/,'').replace(/\/index$/,'').replace(/\/$/,'')||'/';
 const names={
  '/ebook-reader':['Leitor LampMind','LampMind reader','Lecteur LampMind','Lector LampMind'],
- '/website-studio':['Editor de websites','Website editor','Éditeur de sites web','Editor de sitios web'],
- '/restaurante-studio':['Editor de ementas','Menu editor','Éditeur de menus','Editor de menús'],
+ '/website-studio':['Prévia de website','Website preview','Aperçu de site web','Vista previa de sitio web'],
+ '/restaurante-studio':['Prévia de ementa','Menu preview','Aperçu de menu','Vista previa de menú'],
  '/solucoes':['Soluções digitais','Digital solutions','Solutions numériques','Soluciones digitales'],
- '/chatbot-studio':['Editor de chatbots','Chatbot editor','Éditeur de chatbots','Editor de chatbots'],
+ '/chatbot-studio':['Prévia de chatbot','Chatbot preview','Aperçu de chatbot','Vista previa de chatbot'],
  '/document-studio':['Editor de documentos','Document editor','Éditeur de documents','Editor de documentos'],
  '/media-studio':['Designer gráfico','Graphic designer','Création graphique','Diseñador gráfico'],
  '/servicos-digitais':['Configurador de serviços','Service configurator','Configurateur de services','Configurador de servicios'],

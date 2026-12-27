@@ -63,14 +63,10 @@ function stopDrag(){if(drag){drag=null;record();render()}}$('stage').addEventLis
 $('stage').addEventListener('keydown',e=>{const l=sel();if(!l||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();record();const t=e.shiftKey?10:1;if(e.key==='ArrowLeft')l.x-=t;if(e.key==='ArrowRight')l.x+=t;if(e.key==='ArrowUp')l.y-=t;if(e.key==='ArrowDown')l.y+=t;d=validate(d);record();render()});
 $('undo').onclick=()=>restore('undo');$('redo').onclick=()=>restore('redo');
 function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)}
-$('save').onclick=()=>{record();download(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}),'LampMind-'+d.kind+'.json');dirty=false;note('Projecto editável preparado.')}
+$('save').onclick=()=>{record();note('Prévia actualizada nesta sessão.')}
 $('import').onclick=()=>$('importFile').click();
 $('importFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.size>9e6)throw Error('Projecto demasiado grande.');const next=validate(JSON.parse(await f.text()));record();if(dirty&&!confirm('Substituir a composição actual?'))return;d=next;selected=d.layers[0].id;reset();render();note('Projecto aberto localmente.')}catch(err){note(err.message)}finally{e.target.value=''}};
-async function png(){
- record();const warnings=exportWarnings(d);if(warnings.length&&!confirm('Existem elementos por ajustar. Pretendes descarregar o PNG mesmo assim?\n'+warnings.join('\n')))return;
- let url;try{const svg=svgMarkup(d,null,false);url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));const img=new Image();img.src=url;await img.decode();const canvas=document.createElement('canvas');canvas.width=d.w;canvas.height=d.h;canvas.getContext('2d').drawImage(img,0,0,d.w,d.h);const b=await new Promise((resolve,reject)=>canvas.toBlob(v=>v?resolve(v):reject(Error('PNG indisponível.')),'image/png'));download(b,'LampMind-'+d.kind+'-'+d.w+'x'+d.h+'.png');note('PNG preparado nas dimensões seleccionadas.')}catch(err){note('Não foi possível preparar o PNG: '+err.message)}finally{if(url)URL.revokeObjectURL(url)}
-}
-$('export').onclick=png;$('print').onclick=()=>{const warnings=exportWarnings(d);if(warnings.length&&!confirm('Existem elementos por ajustar. Continuar para impressão?'))return;$('stage').innerHTML=svgMarkup(d,null,false);window.print();stage()};
+$('export').onclick=()=>{record();const lines=['LampMind · Pedido de orçamento de design','Formato: '+d.w+' × '+d.h+' px','Fundo: '+d.bg,...d.layers.map(l=>[l.type,l.name,l.text||'',l.color||l.fill||'',l.x+' / '+l.y,l.w+' × '+l.h].filter(Boolean).join(' | ')),'Anexa as fotografias ou referências separadamente se as quiseres partilhar.'];download(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}),'Pedido-LampMind-Design.txt');note('Pedido preparado. Anexa-o ao e-mail; nada foi enviado ou cobrado.')};$('print').onclick=()=>{};
 render();
 
-bindModelExit(()=>{record();return dirty},'Tens alterações no design que não foram guardadas em JSON. Voltar sem guardar?');
+bindModelExit(()=>{record();return dirty},'Tens alterações na pré-visualização. Voltar sem guardar?');
