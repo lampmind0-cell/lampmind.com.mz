@@ -134,18 +134,41 @@ window.lmDonnaEnhance=function(intent,raw,lang,updateReply){
  const summary=el('p','lm-donna-ai-fact',q.fact);
  card.append(el('strong','lm-donna-ai-label',w.fact),summary,linkFor(q,lang));const destination=destinationFromQuestion(q);if(destination)addOffer(card,destination,lang,updateReply);
  if(window.lmDonnaLocalOnly===true){card.append(el('small','lm-donna-ai-notice',({pt:'Ajuda local nesta página. Podes consultar a Donna com IA na página principal, quando disponível.',en:'Local guidance on this page. Ask Donna with AI on the main site when available.',fr:'Aide locale sur cette page. Consulte Donna avec IA sur le site principal, selon disponibilité.',es:'Ayuda local en esta página. Consulta a Donna con IA en el sitio principal, según disponibilidad.'}[lang])));reply.append(card);body.scrollTop=body.scrollHeight;return}
- const button=el('button','lm-donna-ai-button',w.button);button.type='button';const privacy=el('details','lm-donna-ai-privacy');privacy.append(el('summary','',w.privacy),el('p','lm-donna-ai-notice',w.notice));const localOnly=el('button','lm-donna-ai-cancel',w.localOnly);localOnly.type='button';localOnly.dataset.lmAiConsentRevoke='1';localOnly.hidden=!consent;privacy.append(localOnly);card.append(button,privacy);localOnly.addEventListener('click',()=>{rememberConsent(false);active?.abort();localOnly.hidden=true});
- const status=el('p','lm-donna-ai-status');status.setAttribute('role','status');card.append(status);
- const widget=el('div','lm-donna-ai-turnstile');card.append(widget);reply.append(card);body.scrollTop=body.scrollHeight;
- button.addEventListener('click',async()=>{if(button.disabled||active||!reply.isConnected||latestReply()!==reply)return;rememberConsent(true);localOnly.hidden=false;button.disabled=true;const scope=new AbortController();active=scope;let cancel=el('button','lm-donna-ai-cancel',w.cancel);cancel.type='button';cancel.addEventListener('click',()=>scope.abort(),{once:true});card.append(cancel);
- try{status.textContent=w.checking;const availability=await getJSON(API+'/status',{},12000,scope.signal);if(!availability.available||scope.signal.aborted)throw Error('unavailable');status.textContent=w.challenge;const token=await verify(widget,lang,scope.signal);if(scope.signal.aborted)throw Error('cancelled');status.textContent=w.busy;
- const out=await getJSON(API+'/answer',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({requestId:crypto.randomUUID(),topic,language:lang,verificationToken:token})},18000,scope.signal);
- if(scope.signal.aborted||!reply.isConnected)return;
- if(out.source!=='ai'||out.topic!==topic||out.language!==q.locale||out.manifest!==MANIFEST.sourceCommit||out.fact!==q.fact||out.route!==q.route||typeof out.orientation!=='string'||!out.orientation.trim()||out.orientation.length>512)throw Error('local');
- status.textContent=w.ai;const ai=el('p','lm-donna-ai-generated',out.orientation);status.after(ai);button.remove();
- }catch{if(reply.isConnected)status.textContent=w.local}finally{cancel.remove();widget.replaceChildren();button.disabled=false;if(active===scope)active=null;body.scrollTop=body.scrollHeight}
- });
- if(consent)queueMicrotask(()=>{if(reply.isConnected&&consent&&latestReply()===reply)button.click()});
+
+ reply.append(card);body.scrollTop=body.scrollHeight;
 }
+let publicPrior=null;
+const publicLabels={
+ pt:{checking:'A verificar disponibilidade…',challenge:'Confirma a verificação de segurança, se solicitada.',busy:'A Donna está a pensar…',local:'Orientação local · IA indisponível',ai:'Com IA',open:'Abrir recurso'},
+ en:{checking:'Checking availability…',challenge:'Complete the security check if requested.',busy:'Donna is thinking…',local:'Local guidance · AI unavailable',ai:'With AI',open:'Open resource'},
+ fr:{checking:'Vérification de la disponibilité…',challenge:'Confirme le contrôle de sécurité si demandé.',busy:'Donna réfléchit…',local:'Aide locale · IA indisponible',ai:'Avec IA',open:'Ouvrir la ressource'},
+ es:{checking:'Comprobando disponibilidad…',challenge:'Completa la verificación de seguridad si se solicita.',busy:'Donna está pensando…',local:'Orientación local · IA no disponible',ai:'Con IA',open:'Abrir recurso'}
+};
+function publicQuestionSafe(raw){
+ if(typeof raw!=='string')return null;const q=raw.normalize('NFKC').trim();
+ if(q.length<3||q.length>180||new TextEncoder().encode(q).length>360||/[\u0000-\u001f\u007f<>@]/u.test(q))return null;
+ if(/https?:|www\.|\b(?:\d[ .()+-]*){5,}\b|\b(?:nuit|iban|password|senha|contrasena|pin|otp|cvv|secret|token|api key|numero de telefone|phone number|e-mail|email|morada|endereco|address|cartao|card number|bilhete de identidade|identity card|meu nome|my name|chamo-me|je m'appelle|me llamo)\b/i.test(norm(q)))return null;return q;
+}
+const safeRoute=r=>r===null||typeof r==='string'&&/^\/(?:#(?:loja|biblioteca|servicos|academia|produto-[a-z0-9-]+)|ebook-reader\.html\?book=free-[1-5]&from=(?:academia|produto)|servicos-digitais\.html\?servico=(?:website|chatbot))$/.test(r);
+window.lmDonnaAskPublic=async function(intent,raw,lang,commit){
+ if(!LANGS.has(lang)||window.lmDonnaLocalOnly===true||['security','admin','language'].includes(intent)||resolveNavigation(raw).kind!=='none'||capabilityRequest(raw)||affirm.test(cleanReply(raw))||deny.test(cleanReply(raw)))return;
+ const reply=latestReply(),body=document.getElementById('donna-body'),w=publicLabels[lang],question=publicQuestionSafe(raw);
+ if(!reply||!body)return;
+ if(!question){commit({source:'local'});return}
+ active?.abort();const scope=new AbortController();active=scope;
+ const box=el('div','lm-donna-ai-card'),status=el('p','lm-donna-ai-status',w.checking),widget=el('div','lm-donna-ai-turnstile'),cancel=el('button','lm-donna-ai-cancel',text[lang].cancel);status.setAttribute('role','status');cancel.type='button';cancel.addEventListener('click',()=>scope.abort(),{once:true});box.append(status,widget,cancel);reply.append(box);body.scrollTop=body.scrollHeight;
+ try{
+  const availability=await getJSON(API+'/chat-status',{},12000,scope.signal);if(!availability.available||scope.signal.aborted)throw Error('unavailable');
+  status.textContent=w.challenge;const token=await verify(widget,lang,scope.signal);if(scope.signal.aborted||!reply.isConnected||latestReply()!==reply)throw Error('cancelled');
+  status.textContent=w.busy;
+  const out=await getJSON(API+'/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({requestId:crypto.randomUUID(),question,priorTopic:publicPrior,consent:true,verificationToken:token})},18000,scope.signal);
+  if(scope.signal.aborted||!reply.isConnected||latestReply()!==reply)return;
+  if((out.source!=='ai'&&out.source!=='local')||!LANGS.has(out.language)||typeof out.answer!=='string'||!out.answer.trim()||out.answer.length>1200||!safeRoute(out.route)||typeof out.topic!=='string')throw Error('unavailable');
+  publicPrior=out.topic;
+  commit({source:out.source,answer:out.answer,lang:out.language,route:out.route});
+ }catch{if(!scope.signal.aborted&&reply.isConnected&&latestReply()===reply)commit({source:'local'})}
+ finally{box.remove();if(active===scope)active=null}
+};
+
 
 if(typeof window.lmDonnaApplyPublicFilter==='function')queueMicrotask(consumeInterventionHandoff);
