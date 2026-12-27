@@ -1,5 +1,5 @@
 import {reviewDesign,applyDesignFix} from './design-review.mjs';
-import {renderGallery,templateProject} from './website-gallery.mjs';
+import {gallery,renderGallery,templateProject} from './website-gallery.mjs';
 import {themes} from './website-generator.mjs';
 import {readLocalReference} from './reference-files.mjs';
 import {decodeVisual,encodeVisual,makeProject,validateProject,editProject,moveSection,addSection,removeSection,selectionMetadata,visualHTML,imageData,editCard,appendCard,removeCard,cardLines,reviewIssues} from './website-visual-state.mjs';
@@ -81,3 +81,21 @@ $('draft-save').addEventListener('click',guard(()=>{if(read(savedKey)&&!confirm(
 $('draft-delete').addEventListener('click',guard(()=>{if(confirm('Eliminar a cópia guardada? O projecto actual e a recuperação automática ficam intactos.')){localStorage.removeItem(savedKey);refreshSaved();draftReport('Cópia actual guardada eliminada. As cópias anteriores foram preservadas.')}}));$('draft-export').addEventListener('click',guard(()=>{const q=current();download(encodeVisual(q),'application/json;charset=utf-8',exportFileStem(q.brand)+'-projecto.json')}));
 $('draft-import').addEventListener('change',guard(async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>1800000)throw Error('Ficheiro demasiado grande.');const q=decodeVisual(await f.text());if(confirm('Substituir o projecto actual pelo ficheiro importado?')){load(q);$('studio-editor').scrollIntoView({block:'start'})}}));
 refreshSaved();const raw=read(autoKey)||read(v3AutoKey)||read(oldAutoKey);if(raw)try{load(decodeVisual(raw));report('Projecto recuperado automaticamente.')}catch{report('Não foi possível recuperar o projecto automático. Podes importar a cópia JSON.')}
+
+const modelParams=new URLSearchParams(location.search).getAll('modelo');
+const modelChoice=modelParams.length===1?gallery.find(g=>g.id===modelParams[0]):null;
+if(modelChoice){
+ const card=[...$('template-gallery').querySelectorAll('[data-template]')].find(c=>c.dataset.template===modelChoice.id),use=card?.querySelector('button');
+ if(use){
+  const clearModel=()=>{const u=new URL(location.href);u.searchParams.delete('modelo');history.replaceState(history.state,'',u.pathname+u.search+u.hash)};
+  if(!project&&!raw){clearModel();use.click()}
+  else{
+   const panel=document.createElement('section');panel.className='panel';
+   const p=document.createElement('p');p.textContent='Modelo seleccionado: '+modelChoice.sector+'. O teu projecto actual permanece aberto.';
+   const accept=document.createElement('button');accept.type='button';accept.textContent='Usar o modelo seleccionado';
+   const keep=document.createElement('button');keep.type='button';keep.textContent='Continuar com o meu projecto';
+   accept.onclick=()=>{clearModel();panel.remove();use.click()};keep.onclick=()=>{clearModel();panel.remove()};
+   panel.append(p,accept,keep);$('studio-setup')?.before(panel);
+  }
+ }
+}
