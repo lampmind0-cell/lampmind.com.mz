@@ -11,3 +11,9 @@
  header.site .lm-nav-back,header.top:has(.lm-nav-back) .lm-nav-back{margin-right:2px}
  .wb-header-links{flex-wrap:wrap}
 }
+
+/* Keep the existing editor navigation visible when a template opens directly
+   in the preview. Scroll padding avoids hiding controls beneath its header. */
+.lm-model-exit-header{position:sticky!important;top:0;z-index:25}
+html:has(.lm-model-exit-header){scroll-padding-top:var(--lm-model-exit-height,72px)}
+html:has(.lm-model-exit-header) .ref-quick{top:var(--lm-model-exit-height,72px)}

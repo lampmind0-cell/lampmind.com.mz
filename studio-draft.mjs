@@ -33,6 +33,7 @@ export function bindDraft({kind,getData,apply,status,validate}){
  const key=prefix+kind;
  const $=id=>document.getElementById(id);
  const report=(message)=>{status.textContent=message};
+ let baseline=JSON.stringify(getData());const markBaseline=()=>{baseline=JSON.stringify(getData())};const isDirty=()=>baseline===null||JSON.stringify(getData())!==baseline;
  const verified=data=>{const d=validateDraft(kind,data);validate(d);return d;};
  const guard=fn=>async()=>{try{await fn()}catch(err){report(err.message||'Não foi possível concluir a operação.')}};
  const read=()=>{try{return localStorage.getItem(key)}catch{throw Error('O navegador não permite guardar projectos. Usa o ficheiro JSON.')}};
@@ -41,18 +42,18 @@ export function bindDraft({kind,getData,apply,status,validate}){
   const d=verified(getData());
   if(read()&&!window.confirm('Substituir o projecto guardado neste navegador?'))return;
   try{localStorage.setItem(key,encodeDraft(kind,d))}catch{throw Error('Não foi possível guardar no navegador. Descarrega o JSON.')}
-  refresh();report('Projecto guardado apenas neste navegador.');
+  markBaseline();refresh();report('Projecto guardado apenas neste navegador.');
  }));
  $('draft-load').addEventListener('click',guard(()=>{
   const raw=read();if(!raw){refresh();throw Error('Não existe projecto guardado.')}
   const d=verified(decodeDraft(raw,kind));
   if(!window.confirm('Abrir o projecto guardado e substituir os campos actuais?'))return;
-  apply(d);report('Projecto guardado restaurado.');
+  apply(d);markBaseline();report('Projecto guardado restaurado.');
  }));
  $('draft-delete').addEventListener('click',guard(()=>{
   if(!window.confirm('Eliminar apenas a cópia guardada neste navegador? Os campos actuais ficam intactos.'))return;
   try{localStorage.removeItem(key)}catch{throw Error('Não foi possível eliminar a cópia.')}
-  refresh();report('Cópia local eliminada. Os campos actuais não foram alterados.');
+  baseline=null;refresh();report('Cópia local eliminada. Os campos actuais não foram alterados.');
  }));
  $('draft-export').addEventListener('click',guard(()=>{downloadDraft(kind,verified(getData()));report('Ficheiro de projecto preparado para descarga.');}));
  $('draft-import').addEventListener('change',guard(async()=>{
@@ -61,7 +62,7 @@ export function bindDraft({kind,getData,apply,status,validate}){
    let raw;try{raw=await file.text()}catch{throw Error('Não foi possível abrir o ficheiro de projecto.')}
    const d=verified(decodeDraft(raw,kind));
    if(!window.confirm('Importar este projecto e substituir os campos actuais?'))return;
-   apply(d);report('Projecto importado. Guarda-o no navegador se quiseres conservá-lo aqui.');
+   apply(d);markBaseline();report('Projecto importado. Guarda-o no navegador se quiseres conservá-lo aqui.');
  }));
- refresh();
+ refresh();return {markBaseline,isDirty};
 }

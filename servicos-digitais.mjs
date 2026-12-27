@@ -1,3 +1,4 @@
+import {bindModelExit} from './model-exit.mjs';
 /* LampMind local planning: public reference prices only. No network or personal data. */
 const serviceLabels=Object.freeze({website:"Website",chatbot:"Chatbot",both:"Website + chatbot"});
 const scopeOptions=Object.freeze({
@@ -185,6 +186,7 @@ function mount(){
   txt("download-status","O resumo é guardado no teu dispositivo. Nenhuma informação é enviada à LampMind.");
  }
  const preferred=new URLSearchParams(location.search).get("servico");
+ const back=document.querySelector('.lm-nav-back[data-model-exit]');if(back)back.href=preferred==='chatbot'?'./?modelGroup=chatbot#loja':preferred==='website'?'./?modelGroup=website#loja':'./#loja';
  if(preferred&&Object.prototype.hasOwnProperty.call(serviceLabels,preferred))f.querySelector('input[name="service"][value="'+preferred+'"]').checked=true;
  f.addEventListener("submit",e=>e.preventDefault());
  f.addEventListener("change",e=>{if(e.target.name==="webStatus")scopes(true);else if(e.target.name==="webScope")scopes();render()});
@@ -193,6 +195,6 @@ function mount(){
   const object=URL.createObjectURL(new Blob([report(latest)],{type:"text/plain;charset=utf-8"})),a=document.createElement("a");a.href=object;a.download="LampMind_Plano_Servicos.txt";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(object),1000);txt("download-status","Resumo preparado para descarregar. Nenhuma informação foi enviada à LampMind.");
  });
  $("print-plan").addEventListener("click",()=>{renderPrint(latest);window.print()});
- scopes(true);render();
+ scopes(true);render();const baseline=JSON.stringify(read());bindModelExit(()=>JSON.stringify(read())!==baseline,'Alteraste o plano de serviços. Guarda ou descarrega o resumo antes de voltar. Sair sem guardar?');
 }
 if(typeof document!=="undefined"&&document.getElementById("planner"))mount();

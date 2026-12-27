@@ -1,3 +1,4 @@
+import {bindModelExit} from './model-exit.mjs';
 import{pageOptions,paperClass,TYPES,makeDraft,sectionId,validateDraft,escapeHtml as esc,progress,docMarkup,htmlExport,textExport,csvExport,briefExport,computeRows}from './document-model.mjs';
 import{nativeExport}from './native-export.mjs';
 import{readLocalReference}from './reference-files.mjs';
@@ -187,3 +188,5 @@ if(modelChoice.length===1&&Object.hasOwn(TYPES,modelChoice[0])){
  else {const p=document.createElement('div'),a=document.createElement('button'),b=document.createElement('button');p.className='panel';p.append(document.createTextNode('Modelo seleccionado: '+TYPES[modelChoice[0]].label+'. O teu rascunho está preservado. '));a.type=b.type='button';a.textContent='Usar este modelo';b.textContent='Manter rascunho';a.onclick=()=>{if(!confirm('Substituir o rascunho actual pelo modelo?'))return;draft=makeDraft(modelChoice[0]);dirty=false;localRefs=[];resetHistory();step=1;p.remove();render()};b.onclick=()=>p.remove();p.append(a,b);el('controls').before(p)}
 }
 render();updateHistoryButtons();
+
+bindModelExit(()=>{commitHistory();return localRefs.length>0||(dirty&&!saveRecovery())},'Tens alterações ou referências não guardadas. Voltar sem guardar?');

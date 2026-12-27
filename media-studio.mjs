@@ -1,3 +1,4 @@
+import {bindModelExit} from './model-exit.mjs';
 import{SIZES,CATEGORIES,newDesign,validate,resizeDesign,addLayer,svgMarkup,esc,exportWarnings,color}from './media-model.mjs';
 const $=id=>document.getElementById(id);let d=newDesign('social'),selected=d.layers.find(l=>l.type==='text')?.id||d.layers[0].id,dirty=false;
 let current=JSON.stringify(d),undo=[],redo=[],timer=null,drag=null;
@@ -71,3 +72,5 @@ async function png(){
 }
 $('export').onclick=png;$('print').onclick=()=>{const warnings=exportWarnings(d);if(warnings.length&&!confirm('Existem elementos por ajustar. Continuar para impressão?'))return;$('stage').innerHTML=svgMarkup(d,null,false);window.print();stage()};
 render();
+
+bindModelExit(()=>{record();return dirty},'Tens alterações no design que não foram guardadas em JSON. Voltar sem guardar?');

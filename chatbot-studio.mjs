@@ -1,3 +1,4 @@
+import {bindModelExit} from './model-exit.mjs';
 import {bindDraft} from './studio-draft.mjs';
 import './public-language.js';
 // Local deterministic FAQ editor. The visitor language is chosen locally; authors provide the replies.
@@ -52,7 +53,7 @@ if(typeof document!=='undefined'){
  function applyConfig(){try{const d=data(),name=text(d.name,80),greeting=text(d.greeting,400);if(name.length<2||!greeting)throw Error('Indica o nome e a mensagem de boas-vindas.');const clean=cleanConfig({bot_name:name,greeting,language:d.language,greetings:{en:d.greeting_en,fr:d.greeting_fr,es:d.greeting_es},knowledge:validateKnowledge(d.knowledge)});config={...clean,instructions:text(d.instructions,6000),model:'faq-local'};chosen=config.language;active=chosen==='auto'?browserLanguage():chosen;$('chat-language').value=chosen;reset();ready(true);$('config-status').textContent='Configuração aplicada nesta sessão: '+config.knowledge.length+' perguntas.'}catch(err){ready(false);$('config-status').textContent=err.message+' Corrige os campos antes de testar ou descarregar o chatbot.'}}
  $('config-form').addEventListener('submit',e=>{e.preventDefault();applyConfig()});
  $('config-form').addEventListener('input',()=>{ready(false);$('config-status').textContent='Campos alterados. Aplica a configuração antes de testar ou descarregar o chatbot.'});
- bindDraft({kind:'chatbot',getData:data,status:$('draft-status'),validate:d=>validateKnowledge(d.knowledge),apply:d=>{$('bot-name').value=d.name;$('greeting').value=d.greeting;$('knowledge').value=d.knowledge;$('instructions').value=d.instructions;$('bot-language').value=d.language||'pt';$('greeting-en').value=d.greeting_en||'';$('greeting-fr').value=d.greeting_fr||'';$('greeting-es').value=d.greeting_es||'';applyConfig()}});
+ const draftTracker=bindDraft({kind:'chatbot',getData:data,status:$('draft-status'),validate:d=>validateKnowledge(d.knowledge),apply:d=>{$('bot-name').value=d.name;$('greeting').value=d.greeting;$('knowledge').value=d.knowledge;$('instructions').value=d.instructions;$('bot-language').value=d.language||'pt';$('greeting-en').value=d.greeting_en||'';$('greeting-fr').value=d.greeting_fr||'';$('greeting-es').value=d.greeting_es||'';applyConfig()}});
  $('chat-language').addEventListener('change',()=>{chosen=L.mode($('chat-language').value);active=chosen==='auto'?browserLanguage():chosen;reset()});
  $('chat-form').addEventListener('submit',e=>{e.preventDefault();const msg=$('chat-message').value.trim();if(!msg||$('chat-form').querySelector('button[type=submit]').disabled)return;const r=replyWithLanguage(msg,config,chosen,active);active=r.lang;bubble('user',msg,L.detect(msg)||active);bubble('assistant',r.text,active);$('chat-message').value='';chrome();$('chat-status').textContent=chatUi[active].test});
  $('clear').addEventListener('click',reset);
@@ -61,5 +62,6 @@ if(typeof document!=='undefined'){
  chosen='auto';active=browserLanguage();$('chat-language').value=chosen;reset();
  const selectedModel=chatbotPresetFromSearch(location.search);
  if(selectedModel){for(const [id,key] of Object.entries({'bot-name':'name','greeting':'greeting','bot-language':'language','greeting-en':'greeting_en','greeting-fr':'greeting_fr','greeting-es':'greeting_es','knowledge':'knowledge','instructions':'instructions'}))$(id).value=selectedModel[key];applyConfig();$('config-status').textContent='Modelo predefinido. Personaliza as respostas e aplica novamente antes de descarregar.';}
+ draftTracker.markBaseline();bindModelExit(()=>draftTracker.isDirty(),'Tens alterações no chatbot que não foram guardadas. Voltar sem guardar?');
 
 }
