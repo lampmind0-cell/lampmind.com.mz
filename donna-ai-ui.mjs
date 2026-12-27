@@ -26,7 +26,7 @@ let turnstilePromise=null;
 function loadTurnstile(){
  if(window.turnstile)return Promise.resolve(window.turnstile);
  if(turnstilePromise)return turnstilePromise;
- turnstilePromise=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;s.defer=true;const timeout=setTimeout(()=>{s.remove();reject(Error('turnstile_timeout'))},12000);s.addEventListener('load',()=>{clearTimeout(timeout);window.turnstile?resolve(window.turnstile):reject(Error('unavailable'))},{once:true});s.addEventListener('error',()=>{clearTimeout(timeout);reject(Error('unavailable'))},{once:true});document.head.append(s)}).catch(e=>{turnstilePromise=null;throw e});
+ turnstilePromise=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;s.defer=true;const timeout=setTimeout(()=>{s.remove();reject(Error('turnstile_timeout'))},20000);s.addEventListener('load',()=>{clearTimeout(timeout);window.turnstile?resolve(window.turnstile):reject(Error('unavailable'))},{once:true});s.addEventListener('error',()=>{clearTimeout(timeout);reject(Error('unavailable'))},{once:true});document.head.append(s)}).catch(e=>{turnstilePromise=null;throw e});
  return turnstilePromise
 }
 async function getJSON(url,init={},timeoutMs=12000,scope){const c=new AbortController(),timer=setTimeout(()=>c.abort(),timeoutMs),abort=()=>c.abort();if(scope?.aborted)abort();else scope?.addEventListener('abort',abort,{once:true});try{const r=await fetch(url,{...init,signal:c.signal,credentials:'omit',mode:'cors',cache:'no-store',referrerPolicy:'no-referrer'});if(!r.ok)throw Error('unavailable');return await r.json()}finally{clearTimeout(timer);scope?.removeEventListener('abort',abort)}}
@@ -146,27 +146,28 @@ const publicLabels={
 };
 function publicQuestionSafe(raw){
  if(typeof raw!=='string')return null;const q=raw.normalize('NFKC').trim();
- if(q.length<3||q.length>180||new TextEncoder().encode(q).length>360||/[\u0000-\u001f\u007f<>@]/u.test(q))return null;
+ if((q.length<3&&!/^(?:oi|hi)$/i.test(q))||q.length>180||new TextEncoder().encode(q).length>360||/[\u0000-\u001f\u007f<>@]/u.test(q))return null;
  if(/https?:|www\.|\b(?:\d[ .()+-]*){5,}\b|\b(?:nuit|iban|password|senha|contrasena|pin|otp|cvv|secret|token|api key|numero de telefone|phone number|e-mail|email|morada|endereco|address|cartao|card number|bilhete de identidade|identity card|meu nome|my name|chamo-me|je m'appelle|me llamo)\b/i.test(norm(q)))return null;return q;
 }
 const safeRoute=r=>r===null||typeof r==='string'&&/^\/(?:#(?:loja|biblioteca|servicos|academia|produto-[a-z0-9-]+)|ebook-reader\.html\?book=free-[1-5]&from=(?:academia|produto)|servicos-digitais\.html\?servico=(?:website|chatbot))$/.test(r);
+const publicFailure={pt:{input:'Esta pergunta não foi enviada à IA por segurança.',status:'Não foi possível ligar à IA neste momento.',verify:'Não foi possível concluir a verificação de segurança. Tenta novamente.',provider:'A consulta à IA não foi concluída.'},en:{input:'This question was not sent to AI for safety.',status:'Could not connect to AI at the moment.',verify:'The security check could not be completed. Try again.',provider:'The AI consultation did not complete.'},fr:{input:'Cette question n’a pas été envoyée à l’IA par sécurité.',status:'Connexion à l’IA momentanément impossible.',verify:'Le contrôle de sécurité n’a pas abouti. Réessaie.',provider:'La consultation IA n’a pas abouti.'},es:{input:'Esta pregunta no se envió a la IA por seguridad.',status:'No se pudo conectar a la IA en este momento.',verify:'No se completó la verificación de seguridad. Inténtalo de nuevo.',provider:'No se completó la consulta de IA.'}};
 window.lmDonnaAskPublic=async function(intent,raw,lang,commit){
  if(!LANGS.has(lang)||window.lmDonnaLocalOnly===true||['security','admin','language'].includes(intent)||resolveNavigation(raw).kind!=='none'||capabilityRequest(raw)||affirm.test(cleanReply(raw))||deny.test(cleanReply(raw)))return;
  const reply=latestReply(),body=document.getElementById('donna-body'),w=publicLabels[lang],question=publicQuestionSafe(raw);
  if(!reply||!body)return;
- if(!question){commit({source:'local'});return}
+ if(!question){commit({source:'local',detail:publicFailure[lang].input});return}
  active?.abort();const scope=new AbortController();active=scope;
  const box=el('div','lm-donna-ai-card'),status=el('p','lm-donna-ai-status',w.checking),widget=el('div','lm-donna-ai-turnstile'),cancel=el('button','lm-donna-ai-cancel',text[lang].cancel);status.setAttribute('role','status');cancel.type='button';cancel.addEventListener('click',()=>scope.abort(),{once:true});box.append(status,widget,cancel);reply.append(box);body.scrollTop=body.scrollHeight;
- try{
-  const availability=await getJSON(API+'/chat-status',{},12000,scope.signal);if(!availability.available||scope.signal.aborted)throw Error('unavailable');
-  status.textContent=w.challenge;const token=await verify(widget,lang,scope.signal);if(scope.signal.aborted||!reply.isConnected||latestReply()!==reply)throw Error('cancelled');
-  status.textContent=w.busy;
+ let phase='status';try{
+  const availability=await getJSON(API+'/chat-status',{},18000,scope.signal);if(!availability.available||scope.signal.aborted)throw Error('unavailable');
+  phase='verify';status.textContent=w.challenge;const token=await verify(widget,lang,scope.signal);if(scope.signal.aborted||!reply.isConnected||latestReply()!==reply)throw Error('cancelled');
+  phase='provider';status.textContent=w.busy;
   const out=await getJSON(API+'/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({requestId:crypto.randomUUID(),question,priorTopic:publicPrior,consent:true,verificationToken:token})},18000,scope.signal);
   if(scope.signal.aborted||!reply.isConnected||latestReply()!==reply)return;
   if((out.source!=='ai'&&out.source!=='local')||!LANGS.has(out.language)||typeof out.answer!=='string'||!out.answer.trim()||out.answer.length>1200||!safeRoute(out.route)||typeof out.topic!=='string')throw Error('unavailable');
   publicPrior=out.topic;
   commit({source:out.source,answer:out.answer,lang:out.language,route:out.route});
- }catch{if(!scope.signal.aborted&&reply.isConnected&&latestReply()===reply)commit({source:'local'})}
+ }catch{if(!scope.signal.aborted&&reply.isConnected&&latestReply()===reply)commit({source:'local',detail:publicFailure[lang][phase]})}
  finally{box.remove();if(active===scope)active=null}
 };
 
