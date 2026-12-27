@@ -16,7 +16,7 @@
 <div class="row intro"><div><small>MERCADO DIGITAL</small><h1 id="title" tabindex="-1">Mercado digital</h1></div>
 <div class="tools"><button id="repeat" aria-label="Repetir etapa" title="Repetir etapa"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg><span>Repetir</span></button>
 <button id="speak" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg><span>Ouvir</span></button></div></div>
-<div class="picker"><select id="choose" aria-label="Escolher aula"></select><button id="ohm">01 · Mercado</button><button id="pair">02 · Procura</button><label><input id="light" type="checkbox"> Modo leve</label></div><div class="guide"><button id="play">Iniciar aula</button><div><small id="status">Aula guiada</small><progress aria-label="Explicação" id="meter" max="4" value="0"></progress></div><label><input type="checkbox" id="narrate"> Com voz</label></div><nav id="steps" aria-label="Etapas da aula"></nav>
+<div class="picker"><select id="choose" aria-label="Escolher aula"></select><button id="ohm">01 · Mercado</button><button id="pair">02 · Procura</button><label><input id="light" type="checkbox"> Modo leve</label></div><div class="guide" aria-label="Aula guiada" role="group"><button id="play">Iniciar aula</button><div><small id="status">Aula guiada</small><progress aria-label="Explicação" id="meter" max="4" value="0"></progress></div><label><input type="checkbox" id="narrate"> Com voz</label></div><nav id="steps" aria-label="Etapas da aula"></nav>
 <section class="room" aria-label="Sala virtual">
 <div class="scene"><i class="window"></i><div class="halo"></div><canvas id="teacher" role="img" aria-label="Professor virtual 3D a explicar a matéria"></canvas><span class="name">Professor 3D</span></div>
 <svg id="aim" aria-hidden="true"><path id="beam" stroke="#ffdb81" stroke-width="1.7" stroke-dasharray="4 4" fill="none"/><circle id="dot" r="4" fill="#ffdc76"/></svg><div class="board">
@@ -34,14 +34,14 @@
 </svg>
 <svg id="pairBoard" viewBox="0 0 440 144" role="img" aria-label="Associação de resistências"></svg><div id="chart"></div><div id="control"></div>
 </div></section>
-<section class="lesson">
+<div class="quick"><button id="study">Ver exemplo →</button><button id="doubt">Tenho uma dúvida</button></div><section class="lesson">
 <div id="copy" aria-live="polite"><h3 id="heading"></h3><p id="text"></p></div>
-<div id="feedback" role="status" hidden></div>
-<form id="activity" hidden></form><form id="ask"><label for="question">Pergunta ao professor</label>
+
+<form id="ask"><label for="question">Perguntas da aula</label>
 <div class="field"><input id="question" maxlength="180" autocomplete="off" required placeholder="Ex.: O que é margem?"><button aria-label="Fazer pergunta">Perguntar <span>↗</span></button></div>
 </form>
 <div class="suggestions"><button>Explica de outra forma</button><button>Quem é o cliente?</button></div>
-<details id="review"><summary>Rever a matéria</summary><p id="recap"></p><button id="exercise">Ir ao desafio</button></details>
+<div id="feedback" role="status" hidden></div><form id="activity" hidden></form><div id="result" hidden><strong id="score"></strong><button id="continue"></button></div><details id="voiceSettings"><summary>Voz e ritmo</summary><label>Voz portuguesa neste dispositivo<select id="speaker"></select></label><label>Velocidade<select id="speed"><option value="0.84">Mais devagar</option><option value="0.97" selected>Normal</option><option value="1.1">Mais rápida</option></select></label><p>As alterações aplicam-se à próxima leitura.</p></details><details id="review"><summary>Rever a matéria</summary><p id="recap"></p><button id="exercise">Ir ao desafio</button></details>
 <div class="row footer"><button id="back">← Anterior</button><span id="progress"></span><button id="next">Seguinte →</button></div>
 </section><div class="row info"><span id="save"></span><span id="offlineState" role="status">Cópia offline em preparação</span><span id="audio">Voz local</span></div><p class="help">Respostas da aula, sem IA. As respostas são orientadas pelo conteúdo da aula; não são enviadas a um serviço externo.</p>
 </section><footer class="lm-academia-credits"><p>Modelo 3D © Microsoft Rocketbox; conversão Avatar Studio, licença MIT. <a href="LICENSE-ROCKETBOX.txt">Licença</a> · <a href="THIRD_PARTY_NOTICES.txt">Créditos</a></p></footer></main></body></html>

@@ -140,3 +140,56 @@ summary:focus-visible,a:focus-visible{outline:3px solid #f39815;outline-offset:2
 
 /* Preserve avatar silhouette during genuine 3D preparation; no imitation of a running model. */
 #teacher{aspect-ratio:350/506}#teacher:not([data-state="ready"]){background:url(avatar-preview.webp) center bottom/contain no-repeat}#teacher[data-state="fallback"]{opacity:.97}.name{max-width:94%;white-space:normal}.room .board{contain:layout style}#feedback:not([hidden]){animation:lm-feedback-in .18s ease-out}#activity button:active,.footer button:active{transform:translateY(1px)}@keyframes lm-feedback-in{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){#feedback{animation:none}}
+
+.market .quick{display:flex;justify-content:space-between;gap:8px;background:#102c47;padding:8px 20px}
+.quick button,#feedback button,#continue{min-height:44px;padding:8px 16px;border:0;border-radius:12px;font-weight:650}
+#study{background:#ffda81;color:#172d41}#doubt{color:#f2f8ff;background:#254561}
+.market #chart div{border-left:3px solid transparent}
+.market #chart .cue{color:#fff3bf;background:#ffffff14;border-left-color:#ffda81}
+.market #copy{border-left:3px solid #cae1f4;padding-left:14px}
+.market #copy.guided{border-left-color:#097668;background:#f2faf8;padding:10px 14px;border-radius:0 12px 12px 0}
+.market #heading{color:#085b92;font-size:16px}.market #text{line-height:1.55}
+.market #feedback{display:flex;gap:14px;align-items:center;justify-content:space-between}
+#feedback button,#continue{background:#0759a4;color:white;flex-shrink:0}
+.market #activity p:empty{display:none}
+.market #activity p:not(:empty){padding:12px 14px;border-radius:10px;background:#dcf5e9;line-height:1.45}
+.market #activity[data-verdict=retry] p{background:#fff0cf;color:#764107}
+#result{grid-column:1/-1;background:#0c4253;color:white;border-radius:14px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#continue{background:white;color:#06477d}
+#voiceSettings{grid-column:1/-1;border-top:1px solid #dae5f1}
+#voiceSettings summary{cursor:pointer;padding:10px 0;color:#07549b;font-weight:650;min-height:44px}
+#voiceSettings select{display:block;max-width:100%;background:white;color:#163853;border:1px solid #8da7bf;border-radius:9px;padding:8px;min-height:44px}
+#voiceSettings p{font-size:14px}
+.market .suggestions{align-self:start}
+.market #activity,.market #choose,.market #ask{scroll-margin-top:10px}
+@media(min-width:641px){.market .suggestions{grid-column:2;grid-row:2}.market #copy{grid-column:1}.market .lesson{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:640px){.market .quick{padding:6px 9px}.quick button{font-size:13px;padding:7px 11px}.market #feedback,#result{flex-direction:column;align-items:stretch}.market #copy{padding-left:9px}.market #ask input{font-size:16px}.market .lesson{gap:12px}.market .suggestions button{min-height:44px}}
+
+#fullscreen{min-width:44px;min-height:44px;padding:0 12px;display:flex;gap:7px;align-items:center;justify-content:center;color:white;background:#203b57;border:1px solid #829eb9}
+#fullscreen svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none}
+#fullscreen:focus-visible{outline:3px solid #ffcc52;outline-offset:1px}
+.orientationHint{display:none}
+body.immersive{overflow:hidden}
+.immersive>header{display:none}
+#classroom.presenting{position:fixed;inset:0;z-index:100;background:#f4f7fb;box-sizing:border-box;width:100%;height:100%;height:100dvh;overflow:auto;overscroll-behavior:contain;scroll-padding-top:72px;padding:0 max(8px,2vw) 32px}
+.presenting .guide{position:sticky;top:0;z-index:12}
+#classroom.presenting .room{min-height:clamp(360px,53dvh,680px)}
+@media(orientation:portrait){
+ .presenting .orientationHint:not(:empty){display:block;text-align:center;font-size:13px;color:#214870;padding-top:6px}
+}
+@media(max-width:640px){
+ #fullscreen span{display:none}
+ #fullscreen{padding:0}
+ #classroom.presenting .room{min-height:clamp(220px,32dvh,340px)}
+}
+@media(orientation:landscape) and (max-height:510px){
+ #classroom.presenting{padding-inline:8px}
+ #classroom.presenting .room{min-height:clamp(210px,56dvh,330px);margin-top:4px}
+ .presenting #steps{margin:4px 0}
+ .presenting .board{padding-block:3px;margin-block:6px 15px}
+ .market .presenting .quick{padding-block:3px}
+ .presenting #topic{font-size:20px}
+ .presenting .math{font-size:24px;margin-block:4px}
+}
+
+.market #activity[data-verdict=notice] p{background:#fff0cf;color:#764107}

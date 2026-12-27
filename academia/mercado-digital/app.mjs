@@ -1,7 +1,7 @@
 import {task} from './extra.mjs'
 import {title as courseName,active,modules,marketStep,activity} from './market.mjs'
 const digital=document.body.classList.contains('market')
-import {portuguese,spoken} from './voice.mjs'
+import {portuguese,spoken,presentation} from './voice.mjs'
 import {professor} from './render.mjs'
 import {pairStep,drawPair} from './pair.mjs'
 import {lesson,series,localStep,restore,choices,validate} from './lesson.mjs'
@@ -30,17 +30,25 @@ function changeCourse(flag){guide.pause();guide.reset(true);
 }
 function getStep(i,q=null){return digital?marketStep(course,i,q):second?pairStep(i,!!state.parallel,q):localStep(i,state.r,q)}
 const gesture=professor($('teacher'))
+const mouth=presentation(gesture)
 const labels=['Conceito','Exemplo',digital?'Prática':'Simular','Desafio']
 const synth=window.speechSynthesis
 function voices(){
- voice=window.SpeechSynthesisUtterance&&portuguese(synth?.getVoices()||[])
+ const list=(synth?.getVoices()||[]).filter(v=>v.localService===true&&/^pt(-|$)/i.test(v.lang))
+ voice=window.SpeechSynthesisUtterance&&(list.find(v=>v.voiceURI===voice?.voiceURI)||portuguese(list))
+ if(digital){
+  $('speaker').replaceChildren(...list.map((v,i)=>new Option(v.name+' · '+v.lang,i,false,v===voice)))
+  if(!voice)$('speaker').add(new Option('Sem voz local'))
+  $('speaker').disabled=$('speed').disabled=!voice
+  $('speaker').onchange=()=>{voice=list[$('speaker').selectedIndex];$('audio').textContent='Voz local · '+voice.lang}
+ }
  $('narrate').disabled=$('speak').disabled=!voice
  $('audio').textContent=voice?'Voz local · '+voice.lang:'Voz local em português indisponível'
 }
 let manual=null,watchdog
 function stop(){
  clearTimeout(watchdog);manual=null
- gesture.silence();if(speaking)synth?.cancel()
+ mouth.stop();if(speaking)synth?.cancel()
  speaking=false;$('speak').setAttribute('aria-pressed','false');$('speak').querySelector('span').textContent='Ouvir'
 }
 voices();synth?.addEventListener('voiceschanged',voices)
@@ -51,7 +59,7 @@ $('speak').onclick=()=>{guide.pause();
  u.onend=()=>{if(manual!==u)return;speaking=false;stop()};u.onerror=()=>{if(manual!==u)return;speaking=false;stop();$('audio').textContent='Leitura interrompida.'}
  speaking=true;$('speak').setAttribute('aria-pressed','true');$('speak').querySelector('span').textContent='Parar'
  watchdog=setTimeout(()=>{if(manual===u){stop();$('audio').textContent='Continua a leitura no quadro.'}},45000)
- gesture.speech(u);try{synth.speak(u)}catch{u.onerror()}
+ gesture.speech(u);mouth.bind(u,'manual');try{synth.speak(u)}catch{u.onerror()}
 }
 addEventListener('pagehide',stop)
 function save(){
@@ -62,7 +70,57 @@ function button(parent,label,action){
  const b=document.createElement('button');b.textContent=label;b.type='button';b.onclick=action;parent.append(b);return b
 }
 labels.forEach((l,i)=>button($('steps'),l,()=>go(i)))
-function feedback(s){$('feedback').hidden=!s;$('feedback').textContent=s||''}
+function feedback(s){
+ const box=$('feedback')
+ box.hidden=!s;box.textContent=s||''
+ if(digital&&s){
+  const button=document.createElement('button')
+  button.type='button'
+  button.textContent=$('play').textContent==='Retomar'?'Retomar explicação':'Voltar ao quadro'
+  button.onclick=()=>{if($('play').textContent==='Retomar')$('play').click();else feedback(null);toBoard()}
+  box.append(button)
+  box.scrollIntoView({block:'nearest'})
+ }
+}
+function toBoard(){
+ $('play').focus({preventScroll:true})
+ $('choose').scrollIntoView({block:'start'})
+}
+function work(){
+ const field=$('activity').querySelector('input,select')
+ if(field){field.focus({preventScroll:true});$('activity').scrollIntoView({block:'start'})}
+}
+if(digital){
+ $('study').onclick=()=>{if(state.i<2){go(state.i+1);toBoard()}else work()}
+ $('doubt').onclick=()=>{$('question').focus({preventScroll:true});$('ask').scrollIntoView({block:'center'})}
+ $('activity').addEventListener('input',()=>{
+  $('result').hidden=true
+  const line=$('activity').querySelector('p')
+  if(line)line.textContent=''
+  $('activity').removeAttribute('data-verdict')
+ })
+}
+function verdict(msg,completed){
+ const box=$('activity'),line=box.querySelector('p')
+ const retry=msg.startsWith('Revê')
+ for(const field of box.querySelectorAll('[aria-describedby=hint]'))field.removeAttribute('aria-describedby')
+ box.dataset.verdict=retry?'retry':(/^Margem bruta de -|^Margem bruta de 0 MT/.test(msg)?'notice':'ok')
+ $('result').hidden=!completed
+ if(completed){
+  const next=ids.indexOf(course)+1
+  $('score').textContent='Desafio superado · '+active[next-1].name
+  $('continue').textContent=next<ids.length?'A seguir · '+active[next].name+' →':'Ver o meu progresso →'
+  $('continue').onclick=()=>navigate(routes[next]||'#academia')
+ }else if(retry){
+  const field=box.querySelector(':focus')
+  if(field&&field.matches('input,select')){
+   line.id='hint';field.setAttribute('aria-describedby','hint')
+   field.closest('label').after(line)
+  }
+ }
+ const target=completed?$('result'):line
+ target.scrollIntoView({block:'nearest'})
+}
 function go(i){$('review').open=false;guide.reset();state.i=i;show(getStep(i));save();$("meter").value=i}
 function updateBoard(){
  document.querySelector('.circuit').style.display=second?'none':'block';$('pairBoard').style.display=second?'block':'none'
@@ -73,11 +131,11 @@ function updateBoard(){
  $('desc').textContent='Circuito ideal de 12 volts e '+r+' ohms. '+(kind==='quiz'?'Calcula a corrente.':'Corrente de '+I+' amperes.')
 }
 function suggestionsForOhm(i){document.querySelector('.suggestions button').textContent=i===1?'Explica de outra forma':'O que é a tensão?'}
-function show(data){
+function show(data,automatic=false){
  stop();step=digital?data:validate(data)
  const i=step.sequence
  if(!digital&&!second)suggestionsForOhm(i)
- gesture(step.gesture)
+ if(!automatic)gesture(step.gesture)
  $('heading').textContent=['A relação entre as grandezas','Cálculo passo a passo','Laboratório virtual','Desafio final'][i]
  $('topic').textContent=step.title;$('text').textContent=step.explanation;$('stepno').textContent='0'+(i+1)+' / 04'
  for(const [j,b] of [...$('steps').children].entries()){
@@ -88,6 +146,9 @@ function show(data){
  $('back').disabled=i===0;$('next').textContent=i===3?'Rever aula ↺':'Seguinte →'
  const ctrl=$('control');ctrl.replaceChildren();feedback(step.answer)
  if(digital){
+  $('result').hidden=true
+  $('activity').removeAttribute('data-verdict')
+  $('study').textContent=['Ver exemplo →','Praticar →','Ir à prática ↓','Responder ↓'][i]
   $('heading').textContent=['Ideia principal','Exemplo fictício','Pratica sem enviar dados','Testa o que aprendeste'][i]
   $('equation').textContent=step.equation
   $('chart').replaceChildren(...step.rows.map(x=>{const b=document.createElement('div');b.textContent=x;return b}))
@@ -95,6 +156,8 @@ function show(data){
   const run=entry.tasks?task:activity
   run(entry.tasks?entry:second,i,$('activity'),(msg,completed)=>{
    guide.pause();stop();step.voice.text=msg.replace(/MT/g,'meticais');gesture(completed?'welcome':'explain')
+   if(!msg.startsWith('Revê'))$('activity').append($('activity').querySelector('p'))
+   verdict(msg,completed)
    if(completed){state.done=true;save();$('progress').textContent='Concluída';$('meter').value=4;for(const b of $('steps').children)b.classList.add('done')}
   })
   return
@@ -124,8 +187,8 @@ function show(data){
   })
  }
 }
-$('next').onclick=()=>go((state.i+1)%4)
-$('back').onclick=()=>go(Math.max(0,state.i-1))
+$('next').onclick=()=>{go((state.i+1)%4);if(digital)toBoard()}
+$('back').onclick=()=>{go(Math.max(0,state.i-1));if(digital)toBoard()}
 $('repeat').onclick=()=>{if(speaking){stop();$('speak').click()}else if(!guide.repeat())go(state.i)}
 $('question').addEventListener('focus',()=>{if(speaking)stop()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
@@ -139,7 +202,7 @@ function ask(q){guide.pause();
 $('ask').onsubmit=e=>{e.preventDefault();ask($('question').value)}
 for(const b of document.querySelectorAll('.suggestions button'))b.onclick=()=>ask(b.textContent)
 import {guided} from './guide.mjs'
-const guide=guided({$,gesture,stop,feedback,get:()=>({course,state,voice}),advance:i=>{state.i=i;show(getStep(i));save();$("meter").value=i}})
+const guide=guided({$,mouth,gesture,stop,feedback,get:()=>({course,state,voice}),advance:i=>{state.i=i;show(getStep(i),true);save();$("meter").value=i}})
 
 const ids=digital?active.map(m=>m.id):[lesson,series],routes=digital?ids.map(id=>'#aula/'+id):['#aula/ohm','#aula/associacao']
 if(digital){
@@ -211,3 +274,83 @@ if('serviceWorker' in navigator&&location.pathname.startsWith('/academia/mercado
 
 
 
+
+// Apresentação da aula. Mantém os mesmos controlos, quadro e sessão.
+{
+ const room=$('classroom'), bar=room.querySelector('.guide')
+ const toggle=document.createElement('button'), hint=document.createElement('div')
+ toggle.id='fullscreen'
+ toggle.type='button'
+ toggle.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path/></svg><span></span>'
+ hint.className='orientationHint'
+ hint.setAttribute('role','status')
+ bar.append(toggle)
+ bar.after(hint)
+ let mode='',requested=false,busy=false
+ const native=()=>document.fullscreenElement===room
+ const phone=()=>navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches||innerWidth<=640
+ function unlock(){
+  if(requested)try{screen.orientation.unlock()}catch{}
+  requested=false
+ }
+ function label(){
+  const text=mode==='native'?'Sair do ecrã inteiro':mode?'Sair da apresentação':'Ecrã inteiro'
+  toggle.title=text
+  toggle.setAttribute('aria-label',text)
+  toggle.setAttribute('aria-pressed',String(!!mode))
+  toggle.querySelector('span').textContent=mode?'Sair':text
+  toggle.querySelector('path').setAttribute('d',mode?'M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6':'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6')
+ }
+ const wide=matchMedia('(orientation:landscape) and (max-height:510px)')
+ function frame(){
+  if(mode&&wide.matches&&room.scrollTop<160){
+   room.scrollTop+=bar.getBoundingClientRect().top-room.getBoundingClientRect().top
+  }
+ }
+ wide.addEventListener?.('change',frame)
+ function show(next){
+  if(next===mode)return
+  mode=next
+  room.classList.toggle('presenting',!!mode)
+  document.body.classList.toggle('immersive',!!mode)
+  for(const element of document.querySelectorAll('.lm-academia-nav,.lm-academia-credits'))element.inert=!!mode
+  if(mode){room.setAttribute('role','dialog');room.setAttribute('aria-modal','true')}else{room.removeAttribute('role');room.removeAttribute('aria-modal')}
+  hint.textContent=mode&&phone()?'Vira o telefone para estudar na horizontal.':''
+  label()
+  if(!mode)unlock()
+  if(!room.hidden){
+   toggle.focus({preventScroll:true})
+   if(mode){room.scrollTop=0;frame()}
+   else toggle.scrollIntoView({block:'nearest'})
+  }
+  if(mode==='native'&&native()&&phone()&&screen.orientation?.lock){
+   requested=true
+   try{screen.orientation.lock('landscape').then(()=>{if(!native())screen.orientation.unlock()}).catch(()=>{})}catch{}
+  }
+ }
+ async function leave(){
+  if(native()){
+   try{await document.exitFullscreen()}catch{}
+  }
+  if(!native())show('')
+ }
+ toggle.onclick=async()=>{
+  if(busy)return
+  busy=true
+  try{
+   if(mode)return await leave()
+   try{await room.requestFullscreen()}catch{}
+   if(room.hidden)return await leave()
+   show(native()?'native':'presentation')
+  }finally{busy=false}
+ }
+ document.addEventListener('fullscreenchange',()=>{
+  if(native()&&room.hidden)void leave()
+  else if(native()||mode==='native')show(native()?'native':'')
+ })
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&mode==='presentation')void leave()
+ })
+ new MutationObserver(()=>{if(room.hidden&&mode)void leave()}).observe(room,{attributes:true,attributeFilter:['hidden']})
+ label()
+}

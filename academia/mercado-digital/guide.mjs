@@ -1,3 +1,4 @@
+import {segments} from './voice.mjs'
 import {active as courses} from './market.mjs'
 const scripts=[
  [
@@ -11,19 +12,20 @@ const scripts=[
  ['Vamos comparar os mesmos dois resistores, de três e seis ohms.','Em série obtemos nove ohms. Em paralelo, os dois caminhos reduzem o equivalente para dois ohms.','Alterna entre Série e Paralelo no quadro. Repara como muda o caminho da corrente.'],
  ['Desta vez os dois resistores têm seis ohms e estão em paralelo.','Qual é o valor equivalente? Pensa no produto dividido pela soma e escolhe no quadro.']
  ]]
-export function guided({$,gesture,stop,feedback,get,advance}){
+export function guided({$,mouth,gesture,stop,feedback,get,advance}){
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
  let active=false,index=0,ms=0,start,timer,token=0,utterance,paused=false,last=0,failed=false,previousFront=-1,previousEquation=null
- const parts=()=>courses.find(m=>m.id===get().course)?.pages[get().state.i][3]??scripts[Number(get().course==='associacao-02')][get().state.i]
- const duration=()=>Math.max(4100,parts()[index].length*62)
+ const lessons=new Map(courses.map(m=>[m.id,m.pages.map(p=>segments(p[3]))]))
+ const parts=()=>lessons.get(get().course)?.[get().state.i]??scripts[Number(get().course==='associacao-02')][get().state.i]
+ const duration=()=>Math.max(chart?2400:4100,parts()[index].length*62)
  const key=()=>'lampmind-academia-mercado-v1:guide:'+get().course
  function store(remove=false){
-  try{if(remove)localStorage.removeItem(key());else localStorage.setItem(key(),JSON.stringify({i:get().state.i,index,ms}))}catch{}
+  try{if(remove)localStorage.removeItem(key());else localStorage.setItem(key(),JSON.stringify({i:get().state.i,index,ms,version:11}))}catch{}
  }
  function cancel(){
   token++;clearInterval(timer)
+  mouth.stop()
   if(utterance){utterance=null;speechSynthesis.cancel()}
-  gesture.silence()
  }
  function chalk(e,portion){
   if(!e.children.length){
@@ -40,17 +42,30 @@ export function guided({$,gesture,stop,feedback,get,advance}){
   const r=e.getBoundingClientRect()
   return (tokens[n-1].getBoundingClientRect().right-r.left)/Math.max(1,r.width)
  }
+ const chart=$('chart')
+ function cue(end=false){
+  if(!chart)return
+  const phrase=parts()[index]||''
+  let row=Math.min(2,Math.floor(index*3/parts().length))
+  if(get().course==='mercado'&&get().state.i===1){
+   row=/quatrocentos/.test(phrase)?2:/custos/.test(phrase)?1:0
+  }
+  for(const [j,el] of [...chart.children].entries())el.classList.toggle('cue',!end&&j===row)
+  $('copy').classList.toggle('guided',!end)
+ }
  function paint(finished=false){
   const {state}=get(),fraction=(index+Math.min(1,ms/duration()))/parts().length
   const portion=finished||reduce.matches?1:Math.min(1,Math.max(0,(fraction-.24)*1.6))
   const diagram=finished||reduce.matches?1:Math.min(1,.08+fraction*2.3)
-  const e=$('equation'),front=chalk(e,portion)
+  const e=$('equation'),front=chart?1:chalk(e,portion)
   e.dataset.front=front===1?0:String(front)
-  for(const svg of [document.querySelector('.circuit'),$('pairBoard')])svg.style.clipPath='inset(0 '+(100-100*diagram)+'% 0 0)'
-  gesture.target()
+  if(!chart)for(const svg of [document.querySelector('.circuit'),$('pairBoard')])svg.style.clipPath='inset(0 '+(100-100*diagram)+'% 0 0)'
+  if(!chart)gesture.target()
   $('meter').value=state.i+fraction
-  $('status').textContent=finished?'A tua vez':(paused?'Pausa':utterance?'A narrar':'Explicação')+' · '+(index+1)+' de '+parts().length
-  $('play').textContent=active?'Pausar':paused?'Retomar':'Iniciar aula'
+  const label=finished?'A tua vez':(paused?'Pausa':utterance?'A narrar':'Parte')+' · '+(index+1)+' de '+parts().length
+  if($('status').textContent!==label)$('status').textContent=label
+  const action=active?'Pausar':paused?'Retomar':'Iniciar aula'
+  if($('play').textContent!==action)$('play').textContent=action
  }
  let resumeAt=null
  function pause(){
@@ -60,7 +75,7 @@ export function guided({$,gesture,stop,feedback,get,advance}){
   cancel();paint();store()
  }
  function reset(keep=false){
-  resumeAt=null;cancel();active=paused=false;ms=index=0
+  cue(true);resumeAt=null;cancel();active=paused=false;ms=index=0
   $('play').textContent='Iniciar aula';$('status').textContent='Aula guiada'
   $('equation').textContent=$('equation').textContent;$('equation').dataset.front=0
   for(const el of [$('equation'),$('pairBoard'),document.querySelector('.circuit')])el.style.clipPath=''
@@ -70,18 +85,28 @@ export function guided({$,gesture,stop,feedback,get,advance}){
   $("meter").value=get().state.done?4:get().state.i;let v
   try{v=JSON.parse(localStorage.getItem(key()))}catch{}
   if(v?.i!==get().state.i||!Number.isInteger(v.index)||!parts()[v.index]||!Number.isFinite(v.ms)||v.ms<0)return
-  index=v.index;ms=Math.min(duration(),v.ms);paused=true
-  $('text').textContent=parts()[index];paint()
+  index=v.index;ms=Math.min(duration(),v.ms)
+  if(chart&&v.version!==11){
+   const old=courses.find(m=>m.id===get().course).pages[v.i][3]
+   if(!old[v.index])return
+   index=segments(old.slice(0,v.index)).length
+   ms=Math.min(duration(),v.ms)
+   const limit=index+segments([old[v.index]]).length-1
+   while(index<limit&&v.ms>=duration()){v.ms-=duration();index++;ms=Math.min(duration(),v.ms)}
+  }
+  paused=true
+  $('text').textContent=parts()[index];cue();paint()
  }
  function run(){
   stop();cancel();active=true;paused=false;feedback(null)
   const id=token,{state,voice}=get(),text=parts()[index]
   $('heading').textContent=['Vamos observar','Um exemplo','Experimenta','Agora responde'][state.i]
-  $('text').textContent=text
+  $('text').textContent=text;cue()
   gesture(state.i===3?'ask':index===0?'explain':'point')
   start=performance.now()-ms;last=ms;paint();store()
+  let ended=0
   if($('narrate').checked&&voice&&!failed){
-   const fail=()=>{if(id!==token)return;failed=true;utterance=null;gesture.silence();$('narrate').checked=false;$('audio').textContent='Continuamos com texto.'}
+   const fail=()=>{if(id!==token||!utterance)return;failed=true;utterance=null;mouth.stop();$('narrate').checked=false;$('audio').textContent='Continuamos com texto.'}
    try{
     const pos=resumeAt??Math.floor(text.length*ms/duration());resumeAt=null
     const offset=pos===0?0:text.lastIndexOf(' ',pos-1)+1
@@ -89,8 +114,8 @@ export function guided({$,gesture,stop,feedback,get,advance}){
     u.lang=voice.lang;u.voice=voice;u.rate=.95;gesture.speech(u)
     for(const key of ['onstart','onboundary']){const fn=u[key];u[key]=e=>{if(id===token&&utterance===u)fn(e)}}
     const boundary=u.onboundary;u.onboundary=e=>{if(Number.isInteger(e.charIndex))u.wordAt=offset+e.charIndex;boundary(e)}
-    u.onerror=fail;u.onend=()=>{if(id===token){utterance=null;gesture.silence()}}
-    speechSynthesis.speak(u)
+    u.onerror=fail;u.onend=()=>{if(id===token&&utterance===u){ended=performance.now();utterance=null;mouth.stop()}}
+    mouth.bind(u,'guide');speechSynthesis.speak(u)
    }catch{fail()}
   }
   resumeAt=null;timer=setInterval(()=>{
@@ -98,12 +123,13 @@ export function guided({$,gesture,stop,feedback,get,advance}){
    const elapsed=performance.now()-start
    ms=Math.min(duration(),elapsed);paint()
    if(ms-last>800){store();last=ms}
-   if(ms<duration()||utterance&&elapsed<duration()+5000)return
+   if(ended?performance.now()-ended<400:ms<duration()||utterance&&elapsed<duration()+8000)return
    if(utterance){cancel();$('narrate').checked=false;$('audio').textContent='Continuamos com texto.'}
    if(index+1<parts().length){index++;ms=0;run();return}
+   if(chart&&state.i===2){active=false;cancel();store(true);paint(true);cue(true);index=ms=0;return}
    if(state.i<3){index=ms=0;advance(state.i+1);run();return}
-   active=false;cancel();store(true);paint(true);index=ms=0
-  },$('light').checked?140:100)
+   active=false;cancel();store(true);paint(true);cue(true);index=ms=0
+  },chart?200:$('light').checked?140:100)
  }
  $('play').onclick=()=>{if(active)return pause();failed=false;run()}
  $('narrate').onchange=()=>{if(active){pause();failed=false;run()}}
