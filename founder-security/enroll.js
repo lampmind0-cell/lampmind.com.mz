@@ -114,6 +114,15 @@
   // Private founder-only experiment; normal authenticated session stays in memory.
   let donnaEpoch=0;
   function clearDonna(){donnaEpoch++;$("donnaFounderQuestion").value="";$("donnaFounderConsent").checked=false;$("donnaFounderAnswer").textContent="";$("donnaFounderStatus").textContent="Disponibilidade por confirmar."}
+  $("donnaFounderVerify").addEventListener("click",async()=>{
+    if(busy||!client||$("workspace").hidden||$("protectedContent").hidden||currentSection!=="ai"||Date.now()>=consultationUntil)return;
+    const myClient=client,epoch=++donnaEpoch,btn=$("donnaFounderVerify");btn.disabled=true;$("donnaFounderStatus").textContent="A verificar acesso ao modelo, sem gerar texto…";
+    try{const r=await myClient.functions.invoke("lm-donna-founder-preview",{body:{mode:"verify"}});if(epoch!==donnaEpoch||client!==myClient||$("workspace").hidden||$("protectedContent").hidden||currentSection!=="ai"||Date.now()>=consultationUntil)return;
+      if(r.error||r.data?.status!=="metadata_verified")throw Error();
+      $("donnaFounderStatus").textContent="Ligação Gemini confirmada (metadados). Quota e geração ainda por confirmar.";
+    }catch(_){if(epoch===donnaEpoch&&client===myClient)$("donnaFounderStatus").textContent="Ligação Gemini indisponível ou não autorizada."}
+    finally{if(epoch===donnaEpoch)btn.disabled=false}
+  });
   $("donnaFounderForm").addEventListener("submit",async e=>{
     e.preventDefault();
     if(busy||!client||$("workspace").hidden||$("protectedContent").hidden||currentSection!=="ai"||Date.now()>=consultationUntil||!$("donnaFounderConsent").checked)return;
