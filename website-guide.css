@@ -1,0 +1,41 @@
+.web-guide{width:min(920px,94vw);max-width:94vw;max-height:94dvh;box-sizing:border-box;padding:0;border:0;border-radius:20px;background:#fff;color:#152f4e;overflow:auto;overscroll-behavior:contain;box-shadow:0 20px 68px #07274f40}
+.web-guide::backdrop{background:#061937ac}
+.web-guide *{box-sizing:border-box}
+.web-guide .wg-top{display:flex;align-items:center;justify-content:space-between;padding:6px 20px;border-bottom:1px solid #dfe8f3;color:#13528a;font-size:.9rem}
+.web-guide .wg-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:24px}
+.web-guide .wg-grid>*{min-width:0}
+.web-guide form{display:block;margin:auto 0}
+.web-guide progress{accent-color:#1464b1;width:70%;height:10px;margin-right:12px}
+.web-guide h2{font-size:clamp(1.15rem,3vw,1.65rem);line-height:1.18;margin:16px 0;color:#142f50}
+.web-guide h3{font-size:1rem;margin:0 0 10px;color:#183c65}
+.web-guide p{font-size:.9rem;line-height:1.45;color:#465e79;margin:10px 0}
+.web-guide .wg-alert{color:#982419}
+.web-guide .wg-alert:empty,.web-guide [hidden]{display:none!important}
+.web-guide :is(input,textarea){width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #859eba;border-radius:10px;background:white;color:#132e4a}
+.web-guide textarea{height:95px;resize:vertical}
+.web-guide button{font:inherit;font-weight:600;background:#e9f2fd;color:#124b85;border:0;border-radius:10px;min-height:44px;min-width:44px;cursor:pointer;padding:10px 14px;white-space:normal;overflow-wrap:anywhere}
+.web-guide button:disabled{opacity:.55;cursor:default}
+.web-guide .wg-top button{font-size:1.5rem;background:transparent;padding:0}
+.web-guide :focus-visible{outline:3px solid #0e70cf;outline-offset:2px}
+.web-guide .wg-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.web-guide .wg-actions:has(button:last-child:not([hidden])){display:grid;grid-template-columns:1fr}
+.web-guide .wg-actions:has(button:last-child:not([hidden])) button:first-child{justify-self:start;background:transparent;padding-left:0}
+.web-guide button[type=submit]{background:#0959a5;color:white;flex:1}
+.web-guide .wg-site{padding:14px;border-radius:14px;background:var(--paper);border:1px solid #dce6ef;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.web-guide .wg-site img{width:100%;height:clamp(90px,21vh,190px);object-fit:cover;border-radius:9px}
+.web-guide .wg-site button{border:1px dashed transparent;color:var(--ink);text-align:left;background:transparent;padding:5px 7px;line-height:1.25}
+.web-guide .wg-site button:nth-of-type(2){font-size:1.3em}
+.web-guide .wg-site button:nth-of-type(3){font-weight:400;font-size:.9em;white-space:pre-wrap}
+.web-guide .wg-site button:last-child{justify-self:start;color:white;background:#173b5b}
+.web-guide .wg-site button:is(.current,:hover){border-color:var(--accent);box-shadow:0 0 0 2px white}
+@media(max-width:670px){
+.web-guide .wg-grid{grid-template-columns:100%;padding:14px;gap:16px}
+.web-guide h2,.web-guide p,.web-guide .wg-actions{margin:8px 0}
+.web-guide .wg-site{padding:8px;gap:2px}
+.web-guide .wg-site img{height:90px}
+.web-guide .wg-site button:nth-of-type(2){font-size:1.08em}
+.web-guide .wg-top{padding:2px 14px}
+.web-guide button{font-size:.92rem}
+}
+.wg-manual>summary{cursor:pointer;padding:14px 10px;color:#114d87;font-weight:700;border:1px solid #cfdeec;border-radius:10px;margin:12px 0}
+.wg-manual>summary:focus-visible{outline:3px solid #0e70cf}
