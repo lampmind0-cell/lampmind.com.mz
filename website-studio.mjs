@@ -1,3 +1,4 @@
+import {startGuide,labels,labelGallery} from './website-guide.mjs';
 import {bindModelExit} from './model-exit.mjs';
 import {reviewDesign,applyDesignFix} from './design-review.mjs';
 import {gallery,renderGallery,templateProject} from './website-gallery.mjs';
@@ -38,13 +39,19 @@ function commit(q){q=validateProject(q);if(project&&encodeVisual(q)===encodeVisu
 let galleryBusy=false;
 renderGallery($('template-gallery'),guard(async(id,button)=>{
  if(galleryBusy)return;
- if(project&&!confirm('Usar este modelo substitui o projecto aberto. Podes desfazer. Continuar?'))return;
- galleryBusy=true;button.disabled=true;$('gallery-status').textContent='A preparar modelo…';
- try{const q=await templateProject(id);selected='brand';commit(q);
+ galleryBusy=true;button.disabled=true;$('gallery-status').textContent=labels.loading;
+ try{const template=await templateProject(id);$('gallery-status').textContent='';
+ startGuide(template,id,button,q=>{
+ if((project||setupDirty||webRefs.length||raw)&&!confirm(labels.replace))return false;
+ selected='brand';commit(q);if(webRefs.length)clearRefs();render();
  form.elements.name.value=q.brand;form.elements.theme.value=q.theme;form.elements.type.value=q.type;form.elements.summary.value=q.sections[0].body;syncForm();
- $('gallery-status').textContent='Modelo carregado. Personaliza os textos, as cores e a fotografia.';$('visual-layout').scrollIntoView({block:'start'});$('visual-canvas').querySelector('button')?.focus({preventScroll:true});
+ $('gallery-status').textContent=labels.loaded;
+ requestAnimationFrame(()=>{$('visual-layout').scrollIntoView({block:'start'});$('visual-canvas').querySelector('button')?.focus({preventScroll:true})});
+ return true
+ });
  }catch(err){$('gallery-status').textContent=err.message;throw err}finally{galleryBusy=false;button.disabled=false}
 }));
+labelGallery();
 function syncForm(){setupDirty=false;form.elements.name.value=project.brand;form.elements.theme.value=project.theme;form.elements.type.value=project.type;form.elements.summary.value=project.sections.find(s=>s.kind==='hero')?.body||project.sections[0].body;form.elements.offer.value=cardLines(project.sections.find(s=>s.kind==='cards')?.cards||[]);form.elements.layout.value=project.layout;form.elements.headline.value=project.sections.find(x=>x.kind==='hero')?.title||'';form.elements.about.value=project.sections.find(x=>x.id==='sobre')?.body||''}
 function load(q){project=validateProject(q);clearRefs();selected='brand';selectedCard=0;past=[];future=[];syncForm();render();persist()}
 form.addEventListener('submit',guard(e=>{e.preventDefault();if(project&&!confirm('Criar a partir dos campos iniciais substitui as secções actuais. Continuar?'))return;const q=makeProject(data());if(project){clearRefs();refStatus('As referências do projecto anterior foram retiradas.')}commit(q);setupDirty=false;selected='brand';render();$('studio-editor').scrollIntoView({block:'start'})}));
@@ -92,9 +99,9 @@ if(modelChoice){
   if(!project&&!raw){clearModel();use.click()}
   else{
    const panel=document.createElement('section');panel.className='panel';
-   const p=document.createElement('p');p.textContent='Modelo seleccionado: '+modelChoice.sector+'. O teu projecto actual permanece aberto.';
-   const accept=document.createElement('button');accept.type='button';accept.textContent='Usar o modelo seleccionado';
-   const keep=document.createElement('button');keep.type='button';keep.textContent='Continuar com o meu projecto';
+   const p=document.createElement('p');p.textContent=labels.existing;
+   const accept=document.createElement('button');accept.type='button';accept.textContent=labels.use;
+   const keep=document.createElement('button');keep.type='button';keep.textContent=labels.keep;
    accept.onclick=()=>{clearModel();panel.remove();use.click()};keep.onclick=()=>{clearModel();panel.remove()};
    panel.append(p,accept,keep);$('studio-setup')?.before(panel);
   }
