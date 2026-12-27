@@ -36,12 +36,12 @@ export function bindDraft({kind,getData,apply,status,validate,allowExport=true})
  let baseline=JSON.stringify(getData());const markBaseline=()=>{baseline=JSON.stringify(getData())};const isDirty=()=>baseline===null||JSON.stringify(getData())!==baseline;
  const verified=data=>{const d=validateDraft(kind,data);validate(d);return d;};
  const guard=fn=>async()=>{try{await fn()}catch(err){report(err.message||'Não foi possível concluir a operação.')}};
- const read=()=>{try{return localStorage.getItem(key)}catch{throw Error('O navegador não permite guardar projectos. Usa o ficheiro JSON.')}};
+ const read=()=>{try{return localStorage.getItem(key)}catch{throw Error(allowExport?'O navegador não permite guardar projectos. Usa o ficheiro JSON.':'O navegador não permite guardar projectos. Prepara o pedido antes de sair.')}};
  const refresh=()=>{try{$('draft-load').disabled=$('draft-delete').disabled=!read()}catch{$('draft-load').disabled=$('draft-delete').disabled=true}};
  $('draft-save').addEventListener('click',guard(()=>{
   const d=verified(getData());
   if(read()&&!window.confirm('Substituir o projecto guardado neste navegador?'))return;
-  try{localStorage.setItem(key,encodeDraft(kind,d))}catch{throw Error('Não foi possível guardar no navegador. Descarrega o JSON.')}
+  try{localStorage.setItem(key,encodeDraft(kind,d))}catch{throw Error(allowExport?'Não foi possível guardar no navegador. Descarrega o JSON.':'Não foi possível guardar a prévia neste navegador. Prepara o pedido antes de sair.')}
   markBaseline();refresh();report('Projecto guardado apenas neste navegador.');
  }));
  $('draft-load').addEventListener('click',guard(()=>{
