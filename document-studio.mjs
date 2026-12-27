@@ -1,3 +1,5 @@
+import {guide,restart,t,typeName} from './document-guide.mjs'
+let wizard=null
 import {bindModelExit} from './model-exit.mjs';
 import{pageOptions,paperClass,TYPES,makeDraft,sectionId,validateDraft,escapeHtml as esc,progress,docMarkup,htmlExport,textExport,csvExport,briefExport,computeRows}from './document-model.mjs';
 import{nativeExport}from './native-export.mjs';
@@ -6,7 +8,7 @@ const el=id=>document.getElementById(id);let draft=makeDraft('report'),step=0,di
 const notice=t=>{el('notice').textContent=t};
 const RECOVERY_KEY='lampmind-documents-session-v2';
 let lastSnapshot=JSON.stringify(draft),undoStack=[],redoStack=[],historyTimer=null,selected=null,composing=false,autoEnabled=false;
-function resetHistory(){reading=false;clearTimeout(historyTimer);historyTimer=null;undoStack=[];redoStack=[];lastSnapshot=JSON.stringify(draft);selected=null;el('correction').hidden=true;updateHistoryButtons();saveRecovery()}
+function resetHistory(){restart();reading=false;clearTimeout(historyTimer);historyTimer=null;undoStack=[];redoStack=[];lastSnapshot=JSON.stringify(draft);selected=null;el('correction').hidden=true;updateHistoryButtons();saveRecovery()}
 function updateHistoryButtons(){el('undo').disabled=!undoStack.length;el('redo').disabled=!redoStack.length}
 function commitHistory(){
  clearTimeout(historyTimer);historyTimer=null;const now=JSON.stringify(draft);
@@ -95,6 +97,7 @@ function applyVisual(t){if(!t||composing)return;const k=t.dataset.edit,s=draft.s
   cover.append(tag)
  }
  const originalInput=k==='title'?el('f-title'):s&&el('s-'+draft.sections.indexOf(s)+'-'+(k==='body'?'body':'title'));if(originalInput)originalInput.value=val;
+ if(k==='title')wizard?.refresh()
 }
 el('preview').addEventListener('compositionstart',e=>{if(editableTarget(e.target))composing=true});
 el('preview').addEventListener('compositionend',e=>{composing=false;applyVisual(editableTarget(e.target))});
@@ -118,10 +121,16 @@ function render(){
  }
  if(step===3){const p=progress(draft);body='<h2>Revisão pelo autor</h2><p>Confirma cada ponto apenas quando o tiveres verificado. A revisão não constitui certificação académica, jurídica ou de engenharia.</p><div class="review">'+Object.entries({facts:'Verifiquei os factos, resultados e dados de entrada; não inventei informação.',refs:'Conferi referências, imagens, créditos e direitos de utilização. Quando não se aplicam, confirmei essa situação.',privacy:'Retirei informações pessoais ou confidenciais que não devem ser divulgadas.'}).map(([k,v])=>'<label><input type="checkbox" data-review="'+k+'" '+(draft.review[k]?'checked':'')+'><span>'+esc(v)+'</span></label>').join('')+'</div><p class="warn">'+esc((!p.validTitle?'Falta título. ':'')+(p.complete<p.total?'Há elementos por preencher. ':'')+(!p.reviewed?'A revisão ainda não foi concluída.':'Revisão assinalada pelo autor.')+(draft.type==='sheet'&&computeRows(draft.rows).invalid?' Há linhas inválidas.':''))+'</p><div class="actions">'+next(4,'Opções de exportação')+'</div>'}
  if(step===4)body='<h2>Exportar documento</h2><p>Descarrega o documento no formato adequado para continuar a editar, partilhar ou imprimir. Podes também guardar uma cópia em PDF através da impressão do navegador.</p><div class="stack"><button data-export="native" type="button">Descarregar '+(draft.type==='sheet'?'Excel XLSX':draft.type==='slides'?'PowerPoint PPTX':'Word DOCX')+'</button><button data-export="print" class="secondary" type="button">Imprimir / guardar PDF</button>'+(draft.type==='sheet'?'<button data-export="csv" class="secondary" type="button">Descarregar CSV</button>':'<button data-export="txt" class="secondary" type="button">Descarregar texto TXT</button>')+'</div><p>'+(draft.type==='slides'?'A apresentação PowerPoint contém slides editáveis em 16:9; revê a dimensão do texto no programa de destino.':draft.type==='sheet'?'O Excel preserva a tabela editável e os cálculos de subtotal e total; o CSV contém os dados da tabela.':'O Word preserva texto e figuras editáveis, sem macros. As opções A4, margens, letra, entrelinha, alinhamento e quebras manuais novas aplicam-se à página e ao PDF do navegador; o Word usa a formatação anterior. Revê a paginação no programa de destino.')+'</p><p>A recuperação temporária é opcional e permanece nesta sessão do navegador, não numa conta.</p><p class="warn">Revê as permissões e fontes antes de entregar ou publicar o documento. O ficheiro pode conter todos os dados que inseriste.</p>';
- el('controls').innerHTML=body;el('reference-count').textContent=localRefs.length+'/5';el('reference-quick').setAttribute('aria-label','Adicionar referências, '+localRefs.length+' de 5 ficheiros');preview();
+ el('controls').innerHTML=body;
+ wizard=step===1?guide(el('controls'),draft,commitHistory,goto,download):null;
+ if(step===0){
+  el('controls').querySelector('h2').textContent=t[29]
+  for(const b of el('controls').querySelectorAll('[data-kind]'))b.querySelector('strong').textContent=typeName(b.dataset.kind)
+ }
+ el('reference-count').textContent=localRefs.length+'/5';el('reference-quick').setAttribute('aria-label','Adicionar referências, '+localRefs.length+' de 5 ficheiros');preview();
 }
-function goto(i){if(i===2)reading=false;commitHistory();step=i;render();el('controls').scrollIntoView({behavior:'smooth',block:'start'})}
-el('reference-quick').onclick=()=>{commitHistory();step=1;render();const target=el('local-reference');el('reference-heading').scrollIntoView({block:'start',behavior:'auto'});(target.disabled?el('reference-heading'):target).focus({preventScroll:true})};
+function goto(i){if(i===2)reading=false;commitHistory();step=i;render();if(wizard)wizard.focus();else el('controls').scrollIntoView({behavior:'instant',block:'start'})}
+el('reference-quick').onclick=()=>{commitHistory();step=1;render();el('dg-more').open=true;const target=el('local-reference');el('reference-heading').scrollIntoView({block:'start',behavior:'auto'});(target.disabled?el('reference-heading'):target).focus({preventScroll:true})};
 function refNotice(t){notice(t);const node=el('reference-feedback');if(node)node.textContent=t;}
 function download(content,extension,mime,suffix=''){const safe=(draft.title||TYPES[draft.type].label).replace(/[^\p{L}\p{N}_-]+/gu,'-').slice(0,65);const blob=new Blob([content],{type:mime});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=safe+suffix+'.'+extension;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);notice('Ficheiro preparado para descarregar.')}
 async function writeExport(kind){try{
@@ -168,7 +177,7 @@ el('controls').addEventListener('change',async e=>{
 });
 el('controls').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.kind){if(d.kind!==draft.type){if((dirty||localRefs.length)&&!confirm('Mudar de modelo descarta o rascunho não guardado. Continuar?'))return;draft=makeDraft(d.kind);dirty=false;localRefs=[];resetHistory()}render()}
+ if(d.kind){if(d.kind!==draft.type){if((dirty||localRefs.length)&&!confirm(t[28]))return;draft=makeDraft(d.kind);dirty=false;localRefs=[];resetHistory()}restart();goto(1);return}
  if(d.goto!==undefined)goto(Number(d.goto));
  if(d.addSection!==undefined){if(draft.sections.length>=35)return notice('Máximo de 35 secções.');draft.sections.push({id:sectionId(),title:'Nova secção',body:'',figure:null});change();render()}
  if(d.removeSection!==undefined&&draft.sections.length>1){draft.sections.splice(Number(d.removeSection),1);change();render()}
@@ -185,8 +194,8 @@ el('importFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try
 const modelChoice=new URLSearchParams(location.search).getAll('modelo');
 if(modelChoice.length===1&&Object.hasOwn(TYPES,modelChoice[0])){
  if(!recoveredModel&&!dirty){draft=makeDraft(modelChoice[0]);lastSnapshot=JSON.stringify(draft);step=1;}
- else {const p=document.createElement('div'),a=document.createElement('button'),b=document.createElement('button');p.className='panel';p.append(document.createTextNode('Modelo seleccionado: '+TYPES[modelChoice[0]].label+'. O teu rascunho está preservado. '));a.type=b.type='button';a.textContent='Usar este modelo';b.textContent='Manter rascunho';a.onclick=()=>{if(!confirm('Substituir o rascunho actual pelo modelo?'))return;draft=makeDraft(modelChoice[0]);dirty=false;localRefs=[];resetHistory();step=1;p.remove();render()};b.onclick=()=>p.remove();p.append(a,b);el('controls').before(p)}
+ else {const p=document.createElement('div'),a=document.createElement('button'),b=document.createElement('button');p.className='panel';p.append(document.createTextNode(typeName(modelChoice[0])+' · '+t[30]+' '));a.type=b.type='button';a.textContent=t[26];b.textContent=t[27];a.onclick=()=>{if(!confirm(t[28]))return;draft=makeDraft(modelChoice[0]);dirty=false;localRefs=[];resetHistory();p.remove();goto(1)};b.onclick=()=>{p.remove();goto(1)};p.append(a,b);el('controls').before(p)}
 }
-render();updateHistoryButtons();
+render();updateHistoryButtons();wizard?.focus();
 
 bindModelExit(()=>{commitHistory();return localRefs.length>0||(dirty&&!saveRecovery())},'Tens alterações ou referências não guardadas. Voltar sem guardar?');

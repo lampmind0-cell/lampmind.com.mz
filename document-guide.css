@@ -1,0 +1,37 @@
+#controls{scroll-margin-top:calc(var(--lm-model-exit-height,60px) + 78px)}
+.dg{color:#163455;min-width:0}
+.dg [hidden]{display:none!important}
+.dg .dg-line,.dg .dg-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.dg .dg-line strong{font-size:.82rem;white-space:nowrap}
+.dg button,.dg a,#dg-more summary{min-height:44px;overflow-wrap:anywhere;white-space:normal;max-width:100%;cursor:pointer}
+.dg progress{display:block;width:100%;height:7px;margin:10px 0 15px;accent-color:#006abe}
+.dg h2{font-size:clamp(1.12rem,2vw,1.45rem);line-height:1.25;margin:0 0 12px}
+.dg .dg-field :is(input,textarea){width:100%;font:inherit;font-size:16px;margin:0;padding:11px 12px;border:1px solid #8197b1;border-radius:10px;background:#fff;color:#122f50}
+.dg .dg-field textarea{height:86px;min-height:72px;resize:vertical}
+.dg p{margin:8px 0;font-size:.89rem;line-height:1.45}
+.dg .dg-error{color:#93230f}
+.dg .dg-error:empty{display:none}
+.dg .dg-actions{margin:12px 0}
+.dg .dg-actions button:nth-child(2){flex:1}
+.dg .dg-actions:has(button:last-child:not([hidden])){display:grid;grid-template-columns:100%}
+.dg .dg-request{padding:12px;border-radius:12px;background:#edf6ff}
+.dg .dg-request a{display:flex;align-items:center;color:#114b88;margin-top:6px}
+.dg .dg-page{margin:16px 0 10px;padding:14px;border:1px solid #cadceb;border-top:4px solid #1771bd;border-radius:4px 4px 12px 12px;background:#fff;box-shadow:0 4px 15px #1d4b760b}
+.dg .dg-page h3{color:#30597f;font-size:.88rem;margin:0 0 7px}
+.dg .dg-page button{display:grid;grid-template-columns:32% minmax(0,1fr);text-align:left;align-items:center;gap:6px;width:100%;color:#193556;background:white;border:0;border-top:1px solid #e1ebf4;border-radius:0;padding:8px 4px;line-height:1.35}
+.dg .dg-page button:is(.chosen,:hover){background:#eef6ff;color:#103d70}
+.dg .dg-page span{font-size:.8rem;font-weight:500;color:#455f7c}
+.dg .dg-page strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.dg .dg-page button:first-of-type strong{font-size:1.06rem}
+.dg .dg-page button.chosen strong{display:block;max-height:6em;overflow:auto}
+.dg :focus-visible,#dg-more summary:focus-visible{outline:3px solid #1266b7;outline-offset:2px}
+#dg-more summary{font-weight:650;color:#155890;padding:12px 0}
+@media(max-width:600px){
+ #controls:has(.dg){padding:12px}
+ .dg .dg-page{padding:9px;margin-top:10px}
+ .dg p{font-size:.82rem}
+ .dg .dg-actions{margin:8px 0}
+ .dg .dg-line button{font-size:.88rem;padding:7px 10px}
+ .dg .dg-page button{font-size:.88rem}
+}
+@media print{.dg,#dg-more{display:none!important}}
