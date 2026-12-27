@@ -32,9 +32,10 @@ export function marketStep(id,i,q=null){
    /pergunta|entrevist/.test(s)?'Com autorização, pergunta pela última ocorrência, pela solução usada e pelo custo. Evita sugerir a resposta.':
    /explic|sinal|prova|evid|procura|hipot/.test(s)?'“Todas as lojas querem isto” é um palpite. Dez pedidos de preço observados ontem são um sinal. Que prova falta? Saber se a loja aceita a oferta e o preço.':
    /spam|contact/.test(s)?'Não envies mensagens em massa. Pede consentimento e respeita a recusa.':null:
+   /mercado digital|internet|nao percebi|nao entendi/.test(s)?'Mercado digital é trocar uma solução por valor usando a internet. Por exemplo, uma loja de Tete precisa partilhar preços. Podes criar-lhe um catálogo digital: ela recebe uma solução, tu recebes o preço acordado.':
    /cliente|oferta|problema/.test(s)?'A mercearia é o cliente. Repetir preços é a dificuldade. O catálogo em PDF é a oferta.':
    /explic|margem|lucro|cust|dinheiro/.test(s)?'Imagina 500 MT em notas. Separa 100 MT para os custos directos. Sobram 400 MT antes de outras despesas. E se os custos fossem 150 MT?':null
-  answer??='Posso explicar este exemplo. Escolhe uma das perguntas sugeridas.'
+  answer??='Não encontrei uma resposta directa a essa dúvida na matéria desta aula. Escolhe uma pergunta sugerida ou pede para explicar de outra forma. Estas respostas são guiadas, não são IA livre.'
  }
  return {lesson:id,sequence:i,title:topic,equation,rows,explanation,answer,gesture:answer?'explain':['welcome','point','explain','ask'][i],voice:{locale:'pt-MZ',text:(answer||explanation).replace(/MT\b/g,'meticais')}}
 }

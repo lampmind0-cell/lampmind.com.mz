@@ -6,7 +6,8 @@
 <section id="academy" aria-labelledby="courseTitle">
 <div class="banner"><small>MERCADO DIGITAL</small><h1 id="courseTitle" tabindex="-1">Como começar a ganhar dinheiro na internet, mesmo sem experiência</h1>
 <p>Aprende a criar e testar uma oferta. Sem conta e sem garantia de rendimento.</p>
-<div id="summary" role="status"></div></div>
+<div id="summary" role="status"></div><progress id="courseProgress" aria-label="Aulas concluídas" max="7" value="0"></progress><div class="start-actions"><button id="startCourse">Começar a primeira aula</button><span>7 aulas curtas · ao teu ritmo</span></div></div>
+<div class="roadmap" aria-label="O que vais aprender"><h2>O teu percurso</h2><ol><li><strong>Identifica</strong><span>Uma dificuldade real</span></li><li><strong>Pratica</strong><span>Uma solução e o preço</span></li><li><strong>Cria</strong><span>A tua primeira proposta</span></li></ol></div>
 <h2>Minhas aulas</h2>
 <div class="cards">
 <article><small>AULA 01</small><strong aria-hidden="true">500 − 100</strong><h2>Mercado digital</h2><p>Transforma uma dificuldade numa oferta e calcula a margem.</p><span id="info0"></span><button id="open0">Entrar na aula</button></article>
@@ -16,7 +17,7 @@
 <div class="row intro"><div><small>MERCADO DIGITAL</small><h1 id="title" tabindex="-1">Mercado digital</h1></div>
 <div class="tools"><button id="repeat" aria-label="Repetir etapa" title="Repetir etapa"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg><span>Repetir</span></button>
 <button id="speak" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg><span>Ouvir</span></button></div></div>
-<div class="picker"><select id="choose" aria-label="Escolher aula"></select><button id="ohm">01 · Mercado</button><button id="pair">02 · Procura</button><label><input id="light" type="checkbox"> Modo leve</label></div><div class="guide" aria-label="Aula guiada" role="group"><button id="play">Iniciar aula</button><div><small id="status">Aula guiada</small><progress aria-label="Explicação" id="meter" max="4" value="0"></progress></div><label><input type="checkbox" id="narrate"> Com voz</label></div><nav id="steps" aria-label="Etapas da aula"></nav>
+<div class="picker"><select id="choose" aria-label="Escolher aula"></select><button id="ohm">01 · Mercado</button><button id="pair">02 · Procura</button><label><input id="light" type="checkbox"> Modo leve</label></div><div class="guide" aria-label="Aula guiada" role="group"><button id="play">Iniciar aula</button><div><small id="status">Aula guiada</small><progress aria-label="Explicação" id="meter" max="4" value="0"></progress></div><label><input type="checkbox" id="narrate"> <span id="narrateLabel">Com voz</span></label></div><p id="voiceNotice" class="voice-notice" role="status"></p><nav id="steps" aria-label="Etapas da aula"></nav>
 <section class="room" aria-label="Sala virtual">
 <div class="scene"><i class="window"></i><div class="halo"></div><canvas id="teacher" role="img" aria-label="Professor virtual 3D a explicar a matéria"></canvas><span class="name">Professor 3D</span></div>
 <svg id="aim" aria-hidden="true"><path id="beam" stroke="#ffdb81" stroke-width="1.7" stroke-dasharray="4 4" fill="none"/><circle id="dot" r="4" fill="#ffdc76"/></svg><div class="board">
@@ -34,10 +35,10 @@
 </svg>
 <svg id="pairBoard" viewBox="0 0 440 144" role="img" aria-label="Associação de resistências"></svg><div id="chart"></div><div id="control"></div>
 </div></section>
-<div class="quick"><button id="study">Ver exemplo →</button><button id="doubt">Tenho uma dúvida</button></div><section class="lesson">
+<div class="quick"><button id="readNext" hidden>Próxima parte →</button><button id="study">Ver exemplo →</button><button id="doubt">Tenho uma dúvida</button></div><section class="lesson">
 <div id="copy" aria-live="polite"><h3 id="heading"></h3><p id="text"></p></div>
 
-<form id="ask"><label for="question">Perguntas da aula</label>
+<form id="ask"><label for="question">Perguntas da aula</label><p class="question-help">Experimenta: «O que é margem?»</p>
 <div class="field"><input id="question" maxlength="180" autocomplete="off" required placeholder="Ex.: O que é margem?"><button aria-label="Fazer pergunta">Perguntar <span>↗</span></button></div>
 </form>
 <div class="suggestions"><button>Explica de outra forma</button><button>Quem é o cliente?</button></div>

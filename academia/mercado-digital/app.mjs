@@ -7,9 +7,25 @@ import {pairStep,drawPair} from './pair.mjs'
 import {lesson,series,localStep,restore,choices,validate} from './lesson.mjs'
 const $=id=>document.getElementById(id)
 let second=false,key,course;
-let state=restore(null),voice=null,step,speaking=false
+let state=restore(null),voice=null,step,speaking=false,engaged=false
+const NS='lampmind-academia-mercado-v1:'
+function actualProgress(raw,id){
+ const item=restore(raw,id);if(item.done||item.i>0)return true
+ try{
+  const v=JSON.parse(raw)
+  if(v?.lesson===id&&v.started===true)return true
+  const g=JSON.parse(localStorage.getItem(NS+'guide:'+id))
+  if(g&&(Number(g.ms)>0||Number(g.index)>0))return true
+  for(let stage=2;stage<4;stage++){
+   const draft=JSON.parse(localStorage.getItem(NS+'draft:'+id+'-'+stage))
+   if(Array.isArray(draft)&&draft.some(x=>typeof x==='string'&&x.trim()))return true
+  }
+ }catch{}
+ return false
+}
+function markStarted(){if(digital&&!engaged&&course){engaged=true;save()}}
 function changeCourse(flag){guide.pause();guide.reset(true);
- second=flag;course=ids[Number(flag)];key='lampmind-academia-mercado-v1:progress:'+course;state=restore(null);try{state=restore(localStorage.getItem(key),course)}catch{}
+ second=flag;course=ids[Number(flag)];key='lampmind-academia-mercado-v1:progress:'+course;state=restore(null);engaged=false;try{const raw=localStorage.getItem(key);state=restore(raw,course);engaged=actualProgress(raw,course)}catch{}
  $('title').textContent=flag?'Série e paralelo':'Lei de Ohm'
  $('review').open=false
  $('recap').textContent=flag?'Em série, soma as resistências. Em paralelo, divide o produto pela soma para dois resistores. Com 3 Ω e 6 Ω obténs 9 Ω em série e 2 Ω em paralelo.':'A tensão é o produto da resistência pela corrente. Para calcular a corrente, divide a tensão pela resistência. Com 12 V e 4 Ω obténs 3 A.'
@@ -26,7 +42,7 @@ function changeCourse(flag){guide.pause();guide.reset(true);
   $('question').placeholder=m.hint||(flag?'Ex.: O que é evidência?':'Ex.: O que é margem?')
   if(m.recap){$('recap').textContent=m.recap;suggestions[1].textContent=m.hint}
  }
- show(getStep(state.i));save();guide.restore()
+ show(getStep(state.i));if(!digital||engaged)save();else $('save').textContent='O progresso será guardado quando começares';guide.restore()
 }
 function getStep(i,q=null){return digital?marketStep(course,i,q):second?pairStep(i,!!state.parallel,q):localStep(i,state.r,q)}
 const gesture=professor($('teacher'))
@@ -55,6 +71,7 @@ function updateVoice(enable=true){
  if(!voice||enable)$('narrate').checked=!!voice
  $('audio').textContent=voice?'Voz do dispositivo · '+voice.lang:'Leitura por texto · escolhe uma voz local disponível'
  if(!digital&&!voice)$('audio').textContent='Leitura por texto · sem voz masculina portuguesa identificada'
+ if(digital){$('voiceNotice').textContent=voice?'Podes usar a voz portuguesa deste aparelho.':'Sem voz portuguesa neste aparelho. Podes estudar lendo.';$('narrateLabel').textContent=voice?'Com voz':'Sem voz'}
 }
 let manual=null,watchdog
 function stop(){
@@ -67,7 +84,7 @@ $('speak').onclick=()=>{
  if(guide.isActive()){guide.listen();return}
  guide.pause();
  if(speaking||!voice){stop();return}
- const u=new SpeechSynthesisUtterance(spoken((digital&&$('feedback').hidden&&$('text').textContent===guide.line()?guide.line():null)||step.voice.text))
+ markStarted();const u=new SpeechSynthesisUtterance(spoken((digital&&$('feedback').hidden&&$('text').textContent===guide.line()?guide.line():null)||step.voice.text))
  manual=u;u.lang=voice.lang;u.voice=voice;u.rate=.95
  u.onend=()=>{if(manual!==u)return;speaking=false;stop()};u.onerror=()=>{if(manual!==u)return;speaking=false;stop();$('audio').textContent='Leitura interrompida.'}
  speaking=true;$('speak').setAttribute('aria-pressed','true');$('speak').querySelector('span').textContent='Parar'
@@ -77,7 +94,7 @@ $('speak').onclick=()=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
 addEventListener('pagehide',stop)
 function save(){
- try{localStorage.setItem('lampmind-academia-mercado-v1:progress:last',course);localStorage.setItem(key,JSON.stringify({lesson:course,...state}));$('save').textContent='Progresso guardado neste navegador'}
+ try{localStorage.setItem('lampmind-academia-mercado-v1:progress:last',course);localStorage.setItem(key,JSON.stringify({lesson:course,...state,...(digital&&engaged?{started:true}:{})}));$('save').textContent='Progresso guardado neste navegador'}
  catch{$('save').textContent='Progresso apenas nesta página'}
 }
 function button(parent,label,action){
@@ -108,6 +125,7 @@ if(digital){
  $('study').onclick=()=>{if(state.i<2){go(state.i+1);toBoard()}else work()}
  $('doubt').onclick=()=>{$('question').focus({preventScroll:true});$('ask').scrollIntoView({block:'center'})}
  $('activity').addEventListener('input',()=>{
+  markStarted()
   $('result').hidden=true
   const line=$('activity').querySelector('p')
   if(line)line.textContent=''
@@ -135,7 +153,7 @@ function verdict(msg,completed){
  const target=completed?$('result'):line
  target.scrollIntoView({block:'nearest'})
 }
-function go(i){$('review').open=false;guide.reset();state.i=i;show(getStep(i));save();$("meter").value=i}
+function go(i){$('review').open=false;guide.reset();const changed=i!==state.i;state.i=i;if(changed)markStarted();show(getStep(i));if(!digital||engaged)save();$("meter").value=i}
 function updateBoard(){
  document.querySelector('.circuit').style.display=second?'none':'block';$('pairBoard').style.display=second?'block':'none'
  if(second){drawPair(step,$);return}
@@ -169,7 +187,7 @@ function show(data,automatic=false){
   const entry=active.find(m=>m.id===course)
   const run=entry.tasks?task:activity
   run(entry.tasks?entry:second,i,$('activity'),(msg,completed)=>{
-   guide.pause();stop();step.voice.text=msg.replace(/MT/g,'meticais');gesture(completed?'welcome':'explain')
+   guide.pause();stop();markStarted();step.voice.text=msg.replace(/MT/g,'meticais');gesture(completed?'welcome':'explain')
    if(!msg.startsWith('Revê'))$('activity').append($('activity').querySelector('p'))
    verdict(msg,completed)
    if(completed){state.done=true;save();$('progress').textContent='Concluída';$('meter').value=4;for(const b of $('steps').children)b.classList.add('done')}
@@ -206,7 +224,7 @@ $('back').onclick=()=>{go(Math.max(0,state.i-1));if(digital)toBoard()}
 $('repeat').onclick=()=>{if(speaking){stop();$('speak').click()}else if(!guide.repeat())go(state.i)}
 $('question').addEventListener('focus',()=>{if(speaking)stop()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
-function ask(q){guide.pause();
+function ask(q){guide.pause();if(q.trim())markStarted();
  try{
   const reply=getStep(state.i,q)
   for(const el of [$('equation'),$('pairBoard'),document.querySelector('.circuit')])el.style.clipPath=''
@@ -216,7 +234,7 @@ function ask(q){guide.pause();
 $('ask').onsubmit=e=>{e.preventDefault();ask($('question').value)}
 for(const b of document.querySelectorAll('.suggestions button'))b.onclick=()=>ask(b.textContent)
 import {guided} from './guide.mjs'
-const guide=guided({$,mouth,gesture,stop,feedback,get:()=>({course,state,voice}),advance:i=>{state.i=i;show(getStep(i),true);save();$("meter").value=i}})
+const guide=guided({$,mouth,gesture,stop,feedback,get:()=>({course,state,voice}),started:markStarted,advance:i=>{state.i=i;show(getStep(i),true);save();$("meter").value=i}})
 
 const ids=digital?active.map(m=>m.id):[lesson,series],routes=digital?ids.map(id=>'#aula/'+id):['#aula/ohm','#aula/associacao']
 if(digital){
@@ -243,18 +261,20 @@ function route(){
  $('classroom').hidden=$('exit').hidden=n<0
  $('academy').hidden=$('local').hidden=n>=0
  if(n<0){
-  gesture.suspend();let done=0
+  gesture.suspend();let done=0,first=null
   ids.forEach((id,i)=>{
    let raw
    try{raw=localStorage.getItem('lampmind-academia-mercado-v1:progress:'+id)}catch{}
    const item=restore(raw,id)
-   if(item.done)done++
-   $('info'+i).textContent=item.done?'Concluída':raw?'Etapa '+(item.i+1)+' de 4 · '+labels[item.i]:'Por iniciar'
+   const hasStarted=digital?actualProgress(raw,id):!!raw
+   if(item.done)done++;else if(first===null)first={i,hasStarted}
+   $('info'+i).textContent=item.done?'Concluída':hasStarted?'Etapa '+(item.i+1)+' de 4 · '+labels[item.i]:'Por iniciar'
    const button=$('open'+i)
-   button.textContent=item.done?'Rever aula':raw?'Continuar':'Entrar na aula'
+   button.textContent=item.done?'Rever aula':hasStarted?'Continuar':digital?'Começar':'Entrar na aula'
    button.setAttribute('aria-label',button.textContent+' · '+(digital?active[i].name:i?'Série e paralelo':'Lei de Ohm'))
   })
   $('summary').textContent=done+' de '+ids.length+' aulas concluídas'
+  if(digital){const button=$('startCourse');const i=first?.i??0;button.textContent=!first?'Rever o curso':first.hasStarted?'Continuar a aula '+(i+1):i===0?'Começar a primeira aula':'Começar a aula '+(i+1);button.onclick=()=>navigate(routes[i]);$('courseProgress').value=done}
   document.title=(digital?'Mercado digital':'Circuitos')+' · LampMind Academia'
   $('courseTitle').focus()
  }else{
