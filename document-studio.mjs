@@ -1,3 +1,4 @@
+import {cvGuide} from './cv-guide.mjs'
 import {guide,restart,t,typeName} from './document-guide.mjs'
 let wizard=null
 import {bindModelExit} from './model-exit.mjs';
@@ -97,7 +98,7 @@ function applyVisual(t){if(!t||composing)return;const k=t.dataset.edit,s=draft.s
   cover.append(tag)
  }
  const originalInput=k==='title'?el('f-title'):s&&el('s-'+draft.sections.indexOf(s)+'-'+(k==='body'?'body':'title'));if(originalInput)originalInput.value=val;
- if(k==='title')wizard?.refresh()
+ if(k==='title'||draft.type==='cv')wizard?.refresh()
 }
 el('preview').addEventListener('compositionstart',e=>{if(editableTarget(e.target))composing=true});
 el('preview').addEventListener('compositionend',e=>{composing=false;applyVisual(editableTarget(e.target))});
@@ -123,6 +124,12 @@ function render(){
  if(step===4)body='<h2>Exportar documento</h2><p>Descarrega o documento no formato adequado para continuar a editar, partilhar ou imprimir. Podes também guardar uma cópia em PDF através da impressão do navegador.</p><div class="stack"><button data-export="native" type="button">Descarregar '+(draft.type==='sheet'?'Excel XLSX':draft.type==='slides'?'PowerPoint PPTX':'Word DOCX')+'</button><button data-export="print" class="secondary" type="button">Imprimir / guardar PDF</button>'+(draft.type==='sheet'?'<button data-export="csv" class="secondary" type="button">Descarregar CSV</button>':'<button data-export="txt" class="secondary" type="button">Descarregar texto TXT</button>')+'</div><p>'+(draft.type==='slides'?'A apresentação PowerPoint contém slides editáveis em 16:9; revê a dimensão do texto no programa de destino.':draft.type==='sheet'?'O Excel preserva a tabela editável e os cálculos de subtotal e total; o CSV contém os dados da tabela.':'O Word preserva texto e figuras editáveis, sem macros. A4, margens, tipo de letra, entrelinha, alinhamento e quebras de página seleccionados são aplicados também no DOCX. A paginação pode variar com as fontes e o programa de destino; revê antes de entregar.')+'</p><p>A recuperação temporária é opcional e permanece nesta sessão do navegador, não numa conta.</p><p class="warn">Revê as permissões e fontes antes de entregar ou publicar o documento. O ficheiro pode conter todos os dados que inseriste.</p>';
  el('controls').innerHTML=body;
  wizard=step===1?guide(el('controls'),draft,commitHistory,goto,download,prepareProposal):null;
+ if(wizard&&draft.type==='cv'&&(window.lmLocale?.current()?.language||'pt')==='pt'){
+  const original=wizard
+  wizard=cvGuide(el('controls'),draft,commitHistory,change,goto,next=>{
+   draft=next;change();commitHistory();render();wizard?.focus()
+  })||original
+ }
  if(step===0){
   el('controls').querySelector('h2').textContent=t[29]
   for(const b of el('controls').querySelectorAll('[data-kind]'))b.querySelector('strong').textContent=typeName(b.dataset.kind)

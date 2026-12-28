@@ -38,3 +38,16 @@
 
 /* Export only the finished page, never the model replacement prompt or application background. */
 @media print{body,main,.work,.preview-panel,.document,.document.lm-paper{background:#fff!important}.document,.document.lm-paper{min-height:0!important}.lm-model-replace-choice{display:none!important}}
+
+#controls .cv-guide{display:grid;gap:12px;min-width:0;overflow-wrap:anywhere}
+#controls .cv-guide button{min-height:44px;white-space:normal}
+#controls .cv-guide button[data-cv]{display:grid;text-align:left;gap:4px;background:#ecf4ff;color:#123c71;padding:14px;border:1px solid #c4dbf4}
+#controls .cv-guide button[data-cv]:hover{background:#dfeeff}
+#controls .cv-guide small{font-weight:400;font-size:14px;line-height:1.45}
+#controls .cv-guide textarea{min-height:120px}
+#controls .cv-guide :is(input,textarea){width:100%;min-width:0;box-sizing:border-box;font-size:16px}
+#controls .cv-guide :focus-visible{outline:3px solid #965400;outline-offset:3px}
+#controls .cv-guide p{white-space:pre-line;margin:0}
+#controls .cv-guide p:empty,#controls .cv-guide+.dg[hidden]{display:none}
+#controls .cv-guide>div{display:flex;gap:8px;flex-wrap:wrap}
+#controls .cv-guide{scroll-margin-top:165px}
