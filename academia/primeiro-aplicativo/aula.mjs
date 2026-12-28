@@ -51,5 +51,8 @@ $('check').onclick=()=>{
  const missing=render().indexOf(false)
  $('result').textContent=missing===-1?'Conseguiste! A tarefa concluída continua guardada na lista. Escolhe Todas para veres as duas.':['Deixa exactamente duas tarefas na lista.','Marca apenas uma das tarefas.','Escolhe Pendentes e verifica o que ficou visível.'][missing]
 }
-$('task').closest('aside').append(Object.assign(document.createElement('a'),{href:'#tests',textContent:'Ir para o exercício',onclick:e=>{e.preventDefault();step(2);$('check').focus()}}))
+$('task').closest('aside').append(Object.assign(document.createElement('a'),{href:'#tests',textContent:'Ir para o exercício',onclick:e=>{e.preventDefault();step(2)}}))
+$('back-name').onclick=()=>step(0)
+$('back-prompt').onclick=()=>step(1)
+$('practice').onclick=()=>$('task').focus()
 tabs[0].setAttribute('aria-current','step');title();render()

@@ -29,13 +29,13 @@
 <textarea id="prompt" rows="8" readonly></textarea>
 <button id="copy" class="quiet">Copiar pedido</button><span id="copied" role="status"></span>
 <p>Se já usas uma ferramenta de IA, podes pedir uma proposta com este texto. Revê o código antes de o executar. A prévia desta aula é um exemplo local já preparado.</p>
-<button class="next">Testar o exemplo →</button>
+<button type="button" class="quiet" id="back-name">← Voltar ao nome</button> <button class="next">Testar o exemplo →</button>
 </article>
 <article hidden>
 <h2 tabindex="-1">O aplicativo passa no teste?</h2>
 <p>Cria duas tarefas diferentes, por exemplo «Conferir o stock» e «Arrumar a montra». Marca só uma como concluída. Escolhe <b>Pendentes</b> e verifica se apenas a outra aparece.</p>
 <ol id="tests"><li>Duas tarefas diferentes</li><li>Uma concluída e uma por fazer</li><li>Filtro Pendentes com uma tarefa visível</li></ol>
-<button id="check">Verificar exercício</button>
+<button type="button" class="quiet" id="back-prompt">← Voltar ao pedido</button> <button type="button" id="practice">Ir para a lista ↓</button> <button id="check">Verificar exercício</button>
 <p id="result" role="status"></p>
 <p>Se uma versão feita com IA mostrar também a tarefa concluída, pede uma correcção concreta. «No filtro Pendentes, mostra apenas tarefas por concluir. Ao voltar a Todas, mantém as duas.» Repete o teste.</p>
 <a href="/#academia">Voltar à Academia</a>
