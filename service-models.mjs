@@ -19,6 +19,7 @@ const labels={
  "customDesc":["Tens uma ideia própria? Descreve-a ou junta uma amostra.","Have your own idea? Describe it or add a reference.","Vous avez une idée ? Décrivez-la ou joignez une référence.","¿Tienes una idea propia? Descríbela o añade una referencia."],
  "customBadge":["O teu projecto","Your project","Votre projet","Tu proyecto"],
  "customHint":["Sem modelo obrigatório","No template required","Sans modèle imposé","Sin modelo obligatorio"],
+ "essential":["Prévia Essencial","Essential preview","Aperçu Essentiel","Vista previa Esencial"],
  "model":["Ver modelo","View template","Voir le modèle","Ver modelo"],
  "edit":["Personalizar prévia","Customise preview","Personnaliser l’aperçu","Personalizar vista previa"],"createDoc":["Criar documento","Create document","Créer un document","Crear documento"],
  "order":["Pedir orçamento","Request a quote","Demander un devis","Pedir presupuesto"],
@@ -193,6 +194,11 @@ async function detail(item,trigger){
    remember(item)
   })
   actions.append(edit)
+  if(item.kind==='chatbot'&&item.id==='atendimento'){
+   const essential=link(t.essential,'./chatbot-standard.html','lm-model-secondary');
+   essential.addEventListener('click',e=>{if(draftOpen(d)&&!confirm(t.leaveEdit)){e.preventDefault();return}remember(item)});
+   actions.append(essential)
+  }
  }
  if(item.kind!=='document')info.append(n('p','lm-model-note',t.quote));
  const prices={website:['Desde 4 500 MZN','From 4,500 MZN','Dès 4 500 MZN','Desde 4 500 MZN'],chatbot:['Desde 2 000 MZN','From 2,000 MZN','Dès 2 000 MZN','Desde 2 000 MZN'],premium:['Sob orçamento','Quote required','Sur devis','Bajo presupuesto'],design:['Sob orçamento','Quote required','Sur devis','Bajo presupuesto'],technical:['Sob orçamento','Quote required','Sur devis','Bajo presupuesto']};if(prices[item.kind])info.append(n('strong','lm-model-note',prices[item.kind][languages.indexOf(t.lang)]))
