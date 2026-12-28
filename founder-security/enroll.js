@@ -15,9 +15,9 @@
   let client,factorId=null,busy=false,currentSection='dashboard',consultationTimer=null,consultationUntil=0;
   const display=id=>panels.forEach(p=>{$(p).hidden=p!==id});
   const sections=new Set(["dashboard","catalog","orders","clients","affiliates","partners","services","content","ai","feedback","notifications","security"]);
-  const clearMetrics=()=>{clearDonna();document.querySelectorAll('[data-metric],[data-market-metric],[data-history-metric]').forEach(n=>n.textContent='');$('marketSnapshotMetrics').hidden=true;$('marketSnapshotStatus').textContent='';$('marketHistory').hidden=true;$('marketHistoryStatus').textContent=''};
+  const clearMetrics=()=>{window.lmOwnerServicePilot?.detach();clearDonna();document.querySelectorAll('[data-metric],[data-market-metric],[data-history-metric]').forEach(n=>n.textContent='');$('marketSnapshotMetrics').hidden=true;$('marketSnapshotStatus').textContent='';$('marketHistory').hidden=true;$('marketHistoryStatus').textContent=''};
   const clearTimer=()=>{if(consultationTimer!==null)clearTimeout(consultationTimer);consultationTimer=null};
-  const clearSummary=()=>{clearTimer();consultationUntil=0;clearMetrics();$('workspace').hidden=true;$('protectedContent').hidden=true;$('authCard').hidden=false;$('workspaceNotice').textContent='';currentSection='dashboard'};
+  const clearSummary=()=>{window.lmOwnerServicePilot?.clear();clearTimer();consultationUntil=0;clearMetrics();$('workspace').hidden=true;$('protectedContent').hidden=true;$('authCard').hidden=false;$('workspaceNotice').textContent='';currentSection='dashboard'};
   const renderSection=(section,focus)=>{currentSection=sections.has(section)?section:'dashboard';document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.id!=='section-'+currentSection);document.querySelectorAll('[data-section]').forEach(b=>{if(b.dataset.section===currentSection)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(focus)$('section-'+currentSection).querySelector('h2')?.focus({preventScroll:true})};
   const clearQR=()=>{$("qr").removeAttribute("src");$("secret").textContent="";$("qrArea").hidden=true};
   const lock=state=>{busy=state;document.querySelectorAll("button").forEach(b=>b.disabled=state)};
@@ -109,7 +109,7 @@
       if(snapshot.status==="ready"&&snapshot.reconciliation){$("marketHistoryStatus").textContent=snapshot.reconciliation.message;document.querySelectorAll("[data-history-metric]").forEach(n=>{n.textContent=snapshot.reconciliation.metrics[Number(n.dataset.historyMetric)]||""});$("marketHistory").hidden=false;}
 
       $("authCard").hidden=true;$("workspace").hidden=false;$("workspaceNotice").textContent="";
-      $("protectedContent").hidden=document.hidden;renderSection(section,focus);armTimer();
+      $("protectedContent").hidden=document.hidden;renderSection(section,focus);armTimer();if(section==="services"){const ownerClient=client;window.lmOwnerServicePilot?.mount($("ownerServicePilot"),ownerClient,()=>client===ownerClient&&!$("workspace").hidden&&!$("protectedContent").hidden&&currentSection==="services"&&!document.hidden&&Date.now()<consultationUntil,window.lmOwnerPilotHuman?.challenge);}
     }catch(_){clearSummary();tell("O servidor não autorizou esta consulta. Termina sessão e volta a autenticar-te para continuar.")}
     finally{lock(false)}
   }
