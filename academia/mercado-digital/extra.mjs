@@ -36,7 +36,7 @@ tasks:[
 ['Uma oferta possível','Mercearias de Tete',['Preços repetidos → lista','20 artigos · PDF em 2 dias','500 MT · custos 320 MT'],['A loja perde tempo a repetir preços. Um catálogo permite partilhar a lista numa única resposta.','Propõe um PDF com vinte artigos em dois dias, pelo canal acordado após confirmação. Com trezentos e vinte de custos totais, sobram cento e oitenta meticais.']],
 ['Cria o rascunho','Usa dados fictícios',['Preenche oito campos','Confere preço e custos','Revê o canal e o prazo'],['Preenche a ficha abaixo. Não escrevas nomes de pessoas, contactos ou dados de pagamento.','O rascunho é guardado apenas neste navegador. Podes editar e guardar um ficheiro de texto sem enviar a proposta.']],
 ['Revisão final','Pronta para apresentar?',['Entrega bem definida','Preço cobre os custos','Autorização antes de enviar'],['Confere se a oferta está completa e se o preço ultrapassa os custos neste exercício.','Resolve as perguntas de revisão. Esta verificação não prevê procura nem garante uma venda.']]],
-tasks:[[],[['Como abordar?',['Pedir autorização','Enviar em massa'],0],['Quando entregar?',['Com captura de ecrã','Após confirmação oficial'],1]]]}
+tasks:[[],[['Como abordar?',['Pedir autorização','Enviar em massa'],0],['Quando entregar?',['Com captura de ecrã','Após confirmação oficial'],1],['Que problema observaste?',['Faltam clientes','Repetem os preços'],1],['Que sinal justifica avançar?',['Elogiaram o desenho','Pediram orçamento','A venda está garantida'],1]]]}
 ]
 export const names=['Problema','Público','Benefício','Escopo e prazo','Preço (MT)','Custos totais (MT)','Canal autorizado','Entrega']
 export function verify(v){
@@ -52,7 +52,7 @@ export function pricing(cost,hours,rate,fee,margin){
  return cost+hours*rate+fee+margin
 }
 export function download(v){
- return 'Mini-oferta • exercício fictício\n'+names.map((n,j)=>n+': '+v[j]).join('\n')+'\nDiferença prevista (MT): '+(v[4]-v[5])
+ return 'Mini-oferta • exercício fictício\n'+names.map((n,j)=>n+': '+v[j]).join('\n')+'\nDiferença prevista (MT): '+(v[4]-v[5])+'\n\nEnsaio com autorização\nQuando aconteceu este problema pela última vez? Como o resolveu e quanto custou?\nProposta de '+v[4]+' MT para '+v[3]+'. O que faria a seguir e porquê?\nAnota o próximo passo sem nomes nem contactos. Se a pessoa recusar, revê a oferta. Um pedido de orçamento indica interesse, sem garantir a venda.'
 }
 export function remember(box,key){
  const elements=[...box.querySelectorAll('select,input')]
@@ -78,7 +78,10 @@ export function task(m,i,box,respond){
   el.required=true;l.append(el);inputs.push(el)
  }
  if(project)names.forEach((n,j)=>field(n,null,[4,5].includes(j)?'number':'text'))
- fields.forEach(([n,opts])=>field(n,opts))
+ fields.forEach(([n,opts],j)=>{
+  if(project&&i===3&&j===2)add('div','Caso fictício em Tete · Ontem, numa mercearia, a equipa repetiu os preços dez vezes. A gerente gostou da amostra do catálogo e pediu um orçamento por escrito para 20 artigos a 500 MT.')
+  field(n,opts)
+ })
  add('button',i===2?'Verificar prática':'Verificar desafio').type='submit'
  const result=add('p','');result.setAttribute('role','status')
  const values=()=>inputs.map(x=>x.value.trim())
@@ -102,6 +105,11 @@ export function task(m,i,box,respond){
   const j=fields.findIndex(([,opts,k],idx)=>Number(v[idx+(project?8:0)])!==k)
   const ok=bad<0&&j<0
   result.textContent=bad>=0?'Revê '+names[bad]+'. Usa descrições de pelo menos cinco caracteres, sem contactos, e um preço superior aos custos.':j>=0?'Revê '+fields[j][0]+'. '+m.recap:project?'Ficha completa. Diferença prevista de '+(v[4]-v[5])+' MT. Revê a clareza antes de usar.':m.id==='precos'&&i===3?'Correcto. 100 + 300 + 20 + 180 = 600 MT.':'Correcto. '+m.recap
+  if(project&&i===3&&bad<0){
+   if(j===2)result.textContent='Revê o que aconteceu ontem. A equipa teve de dar a mesma informação várias vezes. Nada indica que faltem clientes.'
+   if(j===3)result.textContent='Revê a reacção da gerente. Um elogio diz pouco sobre o preço. Que passo concreto deu ela antes de decidir se paga?'
+   if(ok)result.textContent='Diferença prevista de '+(v[4]-v[5])+' MT. O pedido de orçamento mostra interesse no preço. Ainda não houve venda. Guarda a oferta para ensaiar a conversa.'
+  }
   if(!ok)inputs[bad>=0?bad:j+(project?8:0)].focus()
   if(ok&&m.id==='oferta'&&i===2)result.textContent='Proposta: organizo até 20 artigos num PDF por 500 MT, com um desenho próprio e uma revisão. Entrego dois dias após receber a lista confirmada. Abre o documento no telefone para verificar os preços.'
   respond(result.textContent,ok&&i===3)
