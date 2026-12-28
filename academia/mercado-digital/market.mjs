@@ -1,6 +1,6 @@
 import {extra,remember} from './extra.mjs'
 import {question} from './lesson.mjs'
-export const title='Como começar a ganhar dinheiro na internet, mesmo sem experiência'
+export const title='Como identificar oportunidades no mercado digital'
 export const modules=[
  {id:'mercado',name:'Mercado digital',short:'Mercado',mark:'500 − 100',brief:'Transforma uma dificuldade numa oferta e calcula a margem.',pages:[
  ['Como se cria valor?','Do problema à entrega',['Problema → Oferta','↓ Cliente → Pagamento','↓ Entrega'],['O mercado digital junta quem precisa de uma solução e quem a pode entregar pela internet.','Começa por perceber a dificuldade. Diz ao cliente o que vais fazer, por quanto e até quando.','Depois de acordarem as condições, confirma o pagamento combinado e entrega o trabalho. A ordem pode variar com o acordo.']],

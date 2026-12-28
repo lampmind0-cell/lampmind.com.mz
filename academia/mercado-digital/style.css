@@ -241,3 +241,23 @@ body.immersive{overflow:hidden}
 .market #readNext:not([hidden])~#study{background:transparent;color:white;border:1px solid #bfd1e5}
 .market #readNext[hidden]{display:none!important}
 @media(max-width:640px){.market .roadmap{padding:12px;gap:6px;margin:14px 0 8px}.market .roadmap ol{gap:6px}.market .roadmap li{font-size:11px;line-height:1.3}.market .roadmap li strong{font-size:12px}.market .start-actions{gap:8px;margin-top:12px}.market .start-actions button{min-height:44px;font-size:14px;padding:10px 16px}.market .voice-notice{font-size:12px}.market .quick{flex-wrap:wrap}.market #readNext{font-size:13px}}
+
+/* Default reading mode: full-width board, no character or motion required. */
+.reading-choice{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0}
+.reading-choice-note{font-size:14px;color:#395775}
+.reading-choice button{flex:none;font-size:13px}
+.room.reading-room{grid-template-columns:minmax(0,1fr);min-height:0}
+.reading-room .scene,.reading-room #aim{display:none!important}
+.room.reading-room .board{margin:12px;padding:20px 18px;min-height:190px}
+.room.reading-room .board h2{font-size:clamp(18px,3vw,24px)}
+.room.reading-room .math{font-size:clamp(22px,4vw,36px)}
+.market .reading-room #chart{width:min(100%,640px)}
+@media(max-width:640px){.reading-choice{align-items:stretch;flex-direction:column;gap:5px}.reading-choice button{align-self:flex-start}.room.reading-room .board{margin:8px;padding:16px 10px}.reading-choice-note{font-size:13px}}
+
+.next-project{grid-column:1/-1;background:#eff6fc;border:1px solid #ccdfee;border-radius:15px;padding:16px;color:#173b5a}
+.next-project p{margin:6px 0;line-height:1.55}
+.next-project div{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.next-project a{padding:10px 14px;border-radius:10px;background:#075eb6;color:white;text-decoration:none;font-size:14px;font-weight:650}
+.next-project a+a{color:#075eb6;background:white;border:1px solid #bfd3e5}
+
+#classroom:has(.reading-room) .picker label:has(#light){display:none}

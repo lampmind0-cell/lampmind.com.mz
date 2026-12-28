@@ -2,7 +2,6 @@ import {task} from './extra.mjs'
 import {title as courseName,active,modules,marketStep,activity} from './market.mjs'
 const digital=document.body.classList.contains('market')
 import {portuguese,spoken,presentation} from './voice.mjs'
-import {professor} from './render.mjs'
 import {pairStep,drawPair} from './pair.mjs'
 import {lesson,series,localStep,restore,choices,validate} from './lesson.mjs'
 const $=id=>document.getElementById(id)
@@ -41,11 +40,35 @@ function changeCourse(flag){guide.pause();guide.reset(true);
   suggestions[1].textContent=flag?'Que perguntas faço?':'Quem é o cliente?'
   $('question').placeholder=m.hint||(flag?'Ex.: O que é evidência?':'Ex.: O que é margem?')
   if(m.recap){$('recap').textContent=m.recap;suggestions[1].textContent=m.hint}
+  const help=document.querySelector('.question-help');if(help)help.textContent='Experimenta: «'+(m.hint||(flag?'O que é evidência?':'O que é margem?'))+'»'
  }
  show(getStep(state.i));if(!digital||engaged)save();else $('save').textContent='O progresso será guardado quando começares';guide.restore()
 }
 function getStep(i,q=null){return digital?marketStep(course,i,q):second?pairStep(i,!!state.parallel,q):localStep(i,state.r,q)}
-const gesture=professor($('teacher'))
+// Reading is the default. The 3D renderer is downloaded only on explicit choice.
+let teacherEngine=null,teacherLoading=false,teacherEnabled=false
+const room=document.querySelector('.room'),teacherChoice=document.createElement('button')
+room.classList.add('reading-room')
+teacherChoice.type='button';teacherChoice.id='teacherChoice';teacherChoice.textContent='Mostrar professor 3D';teacherChoice.setAttribute('aria-pressed','false')
+const note=document.createElement('p');note.className='reading-choice-note';note.textContent='Lê a matéria e resolve os exercícios. A voz e o professor são opcionais.'
+const mode=document.createElement('div');mode.className='reading-choice';mode.append(note,teacherChoice);room.before(mode)
+function teacherMode(on){
+ teacherEnabled=on;room.classList.toggle('reading-room',!on);teacherChoice.setAttribute('aria-pressed',String(on));teacherChoice.textContent=on?'Ocultar professor 3D':'Mostrar professor 3D'
+ if(!on)teacherEngine?.suspend()
+}
+const gesture=(...args)=>{if(teacherEnabled)teacherEngine?.(...args)}
+for(const method of ['speech','silence','target','suspend','resume','narrating'])gesture[method]=(...args)=>{if(teacherEnabled)teacherEngine?.[method](...args)}
+teacherChoice.onclick=async()=>{
+ if(teacherEnabled){teacherMode(false);return}
+ if(teacherLoading)return
+ teacherLoading=true;teacherChoice.disabled=true;teacherChoice.textContent='A preparar professor…'
+ try{
+  if(!teacherEngine){const m=await import('./render.mjs');teacherEngine=m.professor($('teacher'))}
+  if(!$('classroom').hidden){teacherMode(true);teacherEngine.resume();teacherEngine(step?.gesture||'rest')}
+ }catch{note.textContent='O professor não está disponível. Continua a leitura e os exercícios.'}
+ finally{teacherLoading=false;teacherChoice.disabled=false;if(!teacherEnabled)teacherMode(false)}
+}
+
 const mouth=presentation(gesture)
 const labels=['Conceito','Exemplo',digital?'Prática':'Simular','Desafio']
 const synth=window.speechSynthesis
@@ -68,7 +91,7 @@ function voices(){
 }
 function updateVoice(enable=true){
  $('narrate').disabled=$('speak').disabled=!voice
- if(!voice||enable)$('narrate').checked=!!voice
+ if(!voice)$('narrate').checked=false
  $('audio').textContent=voice?'Voz do dispositivo · '+voice.lang:'Leitura por texto · escolhe uma voz local disponível'
  if(!digital&&!voice)$('audio').textContent='Leitura por texto · sem voz masculina portuguesa identificada'
  if(digital){$('voiceNotice').textContent=voice?'Podes usar a voz portuguesa deste aparelho.':'Sem voz portuguesa neste aparelho. Podes estudar lendo.';$('narrateLabel').textContent=voice?'Com voz':'Sem voz'}
@@ -132,12 +155,25 @@ if(digital){
   $('activity').removeAttribute('data-verdict')
  })
 }
+// Optional next step follows the completed mini-offer challenge, never blocks studying.
+const nextProject=document.createElement('aside');nextProject.className='next-project';nextProject.hidden=true
+if(digital){
+ const h=document.createElement('h3');h.textContent='Da ideia ao projecto'
+ const p=document.createElement('p');p.textContent='Revê a tua mini-oferta guardada: o que vais entregar, em quanto tempo e por quanto? Pede opinião antes de prometer resultados.'
+ const lead=document.createElement('p');lead.textContent='Queres transformar esta ideia num projecto real? Explora os cursos práticos e serviços da LampMind.'
+ const links=document.createElement('div')
+ for(const [href,label] of [['/#produto-foco-diario-pwa','Ver mini-curso Foco Diário'],['/#loja','Explorar cursos e serviços na Loja']]){
+  const a=document.createElement('a');a.href=href;a.textContent=label;links.append(a)
+ }
+ nextProject.append(h,p,lead,links);$('result').after(nextProject)
+}
 function verdict(msg,completed){
  const box=$('activity'),line=box.querySelector('p')
  const retry=msg.startsWith('Revê')
  for(const field of box.querySelectorAll('[aria-describedby=hint]'))field.removeAttribute('aria-describedby')
  box.dataset.verdict=retry?'retry':(/^Margem bruta de -|^Margem bruta de 0 MT/.test(msg)?'notice':'ok')
  $('result').hidden=!completed
+ if(digital)nextProject.hidden=!(completed&&course===ids.at(-1))
  if(completed){
   const next=ids.indexOf(course)+1
   $('score').textContent='Desafio superado · '+active[next-1].name
@@ -178,7 +214,7 @@ function show(data,automatic=false){
  $('back').disabled=i===0;$('next').textContent=i===3?'Rever aula ↺':'Seguinte →'
  const ctrl=$('control');ctrl.replaceChildren();feedback(step.answer)
  if(digital){
-  $('chart').classList.remove('money');$('equation').classList.remove('answer');$('result').hidden=true
+  $('chart').classList.remove('money');$('equation').classList.remove('answer');$('result').hidden=true;nextProject.hidden=!(state.done&&i===3&&course===ids.at(-1))
   $('activity').removeAttribute('data-verdict')
   $('study').textContent=['Ver exemplo →','Praticar →','Ir à prática ↓','Responder ↓'][i]
   $('heading').textContent=['Ideia principal','Exemplo fictício','Pratica sem enviar dados','Testa o que aprendeste'][i]
@@ -261,7 +297,7 @@ function route(){
  $('classroom').hidden=$('exit').hidden=n<0
  $('academy').hidden=$('local').hidden=n>=0
  if(n<0){
-  gesture.suspend();let done=0,first=null
+  teacherMode(false);let done=0,first=null
   ids.forEach((id,i)=>{
    let raw
    try{raw=localStorage.getItem('lampmind-academia-mercado-v1:progress:'+id)}catch{}
@@ -295,7 +331,7 @@ $('exercise').onclick=()=>{go(3);(digital?$('activity').querySelector('input,sel
 addEventListener('hashchange',route)
 route()
 // Explicit, nested scope. No root, account, checkout or API control.
-const offline=ready=>{const label=ready?'Aulas disponíveis offline':'Sem cópia offline garantida';$('local').textContent=label;$('offlineState').textContent=label}
+const offline=ready=>{const label=ready?'Leitura disponível offline · professor opcional':'Sem cópia offline garantida';$('local').textContent=label;$('offlineState').textContent=label}
 if('serviceWorker' in navigator&&location.pathname.startsWith('/academia/mercado-digital/')){
  const expected=new URL('/academia/mercado-digital/sw.js',location.origin).href
  navigator.serviceWorker.register('/academia/mercado-digital/sw.js',{scope:'/academia/mercado-digital/',updateViaCache:'none'}).then(reg=>{
