@@ -14,8 +14,8 @@
   const panels=["login","options","verify","success"];
   let client,factorId=null,busy=false,currentSection='dashboard',consultationTimer=null,consultationUntil=0;
   const display=id=>panels.forEach(p=>{$(p).hidden=p!==id});
-  const sections=new Set(["dashboard","catalog","orders","clients","affiliates","partners","services","content","ai","feedback","notifications","security"]);
-  const clearMetrics=()=>{window.lmOwnerServicePilot?.detach();clearDonna();document.querySelectorAll('[data-metric],[data-market-metric],[data-history-metric]').forEach(n=>n.textContent='');$('marketSnapshotMetrics').hidden=true;$('marketSnapshotStatus').textContent='';$('marketHistory').hidden=true;$('marketHistoryStatus').textContent=''};
+  const sections=new Set(["dashboard","control","catalog","orders","clients","affiliates","partners","services","content","ai","feedback","notifications","security"]);
+  let controlEpoch=0;const clearMetrics=()=>{controlEpoch++;$("ctrl").replaceChildren();window.lmOwnerServicePilot?.detach();clearDonna();document.querySelectorAll('[data-metric],[data-market-metric],[data-history-metric]').forEach(n=>n.textContent='');$('marketSnapshotMetrics').hidden=true;$('marketSnapshotStatus').textContent='';$('marketHistory').hidden=true;$('marketHistoryStatus').textContent=''};
   const clearTimer=()=>{if(consultationTimer!==null)clearTimeout(consultationTimer);consultationTimer=null};
   const clearSummary=()=>{window.lmOwnerServicePilot?.clear();clearTimer();consultationUntil=0;clearMetrics();$('workspace').hidden=true;$('protectedContent').hidden=true;$('authCard').hidden=false;$('workspaceNotice').textContent='';currentSection='dashboard'};
   const renderSection=(section,focus)=>{currentSection=sections.has(section)?section:'dashboard';document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.id!=='section-'+currentSection);document.querySelectorAll('[data-section]').forEach(b=>{if(b.dataset.section===currentSection)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(focus)$('section-'+currentSection).querySelector('h2')?.focus({preventScroll:true})};
@@ -33,7 +33,7 @@
     if(client){try{await client.auth.signOut({scope:"local"})}catch(_){} client=null}
   }
   function build(){
-    // The public/publishable key is not privileged. Only Auth and the fixed read-only RPC are called.
+    // The public/publishable key is not privileged. Only Auth and fixed guarded RPCs are called.
     return window.supabase.createClient("https://fggxyjgwuybzagzzniwx.supabase.co",
       "sb_publishable_vUgDaZomXIX6kZgV2K7N_A_snj2GvZt",
       {auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:"lampmind-founder-enrollment"},global:{headers:{"X-Client-Info":"lampmind-founder-enrollment"}}});
@@ -109,7 +109,7 @@
       if(snapshot.status==="ready"&&snapshot.reconciliation){$("marketHistoryStatus").textContent=snapshot.reconciliation.message;document.querySelectorAll("[data-history-metric]").forEach(n=>{n.textContent=snapshot.reconciliation.metrics[Number(n.dataset.historyMetric)]||""});$("marketHistory").hidden=false;}
 
       $("authCard").hidden=true;$("workspace").hidden=false;$("workspaceNotice").textContent="";
-      $("protectedContent").hidden=document.hidden;renderSection(section,focus);armTimer();if(section==="services"){const ownerClient=client;window.lmOwnerServicePilot?.mount($("ownerServicePilot"),ownerClient,()=>client===ownerClient&&!$("workspace").hidden&&!$("protectedContent").hidden&&currentSection==="services"&&!document.hidden&&Date.now()<consultationUntil,window.lmOwnerPilotHuman?.challenge);}
+      $("protectedContent").hidden=document.hidden;renderSection(section,focus);armTimer();if(section==="control"){const epoch=controlEpoch,ownerClient=client;window.LMControl?.($("ctrl"),ownerClient,()=>epoch===controlEpoch&&client===ownerClient&&!$("workspace").hidden&&!$("protectedContent").hidden&&!document.hidden&&currentSection==="control"&&Date.now()<consultationUntil);}if(section==="services"){const ownerClient=client;window.lmOwnerServicePilot?.mount($("ownerServicePilot"),ownerClient,()=>client===ownerClient&&!$("workspace").hidden&&!$("protectedContent").hidden&&currentSection==="services"&&!document.hidden&&Date.now()<consultationUntil,window.lmOwnerPilotHuman?.challenge);}
     }catch(_){clearSummary();tell("O servidor não autorizou esta consulta. Termina sessão e volta a autenticar-te para continuar.")}
     finally{lock(false)}
   }
