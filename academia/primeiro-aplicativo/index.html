@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-MZ">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Criar um pequeno aplicativo com IA · LampMind</title>
+<link rel="stylesheet" href="aula.css">
+<header><a href="/#academia">← Academia</a><strong>LampMind</strong><a href="/#loja">Loja</a></header>
+<main>
+<small>OFICINA DIGITAL &nbsp; / &nbsp; PRINCIPIANTE &nbsp; · &nbsp; 8 MIN</small>
+<h1>Criar um pequeno aplicativo com IA</h1>
+<p>Vais preparar um pedido claro para uma IA e testar uma lista de tarefas. Podes concluir a aula aqui, sem conta e sem enviar nada.</p>
+<div class="layout">
+<section aria-label="Guia">
+<nav aria-label="Etapas"><button>1 · Definir</button><button>2 · Pedir</button><button>3 · Testar</button></nav>
+<article>
+<h2 tabindex="-1">Para quem é a lista?</h2>
+<p>Imagina uma mercearia em Tete. Antes de abrir, a equipa precisa de saber o que falta fazer. Uma lista que distingue tarefas pendentes das concluídas resolve esse problema.</p>
+<label for="name">Nome do teu aplicativo</label>
+<input id="name" maxlength="42" value="Abrir a mercearia" required>
+<p>Experimenta mudar o nome. A prévia acompanha a tua escolha. Usa apenas exemplos fictícios.</p>
+<button class="next">Preparar o pedido →</button>
+</article>
+<article hidden>
+<h2 tabindex="-1">Explica o resultado que queres</h2>
+<p>«Cria um aplicativo» deixa decisões por explicar. Indica a finalidade, o que cada botão faz e como vais verificar o resultado.</p>
+<label for="prompt">Pedido para uma ferramenta de IA</label>
+<textarea id="prompt" rows="8" readonly></textarea>
+<button id="copy" class="quiet">Copiar pedido</button><span id="copied" role="status"></span>
+<p>Se já usas uma ferramenta de IA, podes pedir uma proposta com este texto. Revê o código antes de o executar. A prévia desta aula é um exemplo local já preparado.</p>
+<button class="next">Testar o exemplo →</button>
+</article>
+<article hidden>
+<h2 tabindex="-1">O aplicativo passa no teste?</h2>
+<p>Cria duas tarefas diferentes, por exemplo «Conferir o stock» e «Arrumar a montra». Marca só uma como concluída. Escolhe <b>Pendentes</b> e verifica se apenas a outra aparece.</p>
+<ol id="tests"><li>Duas tarefas diferentes</li><li>Uma concluída e uma por fazer</li><li>Filtro Pendentes com uma tarefa visível</li></ol>
+<button id="check">Verificar exercício</button>
+<p id="result" role="status"></p>
+<p>Se uma versão feita com IA mostrar também a tarefa concluída, pede uma correcção concreta. «No filtro Pendentes, mostra apenas tarefas por concluir. Ao voltar a Todas, mantém as duas.» Repete o teste.</p>
+<a href="/#academia">Voltar à Academia</a>
+</article>
+</section>
+<aside aria-label="Aplicativo de exemplo">
+<div class="top"><small>PRÉVIA INTERACTIVA</small><span id="count"></span></div>
+<h2 id="title"></h2>
+<form id="entry">
+<label for="task">Nova tarefa</label>
+<div class="line"><input id="task" placeholder="Ex. Conferir o stock" maxlength="70" required><button>Adicionar</button></div>
+</form>
+<p id="notice" role="status"></p>
+<div class="filters" role="group" aria-label="Mostrar tarefas"><button>Todas</button><button>Pendentes</button><button>Concluídas</button></div>
+<ul id="list"></ul>
+<p class="note">A lista fica apenas nesta página. Ao recarregar, começas de novo.</p>
+</aside>
+</div>
+</main>
+<script type="module" src="aula.mjs"></script></html>
