@@ -118,18 +118,22 @@ function render(d,resume=null){
    cancelled:'Pagamento cancelado. Não foi criada outra cobrança.',
    blocked:'A compra necessita de revisão antes da entrega.'
   }
-  say(text[d.state]||text.uncertain)
+  const stopped=['cancelled','failed','rejected'].includes(d.state)
+  const note=stopped?' Verifica o estado da mesma compra. Se continuar assim, pede apoio antes de tentar pagar novamente.':
+   d.state==='pending'&&!resume?' Ainda não há uma ligação confirmada para retomar esta compra.':''
+  say((text[d.state]||text.uncertain)+note)
   const check=btn('Verificar estado',async()=>{checks=0;await verify()})
   check.id='verify-order'
   controls.append(check)
   if(focused)check.focus({preventScroll:true})
   if(resume){
-   controls.append(btn('Retomar na ePay',()=>verify(resume),true),
-    node('p','Retoma apenas se confirmaste que não houve débito. Depois volta a esta página para verificar o estado.'))
+   controls.append(btn('Retomar na ePay',()=>verify(resume)),
+    node('p','Se cancelaste no telefone, confirma primeiro que não houve débito. Retomar abre a mesma referência. Depois volta aqui e verifica o estado.'))
   }
   if(['pending','review','uncertain','paid','unavailable'].includes(d.state))startWatch();else stopWatch()
-  if(confirmed)recovery()
-  if(!resume&&['pending','uncertain','unavailable','review','blocked','paid'].includes(d.state))support()
+  if(confirmed&&!stopped)recovery()
+  if(!resume&&(stopped||['pending','uncertain','unavailable','review','blocked','paid'].includes(d.state)))support()
+  if(confirmed&&stopped)recovery()
   const back=node('a','Voltar à Loja');back.href='/#loja';back.className='market-resume';controls.append(back)
   return
  }
