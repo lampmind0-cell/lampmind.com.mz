@@ -15,7 +15,7 @@ function valid(field,d){const value=cleaned(d[field.key]);if(!value)return !fiel
 export function createManualBrief(){
  let d={},step=0,editing=false;
  return {
-  step:()=>step,total:STEPS.length+1,values:()=>({...d}),definition:()=>STEPS[step]||null,fields:()=>STEPS[step]?fields(STEPS[step],d):[],
+  step:()=>step,total:()=>STEPS.length+1,values:()=>({...d}),definition:()=>STEPS[step]||null,fields:()=>STEPS[step]?fields(STEPS[step],d):[],
   set(key,value){const field=STEPS.flatMap(x=>x.fields).find(x=>x.key===key);if(!field||typeof value!=='string')return false;d[key]=value;if(key==='type'&&value!=='Outro')delete d.other;return true},
   next(){if(step>=STEPS.length)return false;const invalid=fields(STEPS[step],d).find(f=>!valid(f,d));if(invalid)return invalid.key;if(editing){editing=false;step=STEPS.length}else step++;return true},
   back(){if(!step)return false;if(editing){editing=false;step=STEPS.length}else step--;return true},
@@ -27,7 +27,7 @@ export function createManualBrief(){
 }
 export function summaryText(state){
  if(!state.ready())throw Error('Revê os dados obrigatórios.');
- const lines=['LampMind · Pedido de orçamento de website à medida','Projecto por encomenda. Não constitui uma encomenda confirmada; preço e prazo individuais. Nenhum pagamento efectuado.',''];
+ const lines=['LampMind · Pedido de orçamento de website à medida','Projecto por encomenda. Não constitui uma encomenda confirmada; preço e prazo individuais. Nenhum pagamento efectuado. O trabalho começa após aceitação da proposta e confirmação do pagamento integral ou de uma entrada de 50%, conforme acordado.',''];
  for(const s of state.review()){lines.push(s.title);for(const f of s.fields)lines.push(f.label+': '+f.value);lines.push('')}
  return lines.join('\n')
 }
