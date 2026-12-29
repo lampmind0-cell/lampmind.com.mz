@@ -1,3 +1,4 @@
+import {installV7Demos} from './website-v7-demos.mjs';
 import {V7_STAGES,ASSISTANTS,createV7State} from './website-v7-flow.mjs';
 // Thin V7 shell for the original interactive premium Pizzaria. No checkout, persistence or provider calls.
 export function installPremiumV7(guide,{initialStage=2}={}){
@@ -32,7 +33,7 @@ export function installPremiumV7(guide,{initialStage=2}={}){
   guide.closeEditor();guide.setMode(({1:'model',2:'identity',3:'images',4:'review',5:'studio'})[step]||'later');
   $('lm-premium-back').hidden=step===1;$('lm-premium-next').textContent=nextNames[step]||'Avançar →';
   hide('lm-review-quote',step<6);hide('lm-v7-assistant',step!==6);hide('lm-customer-admin-demo',step!==7);hide('lm-review-domain',step!==8);hide('quote-panel',step!==9);hide('lm-v7-payment',step!==10);
-  refresh();if(step===6)assistantView();if(step===7)adminTab(state.sample()?'orders':'content');
+  refresh();if(step===6)assistantView();if(step===7)adminTab(state.sample()?'orders':'content');demos.render(step);
   if(scroll){$('lm-v7-steps').scrollIntoView({block:'start'});const b=buttons[step-1],strip=b?.parentElement;if(strip&&b){const left=b.offsetLeft-strip.offsetLeft;if(left<strip.scrollLeft||left+b.offsetWidth>strip.scrollLeft+strip.clientWidth)strip.scrollLeft=Math.max(0,left-10)}}
  }
  function move(action,{skipFlush=false,skipInvalid=false}={}){const step=state.stage();if(step<=5&&!skipFlush&&!guide.flush(skipInvalid))return false;if(!action())return false;render(true);return true}
@@ -52,13 +53,14 @@ export function installPremiumV7(guide,{initialStage=2}={}){
  $('lm-owner-edit-preview').addEventListener('click',()=>openEditor('identity'));$('lm-owner-edit-sections').addEventListener('click',()=>openEditor('menu'));
  for(const id of tabs)$('lm-owner-tab-'+id).addEventListener('click',()=>adminTab(id));
  $('lm-owner-role-example').addEventListener('change',showRole);showRole();
- for(const r of radios)r.addEventListener('change',()=>{if(r.checked&&state.choose(r.value))assistantView(true)});
+ for(const r of radios)r.addEventListener('change',()=>{if(r.checked&&state.choose(r.value)){assistantView(true);demos.render(6)}});
  for(const r of document.querySelectorAll('input[name=guide-domain]'))r.addEventListener('change',refresh);
  $('lm-v7-demo-services').addEventListener('click',()=>{if(state.kind()==='none')return;chat('Que opções têm na ementa?',true);chat('Nesta ementa de exemplo encontra-se, entre outras opções, '+firstItem()+'. Podes consultar os tamanhos e preços na prévia.')});
  $('lm-v7-demo-hours').addEventListener('click',()=>{if(state.kind()==='none')return;chat('Qual é o horário?',true);chat('O horário deverá ser confirmado pelo responsável da pizzaria. O assistente poderá responder quando essa informação for configurada.')});
  $('lm-v7-demo-order').addEventListener('click',()=>{if(!state.simulateOrder(firstItem()+' · 30 cm'))return;chat('Quero encomendar: '+state.sample().item+'. Local: Tete (exemplo).',true);chat('Pedido fictício registado nesta demonstração. Vê-o na área de gestão na etapa seguinte. Nenhum pedido foi enviado ou pago.');assistantView()});
+ const demos=installV7Demos({readProject:()=>guide.project(),previewId:'preview',state,go});
  render();assistantView(true);
- return {go,next,back,nextFromGuide,editIdentity,openEditor,stage:()=>state.stage(),assistantLabel:()=>ASSISTANTS[state.kind()],reset(start=2){state.reset(start);assistantView(true);render(true)}}
+ return {go,next,back,nextFromGuide,editIdentity,openEditor,stage:()=>state.stage(),assistantLabel:()=>ASSISTANTS[state.kind()],reset(start=2){state.reset(start);demos.reset();assistantView(true);render(true)}}
 }
 if(typeof window!=='undefined'&&window.lmPremiumGuide)window.lmPremiumV7=installPremiumV7(window.lmPremiumGuide);
 

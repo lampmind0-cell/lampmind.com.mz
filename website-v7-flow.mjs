@@ -1,3 +1,4 @@
+import {installV7Demos} from './website-v7-demos.mjs';
 // Visible, local V7 stages; this module has no provider integration, order or payment side effects.
 export const V7_STAGES=Object.freeze(['Modelos','Identidade','Imagens','Revisão','Estúdio','Assistente','Admin','Domínio','Orçamento','ePay']);
 export const ASSISTANTS=Object.freeze({none:'Sem assistente',essential:'Essencial',intelligent:'Inteligente',sales:'Vendas · por encomenda'});
@@ -54,7 +55,7 @@ export function installV7Flow({readProject,readIdentity,setConversationView,clea
    $('lm-v7-stage-next').textContent=nextLabels[step];
    if(step===2)setConversationView('identity');if(step===5){setConversationView('studio');if(previous!==5)onStudio?.()}
   }
-  refresh();if(step===6)assistantView();if(step===7)onAdmin?.(!!state.sample());
+  refresh();if(step===6)assistantView();if(step===7)onAdmin?.(!!state.sample());demos.render(step);
   if(scroll){$('lm-v7-steps').scrollIntoView({block:'start'});const b=stepButtons[step-1],strip=b?.parentElement;if(strip&&b){const left=b.offsetLeft-strip.offsetLeft;if(left<strip.scrollLeft||left+b.offsetWidth>strip.scrollLeft+strip.clientWidth)strip.scrollLeft=Math.max(0,left-10)}}
  }
  function change(action){const prev=state.stage();if(!action())return false;clearTemporaryPreview?.();render(true,prev);return true}
@@ -64,11 +65,12 @@ export function installV7Flow({readProject,readIdentity,setConversationView,clea
  $('lm-v7-review-identity').addEventListener('click',()=>go(2));$('lm-v7-review-images').addEventListener('click',()=>go(3));
  for(const id of ['lm-v7-assistant-back','lm-v7-admin-back','lm-owner-domain-back','lm-v7-quote-back','lm-v7-payment-back'])$(id).addEventListener('click',back);
  for(const id of ['lm-v7-assistant-next','lm-owner-domain-next','lm-v7-domain-next','lm-v7-quote-next'])$(id).addEventListener('click',next);
- for(const r of radios)r.addEventListener('change',()=>{if(r.checked&&state.choose(r.value))assistantView(true)});
+ for(const r of radios)r.addEventListener('change',()=>{if(r.checked&&state.choose(r.value)){assistantView(true);demos.render(6)}});
  for(const r of document.querySelectorAll('input[name=lm-domain]'))r.addEventListener('change',refresh);
  $('lm-v7-demo-services').addEventListener('click',()=>{if(state.kind()==='none')return;chat('Que serviços têm?',true);const item=firstItem();chat(item?'Na prévia encontra-se, por exemplo, '+item+'. Confirma com o negócio os serviços e os detalhes disponíveis.':'Podes apresentar aqui os produtos ou serviços do teu negócio.')});
  $('lm-v7-demo-hours').addEventListener('click',()=>{if(state.kind()==='none')return;chat('Qual é o horário?',true);chat('O horário deverá ser indicado pelo responsável do negócio. Quando estiver configurado, o assistente poderá responder com essa informação.')});
  $('lm-v7-demo-order').addEventListener('click',()=>{if(!state.simulateOrder(firstItem()))return;const sample=state.sample();chat('Quero encomendar: '+sample.item+'. Local: Tete (exemplo).',true);chat('Pedido fictício registado nesta demonstração. Vê-o na área de gestão na etapa seguinte. Nenhum pedido foi enviado ou pago.');assistantView()});
+ const demos=installV7Demos({readProject,previewId:'website-preview',state,go});
  render(false);assistantView(true);
- return {go,next,back,stage:()=>state.stage(),refresh,assistantQuoteLabel:()=>ASSISTANTS[state.kind()],reset(start=2){state.reset(start);assistantView(true);render(true)}}
+ return {go,next,back,stage:()=>state.stage(),refresh,assistantQuoteLabel:()=>ASSISTANTS[state.kind()],reset(start=2){state.reset(start);demos.reset();assistantView(true);render(true)}}
 }
