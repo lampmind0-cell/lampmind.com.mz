@@ -25,8 +25,11 @@ export function categories(root,rail,items){
 }
 export function accompany(item,trigger){
  const id=item?.id||'website-medida'
+ const service=({technical:'engenharia',design:'design',document:'documento'})[item?.kind]||'website'
+ const other=service!=='website'
+ const price=other?'Sob orçamento':estimate(id)
  const d=document.createElement('dialog');d.className='lm-model-dialog lm-assisted'
- d.setAttribute('aria-label','Pedido de orçamento de website')
+ d.setAttribute('aria-label','Pedido de orçamento de '+service)
  d.innerHTML=`<header class="lm-model-dialog-header"><strong>LampMind · Websites</strong><button type="button" class="lm-model-close">Voltar</button></header>
  <div class="lm-model-dialog-body"><section><h2></h2><p></p></section>
  <form><strong></strong><p>Preço e prazo após análise.</p>
@@ -40,7 +43,12 @@ export function accompany(item,trigger){
  const $=s=>d.querySelector(s),form=$('form'),status=$('[role=status]'),submit=$('form button'),text=$('textarea'),channel=$('select'),phone=$('[type=tel]')
  $('h2').textContent=item?item.brand||item.name:'Website sem modelo'
  $('section p').textContent=features[id]||'Descreve a tua ideia. A equipa ajuda-te a definir o estilo e as páginas.'
- $('form strong').textContent=estimate(id)
+ $('form strong').textContent=price
+ if(other){
+  $('header strong').textContent='LampMind · '+(service==='documento'?'Documentos':service==='design'?'Design e imagens':'Engenharia e inovação')
+  $('section p').textContent=item.description
+  text.placeholder=service==='documento'?'Ex.: preciso de uma apresentação para uma formação.':service==='design'?'Ex.: preciso de um cartaz para a minha loja.':'Indica o desafio e o resultado que procuras.'
+ }
  if(id==='premium')$('form strong').append(' · Referência de websites simples desde 4 500 MT.')
  const mail=document.createElement('a')
  mail.textContent='Abrir e-mail para enviar'
@@ -78,11 +86,11 @@ export function accompany(item,trigger){
   if((phone.required||phone.value)&&!/^\+?[\d ()-]+$/.test(phone.value.trim())||phone.value&&phone.value.replace(/\D/g,'').length<7)phone.setCustomValidity('Revê o telefone.')
   if(!form.reportValidity())return
   if(!fields.name.trim()){status.textContent='Indica o teu nome.';return}
-  summary.textContent=['Website · '+$('h2').textContent,text.value.trim(),'Nome: '+fields.name.trim(),fields.company.trim()&&'Empresa: '+fields.company.trim(),'E-mail: '+fields.email,fields.phone&&'Telefone: '+fields.phone,'Contacto preferido: '+channel.value,'Autorizo o contacto para análise deste pedido.'].filter(Boolean).join('\n')
-  mail.href='mailto:lampmind0@gmail.com?subject='+encodeURIComponent('Orçamento de website · '+$('h2').textContent)+'&body='+encodeURIComponent(summary.textContent)
+  summary.textContent=[service[0].toUpperCase()+service.slice(1)+' · '+$('h2').textContent,text.value.trim(),'Nome: '+fields.name.trim(),fields.company.trim()&&'Empresa: '+fields.company.trim(),'E-mail: '+fields.email,fields.phone&&'Telefone: '+fields.phone,'Contacto preferido: '+channel.value,'Autorizo o contacto para análise deste pedido.'].filter(Boolean).join('\n')
+  mail.href='mailto:lampmind0@gmail.com?subject='+encodeURIComponent('Orçamento de '+service+' · '+$('h2').textContent)+'&body='+encodeURIComponent(summary.textContent)
   inputs.forEach(el=>el.hidden=true)
   edit.hidden=false;submit.hidden=true;mail.hidden=false
-  status.textContent='Confere os dados e carrega em Enviar no teu e-mail. Se não abrir, copia o resumo para lampmind0@gmail.com. Esta página não envia nem regista o pedido.'
+  status.textContent='Podes anexar imagens de referência ou outros ficheiros relevantes ao e-mail antes de o enviares. Confere os dados e carrega em Enviar no teu e-mail. Se não abrir, copia o resumo para lampmind0@gmail.com. Esta página não envia nem regista o pedido.'
   summary.focus()
  }
  const nav=document.createElement('div');nav.className='lm-view-switch';nav.role='group';nav.setAttribute('aria-label','Vista')
@@ -96,9 +104,22 @@ export function accompany(item,trigger){
   const b=document.createElement('button');b.type='button';b.className='lm-model-tab';b.textContent=label;b.onclick=()=>select(i);nav.append(b)
  }
  body.before(nav);select(0)
- const hint=document.createElement('strong');hint.className='lm-phone-price';hint.textContent=estimate(id);panels[0].append(hint)
+ const hint=document.createElement('strong');hint.className='lm-phone-price';hint.textContent=price;panels[0].append(hint)
  document.body.append(d);d.showModal()
- if(item){
+ if(other){
+  if(item.image){
+   const art=document.createElement('img')
+   art.src=item.image;art.alt=item.name;art.style.cssText='width:100%;height:auto;max-height:40vh;object-fit:contain'
+   panels[0].append(art)
+  }
+  if(item.href){
+   const editor=document.createElement('a')
+   editor.className='lm-model-secondary';editor.textContent='Editar gratuitamente';editor.href=item.href
+   editor.onclick=()=>!dirty||confirm('Abrir o editor sem guardar o pedido?')
+   panels[0].append(editor)
+  }
+  if(item.custom){$('section p').textContent='Explica que documento pretendes e para que será usado.';select(1)}
+ }else if(item){
   const frame=document.createElement('iframe');frame.title='Prévia navegável · '+item.name
   frame.setAttribute('sandbox',id==='premium'?'allow-scripts':'')
   $('section').append(frame)

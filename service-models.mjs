@@ -186,7 +186,7 @@ export function websiteRequest(id,brief,trigger){
  d.showModal();orderPanel(d,localItem(source,t),t,brief)
 }
 async function detail(item,trigger){
- if(current().lang==='pt'&&['website','premium'].includes(item.kind))return accompany(item,trigger)
+ if(current().lang==='pt'&&['website','premium','design','technical'].includes(item.kind))return accompany(item,trigger)
  if(dialog?.open)return;const t=current();item=localItem(item,t);const d=n('dialog','lm-model-dialog');d.lang=t.lang;dialog=d;d.setAttribute('aria-label',item.name);
  const header=n('header','lm-model-dialog-header');header.append(n('div','lm-model-kicker','LampMind Marketplace'),button(t.back,close,'lm-model-close'));d.append(header);
  const body=n('div','lm-model-dialog-body'),preview=n('div','lm-model-detail-preview'),info=n('div','lm-model-detail-info'),image=n('img');image.src=item.image;image.alt=item.name;preview.append(image);if(item.kind==='premium'){preview.classList.add('lm-pizza-preview');const alternate=n('img','lm-pizza-alternate');alternate.src=item.alternateImage;alternate.alt='';alternate.setAttribute('aria-hidden','true');preview.append(alternate)}
@@ -218,6 +218,7 @@ async function detail(item,trigger){
 }
 function customItem(group,t){return {id:group.id+'-medida',name:t[group.id]+' · '+t.custom,description:t.customDesc,kind:group.id,custom:true}}
 function customRequest(group,trigger){
+ if(current().lang==='pt'&&group.id==='document')return accompany({...customItem(group,current()),name:'À medida'},trigger)
  if(dialog?.open)return;
  const t=current(),item=customItem(group,t),d=n('dialog','lm-model-dialog'),header=n('header','lm-model-dialog-header');
  dialog=d;d.lang=t.lang;d.setAttribute('aria-label',item.name);
@@ -237,7 +238,7 @@ function customCard(group){
  b.append(art,info);return b
 }
 function card(source){const t=current(),item=localItem(source,t);const b=button('',()=>detail(source,b),'lm-model-card');b.dataset.model=item.id;const art=n('div','lm-model-art'),image=n('img');image.src=item.image;image.alt='';image.loading='lazy';art.append(image);if(item.kind==='premium'){art.classList.add('lm-pizza-preview');const alternate=n('img','lm-pizza-alternate');alternate.src=item.alternateImage;alternate.alt='';alternate.setAttribute('aria-hidden','true');alternate.loading='lazy';art.append(alternate)}if(item.kind==='document')art.append(n('span','lm-model-badge',item.name));if(item.kind==='chatbot')art.append(n('span','lm-model-badge','FAQ'));const info=n('div','lm-model-card-info');info.append(n('strong','',item.name),n('small','',item.brand||item.description),n('span','lm-model-more',(item.kind==='technical'?t.service:t.model)+' →'));b.append(art,info);return b}
-function render(root){const t=current();root.lang=t.lang;root.replaceChildren();const top=n('div','lm-model-heading');const heading=n('div');heading.append(n('h3','',t.title),n('p','',t.intro));top.append(heading);root.append(top);const tabs=n('div','lm-model-tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label',t.services);const rail=n('div','lm-model-rail');rail.tabIndex=0;rail.setAttribute('aria-label',t.title);let expanded=false;const draw=()=>{const group=groups.find(x=>x.id===tab);rail.replaceChildren(customCard(group),...group.items.map(card));categories(root,rail,expanded?group.items:null);for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.group===tab))};for(const g of groups){const b=button(t[g.id],()=>{
+function render(root){const t=current();root.lang=t.lang;root.replaceChildren();const top=n('div','lm-model-heading');const heading=n('div');heading.append(n('h3','',t.title),n('p','',t.intro));top.append(heading);root.append(top);const tabs=n('div','lm-model-tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label',t.services);const rail=n('div','lm-model-rail');rail.tabIndex=0;rail.setAttribute('aria-label',t.title);let expanded=false;const draw=()=>{const group=groups.find(x=>x.id===tab);rail.replaceChildren(...(group.id==="document"?[customCard(group)]:[]),...group.items.map(card));categories(root,rail,expanded?group.items:null);for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.group===tab))};for(const g of groups){const b=button(t[g.id],()=>{
   expanded=g.id==='website'&&t.lang==='pt'&&!expanded
   tab=g.id
   draw()
