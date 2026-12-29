@@ -11,17 +11,19 @@ const initial={name:'',headline:'',description:'',contact:''};
 export const defaultLimits=Object.freeze({initial:4,revisions:2,messages:8});
 export function createConversation(adapter,{limits=defaultLimits}={}){
  if(!Number.isInteger(limits.initial)||limits.initial<1||limits.initial>4||!Number.isInteger(limits.revisions)||limits.revisions<0||limits.revisions>4||!Number.isInteger(limits.messages)||limits.messages<limits.initial||limits.messages>16)throw Error('Limite inválido.');
- const cap={...limits};let state={...initial,version:0},pending=null,initialUsed=0,revisionsUsed=0,messagesUsed=0,events=[],recovered=false;
+ const cap={...limits};let state={...initial,version:0},pending=null,initialUsed=0,revisionsUsed=0,messagesUsed=0,events=[],recovered=false,cursor=null;const skipped=new Set(),order=['name','description','headline','contact'];
  const remaining=()=>({initial:cap.initial-initialUsed,revisions:cap.revisions-revisionsUsed,messages:cap.messages-messagesUsed});
  const event=(label,field)=>{events.push({label,field,version:state.version});return events.at(-1)};
  const availableRevision=()=>revisionsUsed<cap.revisions;
  const limited=()=>({kind:'message',text:'Chegaste ao limite da prévia gratuita. Podes rever o resultado e pedir um orçamento. Nesta demonstração não há cobrança.'});
- const snapshot=()=>({...state}),nextField=()=>!state.name?'name':!state.description?'description':!state.headline?'headline':!state.contact?'contact':null;
+ const snapshot=()=>({...state}),nextField=()=>cursor!==null?order[cursor]:order.find(k=>!state[k]&&!skipped.has(k))||null;
  const prompt=()=>({name:'Como se chama o teu negócio?',description:'O que faz o teu negócio? Por exemplo, pizzas artesanais com entrega em Tete.',headline:'Que frase gostarias de destacar? Por exemplo, O sabor começa no forno.',contact:'Qual é o contacto público que queres mostrar?'}[nextField()]||'A prévia está pronta. Podes corrigir qualquer texto ou adicionar uma fotografia.');
  const propose=(action)=>{if(!availableRevision())return limited();pending={action:validateAction(action),version:state.version};return {kind:'confirm',text:'Queres alterar o '+fieldNames[pending.action.field]+' para «'+pending.action.value+'»?',action:{...pending.action}}};
  function applyAction(action,expectedVersion){const a=validateAction(action);if(expectedVersion!==state.version)throw Error('A prévia mudou. Confirma novamente.');if(adapter)adapter(a,expectedVersion);state={...state,[a.field]:a.value,version:state.version+1};event(({name:'Identidade actualizada',description:'Descrição apresentada',headline:'Título apresentado',contact:'Contacto apresentado'})[a.field],a.field);return snapshot()}
- return {snapshot,prompt,remaining,hydrate(values={}){
-  recovered=true;pending=null;for(const k of fields)if(typeof values[k]==='string'&&values[k].trim())state[k]=values[k];else state[k]='';
+ function guidedField(){return recovered?null:nextField()}
+ function finishField(k){skipped.delete(k);if(cursor!==null){cursor=cursor+1<order.length?cursor+1:null}}
+ return {snapshot,prompt,remaining,guidedField,skipStage(){const k=guidedField();if(!k||k==='name')throw Error('Indica primeiro o nome do negócio.');const stage=k==='contact'?['contact']:['description','headline'];for(const f of stage)if(!state[f])skipped.add(f);cursor=null;return {kind:'message',text:prompt()}},back(){if(recovered)return false;const k=guidedField(),i=k?order.indexOf(k):order.length;if(i<=0)return false;cursor=i-1;return true},submitGuided(value){const k=guidedField();if(!k)throw Error('Revê esta resposta.');const v=validateAction({type:'setField',field:k,value}).value,prior=state[k];if(prior!==v){if(prior&&!availableRevision())return limited();if(!prior&&initialUsed>=cap.initial)return limited();applyAction({type:'setField',field:k,value:v},state.version);if(prior)revisionsUsed++;else initialUsed++;}finishField(k);return {kind:'message',text:prompt()}},hydrate(values={}){
+  recovered=true;pending=null;cursor=null;skipped.clear();for(const k of fields)if(typeof values[k]==='string'&&values[k].trim())state[k]=values[k];else state[k]='';
   initialUsed=cap.initial;state.version++;return snapshot()
  },sync(values={}){pending=null;for(const k of fields)if(state[k]&&typeof values[k]==='string')state[k]=values[k];state.version++;return snapshot()},externalEdit(values={},label='Prévia editada'){
  if(!availableRevision())throw Error('Limite gratuito de alterações atingido.');revisionsUsed++;pending=null;for(const k of fields)if(state[k]&&typeof values[k]==='string')state[k]=values[k];state.version++;event(label,'external');return snapshot()

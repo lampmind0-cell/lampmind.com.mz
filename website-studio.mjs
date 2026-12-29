@@ -27,12 +27,15 @@ function togglePreviewEdit(){
  editMode=!editMode;$('preview-edit-mode').setAttribute('aria-pressed',String(editMode));
  $('preview-edit-mode').textContent=editMode?'Ver sem destaques':'Editar na prévia';
  $('website-preview').hidden=editMode;$('preview-edit-surface').hidden=!editMode;
- $('preview-edit-undo').hidden=!editMode;
+ $('preview-edit-undo').hidden=false;
  if(editMode){editSurface.render(project);$('preview-edit-status').textContent='Selecciona a marca, título, descrição, botão ou cartão destacado para editar.'}
  else $('preview-edit-status').textContent='';
 }
 $('preview-edit-mode').addEventListener('click',togglePreviewEdit);
 $('preview-edit-undo').addEventListener('click',()=>$('undo').click());
+$('lm-preview-redo').addEventListener('click',()=>$('redo').click());
+$('lm-preview-theme').replaceChildren(...Object.keys(themes).map(id=>new Option(id[0].toUpperCase()+id.slice(1),id)));
+$('lm-preview-theme').addEventListener('change',guard(e=>{try{commit(editProject(project,'brand','theme',e.target.value));syncForm()}catch(err){render();throw err}}));
 $('preview-edit-cancel').addEventListener('click',()=>previewDialog.close());
 previewDialog.addEventListener('close',()=>{restorePreviewFocus?.();previewSelection=null;restorePreviewFocus=null});
 $('preview-edit-form').addEventListener('submit',e=>{
@@ -67,7 +70,7 @@ function render(){if(!project)return;renderDesign();const c=$('visual-canvas'),{
  const s=project.sections.find(x=>x.id===selected);if(!s)selected='brand';$('selection-title').textContent=s?'Editar secção: '+(s.title||s.id):'Editar identidade do website';$('brand-field').hidden=$('theme-field').hidden=$('layout-field').hidden=!!s;$('section-fields').hidden=!s;
  $('edit-brand').value=project.brand;$('edit-theme').value=project.theme;$('edit-layout').value=project.layout;if(s){$('edit-visible').value=String(s.visible);$('edit-surface').value=s.surface;const styles=s.kind==='cards'?[['default','Automático'],['steps','Etapas numeradas'],['list','Lista editorial'],['gallery','Galeria de imagens']]:s.kind==='text'?[['default','Automático'],['band','Faixa de destaque']]:[['default','Automático']];$('edit-variant').replaceChildren(...styles.map(([v,t])=>new Option(t,v)));$('edit-variant').value=s.variant;for(const k of ['title','navLabel','body','alt','cta'])$('edit-'+k).value=s[k];const target=$('edit-target');target.replaceChildren();for(const [v,t] of [['','Sem botão'],...project.sections.map(x=>[x.id,x.title||x.id])]){const o=document.createElement('option');o.value=v;o.textContent=t;target.append(o)}target.value=s.target;const i=project.sections.indexOf(s);$('move-up').disabled=i===0;$('move-down').disabled=i===project.sections.length-1;$('remove-section').disabled=project.sections.length===1}
  $('edit-cards-block').hidden=s?.kind!=='cards';if(s?.kind==='cards'){selectedCard=Math.max(0,Math.min(selectedCard,s.cards.length-1));const select=$('edit-card-index');select.replaceChildren();s.cards.forEach((item,i)=>{const option=document.createElement('option');option.value=i;option.textContent=(i+1)+' · '+item.title;select.append(option)});select.value=String(selectedCard);const item=s.cards[selectedCard];$('edit-card-content').hidden=!item;$('edit-card-add').disabled=s.cards.length>=12;if(item){for(const field of ['title','body','alt'])$('edit-card-'+field).value=item[field];$('edit-card-remove-image').disabled=!item.image}}const issues=reviewIssues(project);$('visual-review').hidden=!issues.length;$('visual-review').textContent=issues.join(' ');
- $('clear-image').disabled=!(s?s.image:project.logo);$('visual-layout').hidden=false;$('studio-properties-link').hidden=false;$('studio-preview-link').hidden=false;$('website-preview').srcdoc=visualHTML(project);$('preview-edit-mode').disabled=false;$('preview-edit-undo').disabled=!past.length;if(editMode)editSurface.render(project);$('website-export').disabled=false;$('undo').disabled=!past.length;$('redo').disabled=!future.length;$('add-section').disabled=$('add-cards').disabled=project.sections.length>=12;selectionMetadata(project,selected);
+ $('clear-image').disabled=!(s?s.image:project.logo);$('visual-layout').hidden=false;$('studio-properties-link').hidden=false;$('studio-preview-link').hidden=false;$('website-preview').srcdoc=visualHTML(project);$('preview-edit-mode').disabled=false;$('preview-edit-undo').disabled=!past.length;$('lm-preview-redo').disabled=!future.length;$('lm-preview-theme').value=project.theme;if(editMode)editSurface.render(project);$('website-export').disabled=false;$('undo').disabled=!past.length;$('redo').disabled=!future.length;$('add-section').disabled=$('add-cards').disabled=project.sections.length>=12;selectionMetadata(project,selected);
 }
 function commit(q){q=validateProject(q);if(project&&encodeVisual(q)===encodeVisual(project))return false;if(conversationUI&&!chatInternal&&conversationUI.remaining().revisions<=0){$('lm-preview-cap').textContent='Limite gratuito atingido. Podes preparar o pedido de orçamento ou desfazer uma alteração.';throw Error('Limite gratuito de alterações atingido. Podes preparar o pedido de orçamento.');}if(project){past.push(project);if(past.length>20)past.shift()}project=q;future=[];render();persist();if(conversationUI&&!chatInternal)conversationUI.externalEdit();report('Prévia actualizada. Podes continuar a editar ou preparar o pedido de orçamento. Nenhum site foi publicado.');return true}
 let galleryBusy=false,allowReplaceOnce=false;
@@ -126,14 +129,18 @@ function chosenContact(q){return q.sections.find(x=>x.id==='contacto'||x.kind===
 function heroSection(q){const h=q.sections.find(x=>x.kind==='hero');if(!h)throw Error('Este modelo não tem uma secção principal.');return h}
 function readConversationProject(){const q=project,h=heroSection(q);return{name:q.brand,headline:h.title,description:h.body,contact:chosenContact(q)?.body||''}}
 function internalChange(q){chatInternal=true;try{commit(q);syncForm()}finally{chatInternal=false}}
-function conversationAdapter(a){let q=project;const h=heroSection(q);
+function conversationProject(p,a){let q=p;const h=heroSection(q);
  if(a.field==='name')q=editProject(q,'brand','brand',a.value);
  else if(a.field==='headline')q=editProject(q,h.id,'title',a.value);
  else if(a.field==='description')q=editProject(q,h.id,'body',a.value);
  else if(a.field==='contact'){let section=chosenContact(q);if(!section){q=addSection(q,'text');section=q.sections.at(-1);q=editProject(q,section.id,'title','Contactos');q=editProject(q,section.id,'navLabel','Contactos')}q=editProject(q,section.id,'body',a.value)}
- else throw Error('Campo não permitido.');internalChange(q);
+ else throw Error('Campo não permitido.');return q;
 }
-conversationUI=installWebsiteConversation({adapter:conversationAdapter,readProject:readConversationProject,recovered:!!raw,applyImage:src=>{const h=heroSection(project);let q=editProject(project,h.id,'image',imageData(src));q=editProject(q,h.id,'alt','Fotografia do negócio');internalChange(q)}});
+function conversationAdapter(a){internalChange(conversationProject(project,a))}
+function imageSlots(q){return [...q.sections.filter(s=>s.visible).flatMap(s=>[{id:'section:'+s.id,label:s.title,image:s.image},...s.cards.map((c,i)=>({id:'card:'+s.id+':'+i,label:s.title+' · '+c.title,image:c.image}))]),{id:'logo',label:'Logótipo',image:q.logo}]}
+function applySlotImage(src,target){const found=imageSlots(project).find(x=>x.id===target);if(!found)throw Error('Selecciona uma posição válida.');const v=imageData(src);let q=project;if(target==='logo')q=editProject(q,'brand','logo',v);else{const [kind,id,index]=target.split(':');if(kind==='section'){q=editProject(q,id,'image',v);q=editProject(q,id,'alt','Fotografia do negócio')}else{q=editCard(q,id,Number(index),'image',v);q=editCard(q,id,Number(index),'alt','Fotografia do negócio')}}internalChange(q)}
+function temporaryPreview(field,value){if(!project)return;let q=project;try{if(field&&value.trim())q=conversationProject(project,{field,value})}catch{}$('website-preview').srcdoc=visualHTML(q);if(editMode)editSurface.render(q)}
+conversationUI=installWebsiteConversation({adapter:conversationAdapter,readProject:readConversationProject,recovered:!!raw,previewDraft:temporaryPreview,readImageSlots:()=>imageSlots(project),applyImage:applySlotImage});
 if(customMode){$('lm-conversation-title').textContent='Conta-nos a tua ideia de website à medida';$('lm-conversation-event').textContent=raw?'Prévia anterior recuperada. Escolhe novo modelo na secção avançada se pretenderes substituir.':'Modelo neutro de referência. A criação à medida exige proposta.';}
 const modelParams=new URLSearchParams(location.search).getAll('modelo');
 const modelChoice=modelParams.length===1?gallery.find(g=>g.id===modelParams[0]):null;
