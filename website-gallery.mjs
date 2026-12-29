@@ -8,6 +8,8 @@ export const gallery=Object.freeze([
  {id:'portfolio',sector:'Portefólio',brand:'Estúdio Linha',theme:'editorial',type:'portfolio',title:'Espaços que contam histórias.',intro:'Um portefólio de design e ideias com carácter.',offer:'Interiores\nConceitos\nProjectos de espaço',cta:'Explorar projectos',contact:'Explora as possibilidades de design para diferentes espaços.',alt:'Interior minimalista com mesa e decoração'},
  {...demoDefs.empresa,offer:'',contact:''},
  {...demoDefs.formacao,offer:'',contact:''},
+ {...demoDefs.clinica,offer:'',contact:''},
+ {...demoDefs.oficina,offer:'',contact:''},
  {id:'engenharia',sector:'Engenharia',brand:'Núcleo Técnico',theme:'industrial',type:'portfolio',title:'Da ideia à solução.',intro:'Apresenta estudos, projectos e soluções técnicas.',offer:'Máquinas eléctricas\nEstudos técnicos\nAutomação',cta:'Ver soluções',contact:'Conhece abordagens de estudo e desenvolvimento técnico.',alt:'Dois motores eléctricos montados em suportes de laboratório'}
 ]);
 export const imageURL=id=>{if(!gallery.some(x=>x.id===id))throw Error('Modelo inválido.');return source+id+'.webp'};

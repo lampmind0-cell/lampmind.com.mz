@@ -62,6 +62,8 @@ const labels={
 }
 const descriptions={
  "premium":["Pizzeria · Interactive menu;Edit the menu, ingredients, sizes and prices. Try the demo basket and reservations.","Pizzeria · Menu interactif;Modifiez le menu, les ingrédients, les tailles et les prix. Testez le panier et les réservations de démonstration.","Pizzería · Menú interactivo;Edita el menú, los ingredientes, los tamaños y los precios. Prueba el carrito y las reservas de demostración."],
+ "clinica":["Dental clinic;Introduce the space and practical information for visitors.","Clinique dentaire;Présentez les locaux et les informations pratiques pour les visiteurs.","Clínica dental;Presenta el espacio y la información práctica para visitantes."],
+ "oficina":["Auto workshop;Explain the workshop and how service requests are prepared.","Garage automobile;Présentez l’atelier et la préparation des demandes de service.","Taller de automóviles;Presenta el taller y cómo preparar las solicitudes de servicio."],
  "retalho":["Retail;Showcase a collection and its accessories.","Commerce de détail;Présentez une collection et ses accessoires.","Comercio minorista;Presenta una colección y sus accesorios."],
  "website-restaurante":["Restaurant;Showcase the menu and dining experience.","Restaurant;Présentez le menu et l’ambiance du restaurant.","Restaurante;Presenta el menú y el ambiente del restaurante."],
  "portfolio":["Portfolio;Present selected work and projects.","Portfolio;Présentez vos réalisations et projets.","Portafolio;Presenta tus trabajos y proyectos."],
@@ -188,22 +190,24 @@ async function detail(item,trigger){
  info.append(n('div','lm-model-kicker',t[tab]||t.services),n('h2','',item.name),n('p','',item.description));
  if(item.brand)info.append(n('p','lm-model-brand',item.brand));
  const actions=n('div','lm-model-actions');if(item.href){
+  const websiteModel=['website','premium'].includes(item.kind);
+  const createWebsite=({pt:'Criar o meu website',en:'Create my website',fr:'Créer mon site web',es:'Crear mi sitio web'})[t.lang]||'Criar o meu website';
   const chatbotCTA={
    atendimento:['Criar chatbot de atendimento','Create a customer service chatbot','Créer un chatbot de service client','Crear chatbot de atención al cliente'],
    restaurante:['Criar chatbot para restaurante','Create a restaurant chatbot','Créer un chatbot pour restaurant','Crear chatbot para restaurante'],
    negocio:['Criar chatbot para o meu negócio','Create a chatbot for my business','Créer un chatbot pour mon entreprise','Crear chatbot para mi negocio']
   };
   const essentialModel=item.kind==='chatbot'&&Object.hasOwn(chatbotCTA,item.id);
-  const edit=link(essentialModel?chatbotCTA[item.id][languages.indexOf(t.lang)]:item.kind==='document'?t.createDoc:t.edit,essentialModel?'./chatbot-standard.html?modelo='+encodeURIComponent(item.id):item.href,'lm-model-primary')
+  const edit=link(essentialModel?chatbotCTA[item.id][languages.indexOf(t.lang)]:item.kind==='document'?t.createDoc:websiteModel?createWebsite:t.edit,essentialModel?'./chatbot-standard.html?modelo='+encodeURIComponent(item.id):item.href,'lm-model-primary')
   edit.addEventListener('click',e=>{
    if(draftOpen(d)&&!confirm(t.leaveEdit)){e.preventDefault();return}
    remember(item)
   })
   actions.append(edit)
  }
- if(item.kind!=='document')info.append(n('p','lm-model-note',t.quote));
- const prices={website:['Desde 4 500 MZN','From 4,500 MZN','Dès 4 500 MZN','Desde 4 500 MZN'],chatbot:['Desde 2 000 MZN','From 2,000 MZN','Dès 2 000 MZN','Desde 2 000 MZN'],premium:['Sob orçamento','Quote required','Sur devis','Bajo presupuesto'],design:['Sob orçamento','Quote required','Sur devis','Bajo presupuesto'],technical:['Sob orçamento','Quote required','Sur devis','Bajo presupuesto']};if(prices[item.kind])info.append(n('strong','lm-model-note',prices[item.kind][languages.indexOf(t.lang)]))
- if(item.kind!=='chatbot')actions.append(button(t.order,()=>{if(!d.querySelector('.lm-model-request'))orderPanel(d,item,t);else{body.hidden=true;d.querySelector('.lm-model-request').hidden=false;d.scrollTop=0;focusRequest(d.querySelector('form'))}},item.href?'lm-model-secondary':'lm-model-primary'));
+ if(!['document','website','premium'].includes(item.kind))info.append(n('p','lm-model-note',t.quote));
+ const prices={website:['Desde 4 500 MZN','From 4,500 MZN','Dès 4 500 MZN','Desde 4 500 MZN'],chatbot:['Desde 2 000 MZN','From 2,000 MZN','Dès 2 000 MZN','Desde 2 000 MZN'],premium:['Sob orçamento','Quote required','Sur devis','Bajo presupuesto'],design:['Sob orçamento','Quote required','Sur devis','Bajo presupuesto'],technical:['Sob orçamento','Quote required','Sur devis','Bajo presupuesto']};if(prices[item.kind]&&!['website','premium'].includes(item.kind))info.append(n('strong','lm-model-note',prices[item.kind][languages.indexOf(t.lang)]))
+ if(!['website','premium','chatbot'].includes(item.kind))actions.append(button(t.order,()=>{if(!d.querySelector('.lm-model-request'))orderPanel(d,item,t);else{body.hidden=true;d.querySelector('.lm-model-request').hidden=false;d.scrollTop=0;focusRequest(d.querySelector('form'))}},item.href?'lm-model-secondary':'lm-model-primary'));
  info.append(actions);body.append(preview,info);d.append(body);document.body.append(d);d.addEventListener('close',()=>{d.remove();if(dialog===d){dialog=null;if(trigger?.isConnected)trigger.focus()}});d.addEventListener('cancel',e=>{e.preventDefault();close()});d.showModal();
  if(item.kind==='website'){try{const project=await templateProject(item.id);if(!d.open)return;const frame=n('iframe','lm-model-website-preview');frame.title=t.preview+' '+item.name;frame.setAttribute('sandbox','');frame.srcdoc=visualHTML(project);preview.classList.add('lm-web-mini');preview.replaceChildren(frame);const size=()=>preview.style.setProperty('--lm-mini-scale',String(preview.clientWidth/900));size();const ro=new ResizeObserver(size);ro.observe(preview);d.addEventListener('close',()=>ro.disconnect(),{once:true})}catch{}}
  if(item.kind==='document'){const sample=n('div','lm-model-doc-preview');sample.append(n('h3','',item.name));for(const section of (item.sections||TYPES[item.id].sections).slice(0,6))sample.append(n('p','',section));if(item.id==='sheet')sample.append(n('p','',t.columns));preview.replaceChildren(sample)}
