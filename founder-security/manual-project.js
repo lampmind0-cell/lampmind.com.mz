@@ -52,9 +52,9 @@ function renderRow(r){
  const card=make("article");card.className="panel";panel.append(card);
  card.append(make("h5",services[r.service]),make("p","Recebido por: "+origins[r.origin]),make("p","Referência interna: "+r.agreement_ref),make("p","Contacto por confirmar"));
  if(r.proposal_id===null){card.append(make("p","Pedido registado · sem proposta"),button("Registar proposta acordada",()=>openProposal(r)));return}
- renderMoney(card,r.total_minor);card.append(make("p","Plano acordado: "+(r.plan==="full"?"Integral":"Entrada e saldo")),make("p","Confirmado pelo provedor: "+mt(r.paid_confirmed_minor)),make("p","Saldo por confirmar: "+mt(r.balance_minor)),make("p",Date.parse(r.expires_at)>Date.now()?"Proposta registada":"Validade da proposta terminada"));
- for(const o of r.obligations)card.append(make("p",(r.plan==="full"?"Integral":o.ordinal===1?"Entrada":"Saldo")+": "+mt(o.amount_minor)+" · Pendente"));
- card.append(make("p","Link individual ePay indisponível. Nenhum pagamento foi confirmado."));
+ renderMoney(card,r.total_minor);card.append(make("p","Plano acordado: "+(r.plan==="full"?"Integral":"Entrada e saldo")),make("p","Confirmação automática indisponível: consulta a ePay."),make("p","Montante por verificar neste painel: "+mt(r.balance_minor)),make("p",Date.parse(r.expires_at)>Date.now()?"Proposta registada":"Validade da proposta terminada"));
+ for(const o of r.obligations)card.append(make("p",(r.plan==="full"?"Integral":o.ordinal===1?"Entrada":"Saldo")+": "+mt(o.amount_minor)+" · Estado a confirmar na ePay"));
+ card.append(make("p","Cria a ligação manualmente na ePay e envia-a por e-mail; confirma o estado no painel da ePay."));
 }
 function openRequest(){
  if(!active()||busy||!preview)return;
