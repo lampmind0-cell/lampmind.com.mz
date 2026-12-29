@@ -8,6 +8,7 @@ import {gallery,renderGallery,templateProject} from './website-gallery.mjs';
 import {themes} from './website-generator.mjs';
 import {readLocalReference} from './reference-files.mjs';
 import {decodeVisual,encodeVisual,makeProject,validateProject,editProject,moveSection,addSection,removeSection,selectionMetadata,visualHTML,imageData,editCard,appendCard,removeCard,cardLines,reviewIssues,saveCardDetails,createCardCollection,cardCurrencies,formatCardPrice} from './website-visual-state.mjs';
+if(new URLSearchParams(location.search).getAll('modo').includes('medida')){location.replace('/criar-a-medida/website/')}else{
 const $=id=>document.getElementById(id);const form=$('website-form'),data=()=>Object.fromEntries(new FormData(form));let conversationUI=null,chatInternal=false,v7Flow=null;let project=null,selected='brand',selectedCard=0,past=[],future=[],webRefs=[],refsGeneration=0,setupDirty=false;
 const autoKey='lampmind:studio:visual:auto:v4',savedKey='lampmind:studio:visual:saved:v4',v3AutoKey='lampmind:studio:visual:auto:v3',v3SavedKey='lampmind:studio:visual:saved:v3',oldAutoKey='lampmind:studio:visual:auto:v2',oldSavedKey='lampmind:studio:visual:saved:v2',oldKey='lampmind:studio:draft:v1:website';
 const report=(s)=>$('website-status').textContent=s,draftReport=s=>$('draft-status').textContent=s;
@@ -151,8 +152,6 @@ $('draft-delete').addEventListener('click',guard(()=>{if(confirm('Eliminar a có
 $('draft-import').addEventListener('change',guard(async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>1800000)throw Error('Ficheiro demasiado grande.');const q=decodeVisual(await f.text());if(confirm('Substituir o projecto actual pelo ficheiro importado?')){load(q);$('studio-editor').scrollIntoView({block:'start'})}}));
 refreshSaved();const raw=read(autoKey)||read(v3AutoKey)||read(oldAutoKey);if(raw)try{load(decodeVisual(raw));report('Projecto recuperado automaticamente.')}catch{report('Não foi possível recuperar o projecto automático. Podes voltar a preparar a prévia.')}
 
-const params=new URLSearchParams(location.search);
-const customMode=params.getAll('modo').length===1&&params.get('modo')==='medida';
 const makeNeutral=()=>makeProject({name:'O teu negócio',headline:'Apresenta o teu negócio',summary:'Escreve a descrição pública do teu negócio na conversa.',about:'',type:'negocio',offer:'',theme:'azul',layout:'split'});
 if(!project){project=makeNeutral();selected='brand';syncForm();render();}
 function chosenContact(q){return q.sections.find(x=>x.id==='contacto'||x.kind==='text'&&/contact/i.test(x.title))}
@@ -174,7 +173,6 @@ function originalPhotoChoices(q,target){const active=imageSlots(q).find(x=>x.id=
 function applySlotImage(src,target,alt='Fotografia do negócio'){const found=imageSlots(project).find(x=>x.id===target);if(!found)throw Error('Selecciona uma posição válida.');const v=imageData(src);let q=project;if(target==='logo')q=editProject(q,'brand','logo',v);else{const [kind,id,index]=target.split(':');if(kind==='section'){q=editProject(q,id,'image',v);q=editProject(q,id,'alt',alt)}else{q=editCard(q,id,Number(index),'image',v);q=editCard(q,id,Number(index),'alt',alt)}}internalChange(q)}
 function temporaryPreview(field,value){if(!project)return;let q=project;try{if(field&&value.trim())q=conversationProject(project,{field,value})}catch{}$('website-preview').srcdoc=visualHTML(q);if(editMode)editSurface.render(q)}
 conversationUI=installWebsiteConversation({adapter:conversationAdapter,readProject:readConversationProject,recovered:!!raw,previewDraft:temporaryPreview,readImageSlots:()=>imageSlots(project),readImageChoices:target=>originalPhotoChoices(project,target),applyImage:applySlotImage});
-if(customMode){$('lm-conversation-title').textContent='Conta-nos a tua ideia de website à medida';$('lm-conversation-event').textContent=raw?'Prévia anterior recuperada. Escolhe novo modelo na secção avançada se pretenderes substituir.':'Modelo neutro de referência. A criação à medida exige proposta.';}
 // Only a local illustration of a possible customer's management area.
 const demoTabs=['content','team','orders'];
 function showOwnerTab(active){for(const id of demoTabs){$('lm-owner-tab-'+id).setAttribute('aria-pressed',String(id===active));$('lm-owner-'+id).hidden=id!==active}}
@@ -187,9 +185,8 @@ $('lm-owner-edit-sections').addEventListener('click',()=>{v7Flow?.go(5);$('lm-ad
 
 const modelParams=new URLSearchParams(location.search).getAll('modelo');
 const modelChoice=modelParams.length===1?gallery.find(g=>g.id===modelParams[0]):null;
-v7Flow=installV7Flow({readProject:()=>project,readIdentity:()=>{const h=project.sections.find(x=>x.kind==='hero')||project.sections[0];return{name:project.brand,headline:h.title,description:h.body,contact:chosenContact(project)?.body||''}},setConversationView:view=>conversationUI.setView(view),clearTemporaryPreview:()=>temporaryPreview(null,''),onStudio:()=>{if(!editMode)togglePreviewEdit()},onAdmin:sample=>{showOwnerTab(sample?'orders':'content');renderOwnerDemo()},identityTitle:customMode?'Conta-nos a tua ideia de website à medida':'Conta-nos sobre o teu negócio',initialStage:customMode||modelChoice||raw?2:1});
+v7Flow=installV7Flow({readProject:()=>project,readIdentity:()=>{const h=project.sections.find(x=>x.kind==='hero')||project.sections[0];return{name:project.brand,headline:h.title,description:h.body,contact:chosenContact(project)?.body||''}},setConversationView:view=>conversationUI.setView(view),clearTemporaryPreview:()=>temporaryPreview(null,''),onStudio:()=>{if(!editMode)togglePreviewEdit()},onAdmin:sample=>{showOwnerTab(sample?'orders':'content');renderOwnerDemo()},identityTitle:'Conta-nos sobre o teu negócio',initialStage:modelChoice||raw?2:1});
 $('lm-editor-see').addEventListener('click',()=>{if(v7Flow.stage()===1&&!v7Flow.go(2)){$('lm-v7-model-gallery').scrollIntoView({block:'start'});$('gallery-status').textContent='Escolhe primeiro um modelo.';return}if(v7Flow.stage()>5)v7Flow.go(5);if(editMode)togglePreviewEdit();$('studio-preview').scrollIntoView({block:'start'})});
-document.querySelector('.gallery-blank')?.addEventListener('click',guard(e=>{e.preventDefault();if((raw||past.length||setupDirty||webRefs.length||conversationUI.remaining().initial<4)&&!confirm(labels.replace))return;chatInternal=true;try{selected='brand';const changed=commit(makeNeutral(),[]);if(changed&&webRefs.length)clearRefs();syncForm();conversationUI.reset();v7Flow.reset(2);$('lm-conversation-event').textContent='Modelo de referência preparado.'}finally{chatInternal=false}}));
 if(modelChoice){
  const card=[...$('template-gallery').querySelectorAll('[data-template]')].find(c=>c.dataset.template===modelChoice.id),use=card?.querySelector('button');
  if(use){
@@ -208,3 +205,5 @@ if(modelChoice){
 
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if(!a.classList.contains('gallery-blank')&&['#website-form','#visual-inspector','#visual-canvas'].includes(a.getAttribute('href')))$('lm-advanced').open=true}));
 bindModelExit(()=>setupDirty||webRefs.length>0||galleryBusy||(project&&!persist()),'Existem campos, referências ou alterações que podem não estar guardados. Voltar sem guardar?');
+
+}

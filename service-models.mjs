@@ -19,6 +19,7 @@ const labels={
  "customDesc":["Tens uma ideia própria? Descreve-a ou junta uma amostra.","Have your own idea? Describe it or add a reference.","Vous avez une idée ? Décrivez-la ou joignez une référence.","¿Tienes una idea propia? Descríbela o añade una referencia."],
  "customBadge":["O teu projecto","Your project","Votre projet","Tu proyecto"],
  "customHint":["Sem modelo obrigatório","No template required","Sans modèle imposé","Sin modelo obligatorio"],
+ "customWebsiteHint":["Projecto por encomenda · sem modelo","Built to order · no template","Projet sur mesure · sans modèle","Proyecto por encargo · sin plantilla"],
  "essential":["Prévia Essencial","Essential preview","Aperçu Essentiel","Vista previa Esencial"],
  "model":["Ver modelo","View template","Voir le modèle","Ver modelo"],
  "edit":["Personalizar prévia","Customise preview","Personnaliser l’aperçu","Personalizar vista previa"],"createDoc":["Criar documento","Create document","Créer un document","Crear documento"],
@@ -225,12 +226,12 @@ function customRequest(group,trigger){
  const form=d.querySelector('.lm-model-request');form.prepend(n('p','lm-custom-intro',t.customDesc),n('p','lm-model-note',t.quote));
 }
 function customCard(group){
- const t=current(),b=button('',()=>{if(group.id==='website'){remember(customItem(group,t));location.assign('./website-studio.html?modo=medida')}else customRequest(group,b)},'lm-model-card lm-model-custom');
+ const t=current(),b=button('',()=>{if(group.id==='website'){remember(customItem(group,t));location.assign('/criar-a-medida/website/')}else customRequest(group,b)},'lm-model-card lm-model-custom');
  b.dataset.model=group.id+'-medida';
  const art=n('div','lm-model-art lm-custom-art');
  const icon=n('span','lm-custom-symbol','+');icon.setAttribute('aria-hidden','true');
  art.append(icon,n('span','lm-custom-caption',t.customBadge));
- const info=n('div','lm-model-card-info');info.append(n('strong','',t.custom),n('small','',t.customHint),n('span','lm-model-more',(group.id==='website'?t.edit:t.order)+' →'));
+ const info=n('div','lm-model-card-info');info.append(n('strong','',t.custom),n('small','',group.id==='website'?t.customWebsiteHint:t.customHint),n('span','lm-model-more',t.order+' →'));
  b.append(art,info);return b
 }
 function card(source){const t=current(),item=localItem(source,t);const b=button('',()=>detail(source,b),'lm-model-card');b.dataset.model=item.id;const art=n('div','lm-model-art'),image=n('img');image.src=item.image;image.alt='';image.loading='lazy';art.append(image);if(item.kind==='premium'){art.classList.add('lm-pizza-preview');const alternate=n('img','lm-pizza-alternate');alternate.src=item.alternateImage;alternate.alt='';alternate.setAttribute('aria-hidden','true');alternate.loading='lazy';art.append(alternate)}if(item.kind==='document')art.append(n('span','lm-model-badge',item.name));if(item.kind==='chatbot')art.append(n('span','lm-model-badge','FAQ'));const info=n('div','lm-model-card-info');info.append(n('strong','',item.name),n('small','',item.brand||item.description),n('span','lm-model-more',(item.kind==='technical'?t.service:t.model)+' →'));b.append(art,info);return b}

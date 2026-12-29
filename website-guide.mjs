@@ -18,7 +18,7 @@ fold.className='wg-manual';summary.textContent=manual[lang]||manual.pt
 form.before(fold);fold.append(summary,form)
 function openForm(){if(location.hash==='#website-form')fold.open=true}
 openForm();addEventListener('hashchange',openForm)
-document.querySelector('.gallery-blank')?.addEventListener('click',()=>{fold.open=true;form.elements.name.focus({preventScroll:true})})
+document.querySelector('.gallery-blank[href="#website-form"]')?.addEventListener('click',()=>{fold.open=true;form.elements.name.focus({preventScroll:true})})
 export function labelGallery(){
  for(const b of document.querySelectorAll('#template-gallery .gallery-card-info button')){
   b.textContent=t[25]
