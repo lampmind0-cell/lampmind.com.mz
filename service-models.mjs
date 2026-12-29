@@ -188,21 +188,22 @@ async function detail(item,trigger){
  info.append(n('div','lm-model-kicker',t[tab]||t.services),n('h2','',item.name),n('p','',item.description));
  if(item.brand)info.append(n('p','lm-model-brand',item.brand));
  const actions=n('div','lm-model-actions');if(item.href){
-  const edit=link(item.kind==='document'?t.createDoc:t.edit,item.href,'lm-model-primary')
+  const chatbotCTA={
+   atendimento:['Criar chatbot de atendimento','Create a customer service chatbot','Créer un chatbot de service client','Crear chatbot de atención al cliente'],
+   restaurante:['Criar chatbot para restaurante','Create a restaurant chatbot','Créer un chatbot pour restaurant','Crear chatbot para restaurante'],
+   negocio:['Criar chatbot para o meu negócio','Create a chatbot for my business','Créer un chatbot pour mon entreprise','Crear chatbot para mi negocio']
+  };
+  const essentialModel=item.kind==='chatbot'&&Object.hasOwn(chatbotCTA,item.id);
+  const edit=link(essentialModel?chatbotCTA[item.id][languages.indexOf(t.lang)]:item.kind==='document'?t.createDoc:t.edit,essentialModel?'./chatbot-standard.html?modelo='+encodeURIComponent(item.id):item.href,'lm-model-primary')
   edit.addEventListener('click',e=>{
    if(draftOpen(d)&&!confirm(t.leaveEdit)){e.preventDefault();return}
    remember(item)
   })
   actions.append(edit)
-  if(item.kind==='chatbot'&&item.id==='atendimento'){
-   const essential=link(t.essential,'./chatbot-standard.html','lm-model-secondary');
-   essential.addEventListener('click',e=>{if(draftOpen(d)&&!confirm(t.leaveEdit)){e.preventDefault();return}remember(item)});
-   actions.append(essential)
-  }
  }
  if(item.kind!=='document')info.append(n('p','lm-model-note',t.quote));
  const prices={website:['Desde 4 500 MZN','From 4,500 MZN','Dès 4 500 MZN','Desde 4 500 MZN'],chatbot:['Desde 2 000 MZN','From 2,000 MZN','Dès 2 000 MZN','Desde 2 000 MZN'],premium:['Sob orçamento','Quote required','Sur devis','Bajo presupuesto'],design:['Sob orçamento','Quote required','Sur devis','Bajo presupuesto'],technical:['Sob orçamento','Quote required','Sur devis','Bajo presupuesto']};if(prices[item.kind])info.append(n('strong','lm-model-note',prices[item.kind][languages.indexOf(t.lang)]))
- actions.append(button(t.order,()=>{if(!d.querySelector('.lm-model-request'))orderPanel(d,item,t);else{body.hidden=true;d.querySelector('.lm-model-request').hidden=false;d.scrollTop=0;focusRequest(d.querySelector('form'))}},item.href?'lm-model-secondary':'lm-model-primary'));
+ if(item.kind!=='chatbot')actions.append(button(t.order,()=>{if(!d.querySelector('.lm-model-request'))orderPanel(d,item,t);else{body.hidden=true;d.querySelector('.lm-model-request').hidden=false;d.scrollTop=0;focusRequest(d.querySelector('form'))}},item.href?'lm-model-secondary':'lm-model-primary'));
  info.append(actions);body.append(preview,info);d.append(body);document.body.append(d);d.addEventListener('close',()=>{d.remove();if(dialog===d){dialog=null;if(trigger?.isConnected)trigger.focus()}});d.addEventListener('cancel',e=>{e.preventDefault();close()});d.showModal();
  if(item.kind==='website'){try{const project=await templateProject(item.id);if(!d.open)return;const frame=n('iframe','lm-model-website-preview');frame.title=t.preview+' '+item.name;frame.setAttribute('sandbox','');frame.srcdoc=visualHTML(project);preview.classList.add('lm-web-mini');preview.replaceChildren(frame);const size=()=>preview.style.setProperty('--lm-mini-scale',String(preview.clientWidth/900));size();const ro=new ResizeObserver(size);ro.observe(preview);d.addEventListener('close',()=>ro.disconnect(),{once:true})}catch{}}
  if(item.kind==='document'){const sample=n('div','lm-model-doc-preview');sample.append(n('h3','',item.name));for(const section of (item.sections||TYPES[item.id].sections).slice(0,6))sample.append(n('p','',section));if(item.id==='sheet')sample.append(n('p','',t.columns));preview.replaceChildren(sample)}
