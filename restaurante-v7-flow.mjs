@@ -1,12 +1,13 @@
 import {installV7Demos} from './website-v7-demos.mjs';
-import {V7_STAGES,ASSISTANTS,createV7State,applyV7StageChrome} from './website-v7-flow.mjs';
+import {V7_STAGES,ASSISTANTS,createV7State,applyV7StageChrome,applyV7CommercialCopy} from './website-v7-flow.mjs';
 import {installV7Domain} from './website-v7-domain.mjs';
 // Thin V7 shell for the original interactive premium Pizzaria. No checkout, persistence or provider calls.
 export function installPremiumV7(guide,{initialStage=2}={}){
  const $=id=>document.getElementById(id),state=createV7State(initialStage);
+ applyV7CommercialCopy(false);
  const buttons=[...document.querySelectorAll('#lm-v7-steps [data-v7-step]')],radios=[...document.querySelectorAll('input[name=lm-v7-assistant-kind]')];
- const titles={1:'Escolhe o teu modelo de pizzaria',2:'Conta-nos sobre o teu negócio',3:'Escolhe as fotografias',4:'Revê o teu website',5:'Personaliza a ementa',6:'Assistente opcional',7:'Demonstração da gestão',8:'Endereço do website',9:'Pedido de orçamento',10:'Pagamento ePay'};
- const hints={1:'Escolhe um dos modelos existentes e confirma a tua escolha.',2:'Uma pergunta de cada vez. Usa Seguinte para guardar a resposta, ou Avançar para saltar a etapa.',3:'Escolhe a imagem de cada produto ou mantém as fotografias do modelo.',4:'Confirma os dados antes de personalizar o website.',5:'Usa a ementa interactiva na prévia e escolhe o elemento a editar.',6:'Experimenta as opções de atendimento ou continua sem assistente.',7:'Conhece uma possível área de gestão com os dados da tua prévia.',8:'Compara os dois tipos de endereço antes de pedir orçamento.',9:'Confirma as opções escolhidas. O pedido é manual e sem cobrança.',10:'O pagamento não está disponível nesta prévia.'};
+ const titles={1:'Escolhe o teu modelo de pizzaria',2:'Conta-nos sobre o teu negócio',3:'Escolhe as fotografias',4:'Revê o teu website',5:'Personaliza a ementa',6:'Assistente opcional',7:'Demonstração da gestão',8:'Endereço do website',9:'Rever modelo',10:'Pagamento ePay'};
+ const hints={1:'Escolhe um dos modelos existentes e confirma a tua escolha.',2:'Uma pergunta de cada vez. Usa Seguinte para guardar a resposta, ou Avançar para saltar a etapa.',3:'Escolhe a imagem de cada produto ou mantém as fotografias do modelo.',4:'Confirma os dados antes de personalizar o website.',5:'Usa a ementa interactiva na prévia e escolhe o elemento a editar.',6:'Experimenta as opções de atendimento ou continua sem assistente.',7:'Conhece uma possível área de gestão com os dados da tua prévia.',8:'Compara os dois tipos de endereço antes de rever o modelo.',9:'Revê as opções escolhidas. A compra ainda está indisponível.',10:'O pagamento não está disponível nesta prévia.'};
  const nextNames={1:'Avançar para identidade →',2:'Avançar para imagens →',3:'Avançar para revisão →',4:'Avançar para estúdio →',5:'Avançar para assistente →'};
  const tabs=['content','team','orders'];
  const roles={owner:'Exemplo: gere a ementa, os conteúdos, a equipa e as configurações acordadas.',editor:'Exemplo: actualiza os produtos e conteúdos autorizados; não gere permissões nem pagamentos.',orders:'Exemplo: consulta pedidos quando a função for contratada; não gere equipa nem pagamentos.'};

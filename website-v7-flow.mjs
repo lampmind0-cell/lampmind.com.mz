@@ -1,7 +1,7 @@
 import {installV7Demos} from './website-v7-demos.mjs';
 import {installV7Domain} from './website-v7-domain.mjs';
 // Visible, local V7 stages; this module has no provider integration, order or payment side effects.
-export const V7_STAGES=Object.freeze(['Modelos','Identidade','Imagens','Revisão','Estúdio','Assistente','Admin','Domínio','Orçamento','ePay']);
+export const V7_STAGES=Object.freeze(['Modelos','Identidade','Imagens','Revisão','Estúdio','Assistente','Admin','Domínio','Revisão final','ePay']);
 export const ASSISTANTS=Object.freeze({none:'Sem assistente',essential:'Essencial',intelligent:'Inteligente',sales:'Vendas · por encomenda'});
 export function createV7State(start=1){
  let stage=Number.isInteger(start)&&start>=1&&start<=10?start:1,furthest=stage,kind='none',sample=null;
@@ -18,8 +18,33 @@ export function createV7State(start=1){
 // Platform Donna must not cover the simulated on-site assistant. This changes visibility only for step 6.
 export function applyV7StageChrome(step){document.body.classList.toggle('lm-v7-assistant-demo-active',step===6);if(!document.getElementById('lm-v7-assistant-chrome-style')){const style=document.createElement('style');style.id='lm-v7-assistant-chrome-style';style.textContent='body.lm-v7-assistant-demo-active #donna-root{display:none!important}';document.head.append(style)}}
 const put=(node,text)=>{node.textContent=text};
+// Visible commercial wording only. Existing exports and checkout availability stay unchanged.
+export function applyV7CommercialCopy(custom=false){
+ const $=id=>document.getElementById(id),heading=$('lm-v7-quote-heading');
+ if(!heading||!heading.nextElementSibling)return;
+ const label=$('lm-v7-steps')?.querySelector('[data-v7-step="9"]');
+ if(label)label.textContent='9. Revisão final';
+ heading.textContent=custom?'Website à medida · pedir orçamento':'Modelo pronto · rever opções';
+ heading.nextElementSibling.textContent=custom
+  ?'A LampMind analisa o pedido manualmente e propõe preço e prazo. A entrega não é imediata. Depois de aceitares a proposta, o trabalho começa com o pagamento integral ou uma entrada de 50%. O saldo é pago antes da entrega final.'
+  :'Os valores apresentados são indicativos. Antes de pagar, verás o preço final e poderás rever o teu endereço de e-mail. A ePay processa o pagamento. A entrega depende da confirmação pela LampMind.';
+ const domainNext=$('lm-v7-domain-next'),paymentBack=$('lm-v7-payment-back'),quoteNext=$('lm-v7-quote-next');
+ if(domainNext)domainNext.textContent=custom?'Avançar para orçamento →':'Rever modelo →';
+ if(paymentBack)paymentBack.textContent=custom?'← Voltar ao orçamento':'← Voltar ao modelo';
+ if(quoteNext)quoteNext.textContent='Como funciona o pagamento →';
+ const note=$('lm-v7-payment')?.querySelector('.lm-v7-payment-note');
+ if(note)note.textContent=custom
+  ?'Pagamento de websites ainda indisponível nesta prévia. Envia o pedido de orçamento manualmente e aguarda a proposta da LampMind.'
+  :'A compra de modelos ainda está indisponível. Antes de pagar, revê o preço final e o teu endereço de e-mail. Guarda o comprovativo da ePay.';
+ if(!custom){
+  const help=heading.parentElement?.querySelector('.wb-help'),link=help?.querySelector('a');
+  if(help&&link)help.replaceChildren('Opcional: podes descarregar um pedido de orçamento se quiseres alterações à medida e enviá-lo manualmente para ',link,'. A descarga não envia o pedido nem inicia uma compra.');
+ }
+}
+
 export function installV7Flow({readProject,readIdentity,setConversationView,clearTemporaryPreview,onStudio,onAdmin,identityTitle='Conta-nos sobre o teu negócio',initialStage=1}){
  const $=id=>document.getElementById(id);const state=createV7State(initialStage);
+ const mode=new URLSearchParams(location.search);applyV7CommercialCopy(mode.getAll('modo').length===1&&mode.get('modo')==='medida');
  const stepButtons=[...document.querySelectorAll('#lm-v7-steps [data-v7-step]')],radios=[...document.querySelectorAll('input[name=lm-v7-assistant-kind]')];
  const titles={2:identityTitle,3:'Escolhe as fotografias',4:'Revê o teu website',5:'Personaliza o teu website'};
  const instructions={2:'Uma pergunta de cada vez. Usa Seguinte para guardar a resposta ou Avançar para saltar toda esta etapa.',3:'Selecciona cada posição na prévia e mantém ou substitui a fotografia. Podes avançar sem alterar imagens.',4:'Confirma as respostas e imagens antes de entrar no estúdio.',5:'Toca num elemento na prévia para editar ou escreve o que queres alterar.'};
