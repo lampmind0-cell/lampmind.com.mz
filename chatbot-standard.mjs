@@ -31,9 +31,9 @@ function form(p){for(const e of document.querySelectorAll('[data-field]'))e.valu
 function message(text,user=false){const e=n('p',text);e.className='bubble '+(user?'user':'bot');$('log').append(e);$('log').scrollTop=$('log').scrollHeight}
 function ask(t){if(!t.trim())return;message(t,true);message(answer(config,t));$('question').value=''}
 function preview(){$('bot-name').textContent=config.bot;$('business-name').textContent=config.business;$('bot-frame').style.setProperty('--bot-color',colors[config.theme]);$('log').replaceChildren();message(config.greeting);$('quick').replaceChildren(...quickQuestions(config).map(q=>{const b=n('button',q);b.type='button';b.onclick=()=>ask(q);return b}))}
-function startGuide(){started=true;dirty=false;if(seed)quoteLink.hidden=true;$('workspace').hidden=false;config=structuredClone(starter);guideIndex=0;$('guide-log').replaceChildren();$('config').hidden=true;form(config);preview();if(seed)guideMessage('Preparei respostas iniciais editáveis sobre '+seed.focus+'. Testa-as na prévia e ensina-me os dados reais do teu negócio.');showQuestion();if(matchMedia('(max-width:700px)').matches)$('product-choices').open=false;$('workspace').scrollIntoView({block:'start'})}
+function startGuide(){started=true;dirty=false;if(seed)quoteLink.hidden=true;$('workspace').hidden=false;config=structuredClone(starter);guideIndex=0;$('guide-log').replaceChildren();$('config').hidden=true;form(config);preview();if(seed)guideMessage('Preparei respostas iniciais editáveis sobre '+seed.focus+'. Testa-as na prévia e ensina-me os dados reais do teu negócio.');showQuestion();$('product-choices').open=false;$('essential').textContent='Continuar a prévia';$('workspace').scrollIntoView({block:'start'})}
 function canDiscard(){return !started||!dirty||confirm('Existem alterações nesta sessão. Queres recomeçar e perder essas alterações?')}
-$('essential').onclick=()=>{if(canDiscard())startGuide()};
+$('essential').onclick=()=>{if(!started){startGuide();return}$('product-choices').open=false;$('workspace').scrollIntoView({block:'start'})};
 $('back-shop').onclick=e=>{if(started&&dirty&&!confirm('A prévia fica apenas nesta sessão. Voltar à Loja sem guardar?')){e.preventDefault();return;}dirty=false};
 window.addEventListener('beforeunload',e=>{if(started&&dirty){e.preventDefault();e.returnValue=''}});
 $('config').addEventListener('input',()=>{dirty=true});
@@ -53,5 +53,7 @@ $('reset').onclick=()=>{if(canDiscard())startGuide()};
 const quoteLink=n('a','Consultar opções e preparar orçamento');
 quoteLink.className='quote-link';quoteLink.hidden=true;
 if(seed){quoteLink.href='./servicos-digitais.html?servico=chatbot&modelo='+encodeURIComponent(model);document.querySelector('.delivery').append(quoteLink);}
-// The explicit model card is the one action: open the existing Essential workspace directly.
-if(seed){$('product-choices').hidden=true;$('product-choices').open=false;$('mode-note').textContent='Prévia Essencial com respostas iniciais editáveis. Não envia mensagens, não confirma pedidos e não usa IA generativa. Ensina apenas informações públicas.';startGuide()}
+// One storefront CTA opens the sector-specific category choice. The Essential
+// questionnaire begins only after explicit selection; reopening the category
+// details keeps all current answers, and the existing Reset remains explicit.
+if(seed){$('product-choices').hidden=false;$('product-choices').open=true;$('product-choices').querySelector('summary').textContent='Escolher tipo de assistente · '+seed.name;$('mode-note').textContent='Prévia Essencial com respostas iniciais editáveis. Não envia mensagens, não confirma pedidos e não usa IA generativa. Ensina apenas informações públicas.'}
