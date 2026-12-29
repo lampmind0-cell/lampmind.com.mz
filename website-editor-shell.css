@@ -1,0 +1,103 @@
+/* LampMind exterior editor shell. Its visual values follow the existing premium Pizzaria editor.
+   Applies to the generic outer studio only; never to the model's iframe or shadow editing document. */
+body.lm-design-workbench.lm-editor-shell{margin:0;background:#f3f6fa;color:#173047;font:14px/1.55 system-ui,sans-serif}
+body.lm-editor-shell .lm-editor-top{background:#091b35;color:white;border-bottom:1px solid #dce5e8;padding:14px 22px!important;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;position:relative!important;top:auto!important}
+.lm-editor-top-back,.lm-editor-top-actions{display:flex;gap:8px;align-items:center;min-width:0;flex-wrap:wrap}
+body.lm-editor-shell .lm-editor-brand{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+body.lm-editor-shell .lm-editor-brand strong{font-size:18px!important;font-weight:800!important;line-height:1.2;color:#fff}
+body.lm-editor-shell .lm-editor-brand .wb-logo{width:34px;height:34px;flex:none}
+body.lm-editor-shell .lm-editor-top-actions button,.lm-editor-more summary{cursor:pointer;background:#fff;color:#091b35;border:1px solid #bdccd5;border-radius:8px;padding:10px 13px;font:14px/1.55 system-ui,sans-serif;font-weight:400!important;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.lm-editor-more{position:relative}.lm-editor-more summary{list-style:none}.lm-editor-more summary::-webkit-details-marker{display:none}
+.lm-editor-more summary::after{content:'▾';margin-left:6px}
+.lm-editor-more nav{position:absolute;right:0;top:calc(100% + 6px);min-width:155px;z-index:20;border:1px solid #dce5e8;border-radius:8px;background:#fff;padding:6px;box-shadow:0 5px 18px #091b3520}
+body.lm-editor-shell .lm-editor-more nav a{display:block;padding:8px 10px;color:#173b52;text-decoration:none;white-space:nowrap;min-height:38px}
+body.lm-editor-shell .lm-editor-more nav a:hover{background:#f3f6fa}
+body.lm-editor-shell .lm-editor-overview{max-width:1510px;margin:auto;padding:24px!important;gap:16px;display:flex;flex-direction:column;align-items:stretch;min-width:0}
+body.lm-editor-shell .lm-editor-overview>[hidden],body.lm-editor-shell .lm-editor-overview [hidden]{display:none!important}
+body.lm-editor-shell .lm-editor-overview .panel{padding:16px!important;border:1px solid #dce5e8;border-radius:13px;background:#fff;box-shadow:none;min-width:0}
+.lm-editor-intro{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;min-width:0}
+.lm-editor-intro-copy{flex:1 1 460px;min-width:0}
+body.lm-editor-shell .lm-editor-intro-copy h1{font:700 25px/1.15 system-ui,sans-serif;color:#173047;margin:0 0 6px}
+body.lm-editor-shell #lm-v7-instruction{margin:0;padding:0;border:0;border-radius:0;background:transparent;color:#536472;font-size:14px;line-height:1.55;box-shadow:none}
+.lm-editor-intro-controls{display:flex;flex:0 1 auto;align-items:flex-start;gap:16px;flex-wrap:wrap;min-width:0}
+body.lm-editor-shell .lm-editor-draft{border:0;padding:0;margin:0;background:transparent;border-radius:0;box-shadow:none;flex:0 1 auto;min-width:0;max-width:100%}
+body.lm-editor-shell .lm-editor-draft h2{font:700 12px/1.55 system-ui,sans-serif;margin:0;color:#173047}
+body.lm-editor-shell .lm-editor-draft p{padding:0;margin:3px 0;color:#536472;background:transparent;border:0;font:12px/1.55 system-ui,sans-serif}
+body.lm-editor-shell .lm-editor-draft .toolbar{margin:6px 0 0;gap:6px}
+.lm-editor-draft #draft-load:disabled,.lm-editor-draft #draft-delete:disabled{display:none!important}
+body.lm-editor-shell #draft-status{max-width:330px;overflow-wrap:anywhere;font-weight:600;color:#174672}
+.lm-editor-session{padding:0 0 0 12px;border-left:1px solid #ccd9de;max-width:280px;min-width:0}
+.lm-editor-session-label{font-size:12px;font-weight:700;color:#173047}
+body.lm-editor-shell #lm-conversation-limit{font-size:12px;line-height:1.55;color:#536472;background:transparent;border:0;margin:3px 0;padding:0}
+.lm-editor-limits summary{color:#174672;cursor:pointer;font-weight:650;font-size:12px}
+body.lm-editor-shell #lm-preview-cap{font:12px/1.55 system-ui,sans-serif;color:#536472;background:transparent;border:0;margin:5px 0 0;padding:0;box-shadow:none}
+body.lm-editor-shell:has(#lm-v7-workspace[hidden]) .lm-editor-intro-copy,body.lm-editor-shell:has(#lm-v7-workspace[hidden]) .lm-editor-session{display:none}
+body.lm-editor-shell:has(#lm-review-quote:not([hidden])) .lm-editor-intro{display:none}
+body.lm-editor-shell .lm-conversation-grid{display:grid;grid-template-columns:minmax(280px,42fr) minmax(0,58fr);gap:16px;align-items:stretch;min-width:0}
+body.lm-editor-shell .lm-conversation-grid .lm-conversation-panel{padding:16px!important;min-width:0;font:14px/1.55 system-ui,sans-serif;color:#173047}
+body.lm-editor-shell #lm-v7-conversation-fields{padding:6px 0 14px}
+body.lm-editor-shell #lm-guide-question{margin:0 0 10px;padding:0;background:transparent;border:0;border-radius:0}
+body.lm-editor-shell #lm-guide-stage{display:block;background:#f3f6fa;padding:9px 10px;border-radius:7px;color:#536472;font-size:12px;font-weight:700;margin:12px 0}
+body.lm-editor-shell #lm-guide-title{font:700 22px/1.2 system-ui,sans-serif;color:#091b35;margin:0 0 10px}
+body.lm-editor-shell #lm-guide-hint{font:14px/1.55 system-ui,sans-serif;color:#536472;margin:0 0 12px}
+body.lm-editor-shell #lm-conversation-form label{display:block;font:650 12px/1.55 system-ui,sans-serif;margin:8px 0 4px;color:#173047}
+body.lm-editor-shell .lm-guide-input{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+body.lm-editor-shell #lm-conversation-message{display:block;width:100%;min-width:0;min-height:45px;padding:9px;border:1px solid #b9c7ce;border-radius:6px;background:#fff;color:#183042;font:16px/1.55 system-ui,sans-serif;resize:vertical;margin:0}
+body.lm-editor-shell #lm-conversation-message::placeholder{color:#71808a}
+body.lm-editor-shell #lm-guide-suggestions{margin:8px 0;gap:8px}
+body.lm-editor-shell #lm-chat-transcript{margin:10px 0;color:#173b52}
+body.lm-editor-shell #lm-chat-transcript summary{font-size:13px;font-weight:650}
+body.lm-editor-shell .lm-chat-preview-link{font-size:13px;color:#174672;text-decoration:none;margin:8px 0}
+body.lm-editor-shell .lm-chat-preview-link:hover{text-decoration:underline}
+body.lm-editor-shell .lm-conversation-panel .lm-v7-actions{margin:16px 0 0;justify-content:space-between;gap:8px}
+body.lm-editor-shell .lm-conversation-panel #lm-v7-review h2{font:700 22px/1.2 system-ui,sans-serif;color:#091b35;margin:0 0 10px}
+body.lm-editor-shell .lm-conversation-panel #lm-guide-images{margin:0 0 12px}
+body.lm-editor-shell .lm-conversation-panel #lm-guide-images summary{color:#091b35;font-weight:700;font-size:16px}
+body.lm-editor-shell .lm-conversation-panel #lm-guide-images label{font:650 12px/1.55 system-ui,sans-serif}
+body.lm-editor-shell .lm-conversation-panel #lm-guide-images select{min-height:44px;border:1px solid #b9c7ce;border-radius:6px;color:#183042;font-size:14px}
+body.lm-editor-shell .lm-conversation-panel #lm-v7-studio-note{background:#f3f6fa;color:#536472;border:0;border-radius:7px;padding:9px 10px;font-size:13px;line-height:1.55}
+body.lm-editor-shell .lm-conversation-grid .lm-conversation-preview{padding:0!important;position:sticky;top:10px;align-self:start;overflow:hidden;font:14px/1.55 system-ui,sans-serif}
+.lm-editor-previewbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px;border-bottom:1px solid #e2e8e9;background:#fff}
+body.lm-editor-shell .lm-editor-previewbar #studio-preview{font:700 14px/1.55 system-ui,sans-serif;color:#173047;padding:0;margin:0;scroll-margin-top:12px}
+body.lm-editor-shell .lm-editor-previewbar .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;min-width:0}
+.lm-editor-color-label{font:650 12px/1.55 system-ui,sans-serif;color:#173047;margin:0}
+body.lm-editor-shell #lm-preview-theme{width:auto!important;min-width:108px;max-width:100%;min-height:44px;padding:8px;border:1px solid #b9c7ce;border-radius:6px;color:#183042;font:14px/1.55 system-ui,sans-serif;margin:0}
+body.lm-editor-shell .lm-conversation-preview .preview-wrap{margin:0!important;border:0;border-radius:0;background:#e7ecee;padding:12px!important;display:flex;justify-content:center;overflow:auto}
+body.lm-editor-shell #website-preview{display:block;width:100%;height:690px!important;max-width:100%;border:0;border-radius:0;background:#fff;box-shadow:0 2px 10px #17304718}
+body.lm-editor-shell #preview-edit-surface{max-height:690px;max-width:100%;border:0;border-radius:0;box-shadow:0 2px 10px #17304718;background:#fff}
+body.lm-editor-shell #website-preview[hidden],body.lm-editor-shell #preview-edit-surface[hidden]{display:none!important}
+.lm-editor-preview-footer{padding:8px 12px;background:#fff}
+body.lm-editor-shell .lm-editor-preview-footer #lm-conversation-event{padding:0;margin:0;color:#1b6541;background:transparent;border:0;font-size:12px;min-height:0;border-radius:0}
+.lm-editor-preview-help{font-size:12px;color:#536472;margin:3px 0 0}
+body.lm-editor-shell #preview-edit-status{font-size:13px;color:#1b6541;margin:0 12px 6px;min-height:0}
+body.lm-editor-shell .lm-editor-overview button:not(.v-select):not(.v-card-mini){font:400 14px/1.55 system-ui,sans-serif;cursor:pointer;border:1px solid #bdccd5;background:#fff;color:#183b52;border-radius:8px;padding:10px 13px;min-height:42px;box-shadow:none}
+body.lm-editor-shell .lm-editor-overview button:disabled{opacity:.65;cursor:default}
+body.lm-editor-shell .lm-editor-overview #lm-v7-steps button{min-height:40px;padding:9px 12px;font-size:14px;border-radius:9px;border-color:#d6e0eb;color:#163653}
+body.lm-editor-shell .lm-editor-overview #lm-v7-steps button[aria-current=step]{background:#e8effa;border-color:#6b94d3;color:#153f79;font-weight:700}
+body.lm-editor-shell .lm-editor-overview :is(#lm-conversation-send,#preview-card-save,#website-export){min-height:44px;background:#173b52;color:#fff;border-color:#173b52}
+body.lm-editor-shell .lm-editor-overview :is(#lm-v7-stage-next,#lm-v7-assistant-next,#lm-owner-domain-next,#lm-v7-domain-next,#lm-v7-quote-next){min-height:44px;background:#123b65;color:#fff;border-color:#123b65}
+body.lm-editor-shell .lm-editor-overview :is(#preview-edit-mode,#lm-owner-tab-content,#lm-owner-tab-team,#lm-owner-tab-orders)[aria-pressed=true]{background:#123b65;color:#fff;border-color:#123b65}
+body.lm-editor-shell .lm-editor-overview button:focus-visible,body.lm-editor-shell .lm-editor-overview :is(input,select,textarea,a):focus-visible{outline:3px solid #d38b45;outline-offset:2px}
+body.lm-editor-shell .lm-editor-overview #preview-card-remove{color:#9c3030}
+body.lm-editor-shell .lm-editor-overview .lm-v7-later{padding:16px!important;margin-top:0!important}
+@media(max-width:820px){
+ body.lm-editor-shell .lm-editor-top{padding:12px!important;justify-content:space-between;gap:8px}
+ body.lm-editor-shell .lm-editor-brand{order:-1;flex:1 1 100%;justify-content:flex-start}
+ body.lm-editor-shell .lm-editor-brand strong{font-size:17px!important}
+ body.lm-editor-shell .lm-editor-overview{padding:14px!important;gap:12px}
+ .lm-editor-intro{gap:12px}.lm-editor-intro-copy{flex:1 1 100%}
+ body.lm-editor-shell .lm-editor-intro-copy h1{font-size:21px}
+ .lm-editor-intro-controls{flex:1 1 100%;gap:12px}
+ .lm-editor-session{border-left:0;padding:0;border-top:1px solid #ccd9de;flex:1 1 100%;max-width:none}
+ body.lm-editor-shell .lm-conversation-grid{grid-template-columns:minmax(0,1fr)}
+ body.lm-editor-shell .lm-conversation-grid .lm-conversation-preview{position:static}
+ body.lm-editor-shell .lm-conversation-grid .lm-conversation-panel{padding:13px!important}
+ body.lm-editor-shell .lm-conversation-preview .preview-wrap{padding:4px!important}
+ body.lm-editor-shell #website-preview{height:700px!important}
+ body.lm-editor-shell #preview-edit-surface{max-height:700px}
+ body.lm-editor-shell .lm-editor-previewbar{padding:12px;gap:8px}
+ body.lm-editor-shell .lm-editor-previewbar button{min-height:44px!important;padding:8px!important;font-size:12px!important}
+ body.lm-editor-shell #lm-preview-theme{min-width:98px;font-size:12px!important}
+ body.lm-editor-shell .lm-editor-overview .toolbar button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+ body.lm-editor-shell .lm-editor-overview .lm-v7-actions button{min-height:44px}
+}
