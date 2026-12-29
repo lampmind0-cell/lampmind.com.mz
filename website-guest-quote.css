@@ -1,0 +1,11 @@
+/* Scoped to the guest briefing. Preserve the existing editor and every model preview. */
+.lm-guest-quote{min-width:0;max-width:100%;padding:14px;margin:0 0 14px;border:1px solid #cedae6;border-radius:12px;background:#fff;color:#173047;box-sizing:border-box}
+.lm-guest-quote h3{margin:0 0 8px;color:#173047}
+.lm-guest-quote p{margin:8px 0;color:#52677e;overflow-wrap:anywhere}
+.lm-guest-quote label{display:block!important;min-width:0;margin:10px 0}
+.lm-guest-quote textarea,.lm-guest-quote input[type=email]{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin-top:4px;padding:9px;font:16px/1.4 system-ui,sans-serif;color:#173047;background:#fff;border:1px solid #b9c7ce;border-radius:6px}
+.lm-guest-quote input[type=checkbox]{width:auto;min-width:0;margin-right:5px}
+.lm-guest-proof{min-width:0;max-width:100%;margin:12px 0;padding:8px;border-radius:8px;background:#f3f6fa;text-align:center;box-sizing:border-box}
+.lm-guest-proof[hidden]{display:none!important}
+.lm-guest-proof-slot{width:100%;max-width:420px;min-width:0;margin-inline:auto;display:flex;justify-content:center}
+.lm-guest-proof p{margin:0 0 7px;color:#173047;font-size:14px}
