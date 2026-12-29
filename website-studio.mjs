@@ -1,4 +1,5 @@
 import {installWebsiteConversation} from './website-conversation-ui.mjs';
+import {installV7Flow} from './website-v7-flow.mjs';
 import {createEditablePreview} from './website-preview-edit.mjs';
 import {startGuide,labels,labelGallery} from './website-guide.mjs';
 import {bindModelExit} from './model-exit.mjs';
@@ -7,7 +8,7 @@ import {gallery,renderGallery,templateProject} from './website-gallery.mjs';
 import {themes} from './website-generator.mjs';
 import {readLocalReference} from './reference-files.mjs';
 import {decodeVisual,encodeVisual,makeProject,validateProject,editProject,moveSection,addSection,removeSection,selectionMetadata,visualHTML,imageData,editCard,appendCard,removeCard,cardLines,reviewIssues,saveCardDetails,createCardCollection,cardCurrencies,formatCardPrice} from './website-visual-state.mjs';
-const $=id=>document.getElementById(id);const form=$('website-form'),data=()=>Object.fromEntries(new FormData(form));let conversationUI=null,chatInternal=false;let project=null,selected='brand',selectedCard=0,past=[],future=[],webRefs=[],refsGeneration=0,setupDirty=false;
+const $=id=>document.getElementById(id);const form=$('website-form'),data=()=>Object.fromEntries(new FormData(form));let conversationUI=null,chatInternal=false,v7Flow=null;let project=null,selected='brand',selectedCard=0,past=[],future=[],webRefs=[],refsGeneration=0,setupDirty=false;
 const autoKey='lampmind:studio:visual:auto:v4',savedKey='lampmind:studio:visual:saved:v4',v3AutoKey='lampmind:studio:visual:auto:v3',v3SavedKey='lampmind:studio:visual:saved:v3',oldAutoKey='lampmind:studio:visual:auto:v2',oldSavedKey='lampmind:studio:visual:saved:v2',oldKey='lampmind:studio:draft:v1:website';
 const report=(s)=>$('website-status').textContent=s,draftReport=s=>$('draft-status').textContent=s;
 const guard=fn=>async(...args)=>{try{await fn(...args)}catch(e){report(e.message||'Não foi possível concluir.')}};
@@ -88,7 +89,7 @@ function renderOwnerDemo(){
  if(!project)return;$('lm-owner-demo-brand').textContent=project.brand;
  const list=$('lm-owner-demo-sections'),rows=project.sections.filter(s=>s.visible).map(s=>{const item=document.createElement('li'),title=document.createElement('strong');title.textContent=s.title||s.navLabel;item.append(title);if(s.cards.length){const sub=document.createElement('ul');for(const c of s.cards){const line=document.createElement('li');line.textContent=c.title;sub.append(line)}item.append(sub)}return item});list.replaceChildren(...rows);
 }
-function render(){if(!project)return;renderOwnerDemo();renderDesign();const c=$('visual-canvas'),{accent,ink,bg}=themes[project.theme];c.style.setProperty('--vaccent',accent);c.style.setProperty('--vink',ink);c.style.setProperty('--vbg',bg);c.dataset.layout=project.layout;const active=document.activeElement?.dataset?.selection; c.replaceChildren();
+function render(){if(!project)return;renderOwnerDemo();v7Flow?.refresh();renderDesign();const c=$('visual-canvas'),{accent,ink,bg}=themes[project.theme];c.style.setProperty('--vaccent',accent);c.style.setProperty('--vink',ink);c.style.setProperty('--vbg',bg);c.dataset.layout=project.layout;const active=document.activeElement?.dataset?.selection; c.replaceChildren();
  function card(id,cls,title,body,src,alt,cta,kind,cards=[]){
  const block=document.createElement('article');block.className=cls;block.dataset.selection=id;block.dataset.kind=kind||'';block.classList.toggle('v-selected',selected===id);const section=project.sections.find(s=>s.id===id);if(section&&!section.visible){block.classList.add('v-hidden-section');const badge=document.createElement('small');badge.textContent='Secção oculta';block.append(badge)}
  const select=document.createElement('button');select.type='button';select.className='v-select';select.dataset.selection=id;select.setAttribute('aria-pressed',String(selected===id));select.setAttribute('aria-label','Editar '+(id==='brand'?'marca':title||id));select.textContent=selected===id?'Em edição':'Editar';select.addEventListener('click',()=>{selected=id;selectedCard=0;render();if(matchMedia('(max-width:680px)').matches){$('visual-inspector').scrollIntoView({block:'start'});$('selection-title').focus({preventScroll:true})}});block.append(select);
@@ -108,12 +109,12 @@ renderGallery($('template-gallery'),guard(async(id,button)=>{
  galleryBusy=true;conversationUI?.setBusy(true);button.disabled=true;$('gallery-status').textContent=labels.loading;
  try{const template=await templateProject(id);$('gallery-status').textContent='';
  if(!allowReplaceOnce&&(project&&conversationUI?.remaining().initial<4||setupDirty||webRefs.length||raw)&&!confirm(labels.replace))return;allowReplaceOnce=false;
- chatInternal=true;try{selected='brand';const changed=commit(template,captureModelPhotos(template));if(changed&&webRefs.length)clearRefs();syncForm();$('gallery-status').textContent=labels.loaded;conversationUI?.reset();$('lm-conversation-event').textContent='Modelo seleccionado e apresentado.';window.scrollTo({top:0});}finally{chatInternal=false;}
+ chatInternal=true;try{selected='brand';const changed=commit(template,captureModelPhotos(template));if(changed&&webRefs.length)clearRefs();syncForm();$('gallery-status').textContent=labels.loaded;conversationUI?.reset();v7Flow?.reset(2);$('lm-conversation-event').textContent='Modelo seleccionado e apresentado.';window.scrollTo({top:0});}finally{chatInternal=false;}
  }catch(err){$('gallery-status').textContent=err.message;throw err}finally{allowReplaceOnce=false;galleryBusy=false;conversationUI?.setBusy(false);button.disabled=false}
 }));
 labelGallery();
 function syncForm(){setupDirty=false;form.elements.name.value=project.brand;form.elements.theme.value=project.theme;form.elements.type.value=project.type;form.elements.summary.value=project.sections.find(s=>s.kind==='hero')?.body||project.sections[0].body;form.elements.offer.value=cardLines(project.sections.find(s=>s.kind==='cards')?.cards||[]);form.elements.layout.value=project.layout;form.elements.headline.value=project.sections.find(x=>x.kind==='hero')?.title||'';form.elements.about.value=project.sections.find(x=>x.id==='sobre')?.body||''}
-function load(q){project=validateProject(q);clearRefs();selected='brand';selectedCard=0;past=[];future=[];syncForm();render();persist();conversationUI?.hydrate()}
+function load(q){project=validateProject(q);clearRefs();selected='brand';selectedCard=0;past=[];future=[];syncForm();render();persist();conversationUI?.hydrate();v7Flow?.reset(2)}
 form.addEventListener('submit',guard(e=>{e.preventDefault();if(project&&!confirm('Criar a partir dos campos iniciais substitui as secções actuais. Continuar?'))return;const q=makeProject(data()),hadProject=!!project;const changed=commit(q,[]);if(changed&&hadProject){clearRefs();refStatus('As referências do projecto anterior foram retiradas.')}setupDirty=false;selected='brand';render();$('studio-editor').scrollIntoView({block:'start'})}));
 form.addEventListener('input',()=>{setupDirty=true;if(project)report('Campos iniciais alterados. Para manter as secções existentes, usa o editor visual. Criar website substitui o modelo.')});
 for(const f of ['variant','surface','visible'])$('edit-'+f).addEventListener('change',guard(e=>{try{commit(editProject(project,selected,f,f==='visible'?e.target.value==='true':e.target.value))}catch(err){render();throw err}}));
@@ -143,7 +144,7 @@ function exportFileStem(name){
  const stem=normalized.replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,64).replace(/-+$/,'');
  return !stem||/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$/.test(stem)?fallback:stem;
 }
-$('website-export').addEventListener('click',guard(()=>{const q=validateProject(project);const lines=['LampMind · Pedido de orçamento de website','Marca: '+q.brand,'Tipo: '+q.type,'Cores: '+q.theme,'Composição: '+q.layout,'Endereço pretendido: '+(document.querySelector('input[name=lm-domain]:checked')?.value==='custom'?'Domínio próprio — orçamento adicional, disponibilidade e renovação por confirmar':'Endereço LampMind — confirmar inclusão na proposta'),...q.sections.filter(s=>s.visible).map(s=>[s.title,s.navLabel,s.body,s.cta,cardLines(s.cards)].filter(Boolean).join('\n')),'Referências: '+webRefs.map(r=>r.name+' ('+r.role+')').join(', '),'Anexa imagens e referências separadamente, se pretenderes partilhá-las.'];download(lines.join('\n\n'),'text/plain;charset=utf-8',exportFileStem(q.brand)+'-pedido.txt');report('Pedido preparado. Anexa-o ao e-mail; nada foi enviado ou cobrado.')}));
+$('website-export').addEventListener('click',guard(()=>{const q=validateProject(project);const lines=['LampMind · Pedido de orçamento de website','Marca: '+q.brand,'Tipo: '+q.type,'Cores: '+q.theme,'Composição: '+q.layout,'Assistente pretendido: '+(v7Flow?.assistantQuoteLabel()||'Sem assistente')+' — condições e valor a confirmar na proposta','Endereço pretendido: '+(document.querySelector('input[name=lm-domain]:checked')?.value==='custom'?'Domínio próprio — orçamento adicional, disponibilidade e renovação por confirmar':'Endereço LampMind — confirmar inclusão na proposta'),...q.sections.filter(s=>s.visible).map(s=>[s.title,s.navLabel,s.body,s.cta,cardLines(s.cards)].filter(Boolean).join('\n')),'Referências: '+webRefs.map(r=>r.name+' ('+r.role+')').join(', '),'Anexa imagens e referências separadamente, se pretenderes partilhá-las.'];download(lines.join('\n\n'),'text/plain;charset=utf-8',exportFileStem(q.brand)+'-pedido.txt');report('Pedido preparado. Anexa-o ao e-mail; nada foi enviado ou cobrado.')}));
 const current=()=>project||makeProject(data());
 $('draft-save').addEventListener('click',guard(()=>{if(read(savedKey)&&!confirm('Substituir a cópia guardada neste navegador?'))return;localStorage.setItem(savedKey,encodeVisual(current()));refreshSaved();draftReport('Cópia do projecto guardada.')}));$('draft-load').addEventListener('click',guard(()=>{const raw=read(savedKey)||read(v3SavedKey)||read(oldSavedKey)||read(oldKey);if(raw&&confirm('Substituir o projecto actual pela cópia guardada?'))load(decodeVisual(raw))}));
 $('draft-delete').addEventListener('click',guard(()=>{if(confirm('Eliminar a cópia guardada? O projecto actual e a recuperação automática ficam intactos.')){localStorage.removeItem(savedKey);refreshSaved();draftReport('Cópia actual guardada eliminada. As cópias anteriores foram preservadas.')}}));
@@ -181,13 +182,13 @@ for(const id of demoTabs)$('lm-owner-tab-'+id).addEventListener('click',()=>show
 const roleExamples=Object.freeze({owner:'Exemplo: gere conteúdo, equipa e configurações incluídas na proposta.',editor:'Exemplo: actualiza textos e imagens autorizados; não gere permissões nem pagamentos.',orders:'Exemplo: consulta e organiza encomendas quando essa função for contratada; não gere equipa nem pagamentos.'});
 function showOwnerRole(){const id=$('lm-owner-role-example').value;$('lm-owner-role-help').textContent=Object.hasOwn(roleExamples,id)?roleExamples[id]:''}
 $('lm-owner-role-example').addEventListener('change',showOwnerRole);showOwnerRole();
-$('lm-owner-edit-preview').addEventListener('click',()=>{if(!editMode)togglePreviewEdit();$('studio-preview').scrollIntoView({block:'start'})});
-$('lm-owner-edit-sections').addEventListener('click',()=>{$('lm-advanced').open=true;$('visual-inspector').scrollIntoView({block:'start'})});
-$('lm-guide-review').addEventListener('click',()=>{$('lm-review-domain').hidden=true;showOwnerTab('content');renderOwnerDemo()});
-$('lm-owner-domain-next').addEventListener('click',()=>{$('lm-review-domain').hidden=false;$('lm-review-domain').scrollIntoView({block:'start'})});
-$('lm-owner-domain-back').addEventListener('click',()=>{$('lm-review-domain').hidden=true;$('lm-customer-admin-demo').scrollIntoView({block:'start'})});
+$('lm-owner-edit-preview').addEventListener('click',()=>{v7Flow?.go(5);if(!editMode)togglePreviewEdit();$('studio-preview').scrollIntoView({block:'start'})});
+$('lm-owner-edit-sections').addEventListener('click',()=>{v7Flow?.go(5);$('lm-advanced').open=true;$('visual-inspector').scrollIntoView({block:'start'})});
+
 const modelParams=new URLSearchParams(location.search).getAll('modelo');
 const modelChoice=modelParams.length===1?gallery.find(g=>g.id===modelParams[0]):null;
+v7Flow=installV7Flow({readProject:()=>project,readIdentity:()=>{const h=project.sections.find(x=>x.kind==='hero')||project.sections[0];return{name:project.brand,headline:h.title,description:h.body,contact:chosenContact(project)?.body||''}},setConversationView:view=>conversationUI.setView(view),clearTemporaryPreview:()=>temporaryPreview(null,''),onStudio:()=>{if(!editMode)togglePreviewEdit()},onAdmin:sample=>{showOwnerTab(sample?'orders':'content');renderOwnerDemo()},identityTitle:customMode?'Conta-nos a tua ideia de website à medida':'Conta-nos sobre o teu negócio',initialStage:customMode||modelChoice||raw?2:1});
+document.querySelector('.gallery-blank')?.addEventListener('click',guard(e=>{e.preventDefault();if((raw||past.length||setupDirty||webRefs.length||conversationUI.remaining().initial<4)&&!confirm(labels.replace))return;chatInternal=true;try{selected='brand';const changed=commit(makeNeutral(),[]);if(changed&&webRefs.length)clearRefs();syncForm();conversationUI.reset();v7Flow.reset(2);$('lm-conversation-event').textContent='Modelo de referência preparado.'}finally{chatInternal=false}}));
 if(modelChoice){
  const card=[...$('template-gallery').querySelectorAll('[data-template]')].find(c=>c.dataset.template===modelChoice.id),use=card?.querySelector('button');
  if(use){
@@ -204,5 +205,5 @@ if(modelChoice){
  }
 }
 
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if(['#website-form','#draft-title','#visual-inspector','#visual-canvas'].includes(a.getAttribute('href')))$('lm-advanced').open=true}));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if(!a.classList.contains('gallery-blank')&&['#website-form','#draft-title','#visual-inspector','#visual-canvas'].includes(a.getAttribute('href')))$('lm-advanced').open=true}));
 bindModelExit(()=>setupDirty||webRefs.length>0||galleryBusy||(project&&!persist()),'Existem campos, referências ou alterações que podem não estar guardados. Voltar sem guardar?');

@@ -28,18 +28,18 @@ export function createConversation(adapter,{limits=defaultLimits}={}){
  },sync(values={}){pending=null;for(const k of fields)if(state[k]&&typeof values[k]==='string')state[k]=values[k];state.version++;return snapshot()},externalEdit(values={},label='Prévia editada'){
  if(!availableRevision())throw Error('Limite gratuito de alterações atingido.');revisionsUsed++;pending=null;for(const k of fields)if(state[k]&&typeof values[k]==='string')state[k]=values[k];state.version++;event(label,'external');return snapshot()
  },events:()=>events.map(e=>({...e})),consumeImage(){if(!availableRevision())return false;revisionsUsed++;pending=null;state.version++;event('Fotografia apresentada','image');return true},pending:()=>pending?{...pending,action:{...pending.action}}:null,propose,
-  receive(raw){
+  receive(raw,{correctionOnly=false}={}){
    if(messagesUsed>=cap.messages)return limited();messagesUsed++;if(!clean(raw,350))return {kind:'message',text:'Escreve uma mensagem curta, sem código.'};
    if(pending)return {kind:'confirm',text:'Confirma ou cancela a alteração pendente primeiro.',action:{...pending.action}};
    const s=raw.trim();const m=s.match(/^(?:(?:errei|enganei-me)(?:\s+no|\s+na)?\s+)?(?:o\s+|a\s+)?(nome|t[ií]tulo|descri[cç][aã]o|contacto)\s*[,.:]?\s*(?:(?:muda|altera|corrige|troca)(?:r)?\s+(?:o\s+|a\s+)?)?(?:para|por|é|e|:)\s+(.+)$/i)||s.match(/^(?:muda|altera|corrige|troca)(?:r)?\s+(?:o\s+|a\s+)?(nome|t[ií]tulo|descri[cç][aã]o|contacto)\s+(?:para|por)\s+(.+)$/i);
    if(m){const key={nome:'name',titulo:'headline',descricao:'description',contacto:'contact'}[norm(m[1])];try{return propose({type:'setField',field:key,value:m[2]})}catch{return {kind:'message',text:'Não consegui usar esse texto. Tenta uma alteração mais curta.'}}}
-   if(/^(?:obrigad[oa]|ol[aá]|bom dia|boa tarde|boa noite|ok)[.!?]*$/i.test(s))return {kind:'message',text:prompt()};
+   if(/^(?:obrigad[oa]|ol[aá]|bom dia|boa tarde|boa noite|ok)[.!?]*$/i.test(s))return {kind:'message',text:correctionOnly?'Diz o texto que queres alterar ou edita directamente na prévia.':prompt()};
    if(/^(?:como|qual|porque|por que|posso|quero saber|quanto|ajuda|o que|gostaria|podes|pode)\b/i.test(s)||s.endsWith('?'))return {kind:'message',text:'Nesta prévia local não consigo interpretar essa pergunta. Podes editar os textos na prévia ou dizer, por exemplo, “muda o nome para Café Múcua”. '+prompt()};
-   const f=nextField();if(recovered)return {kind:'message',text:'O projecto foi recuperado sem alterar os dados. Para modificar, indica o campo, por exemplo “muda o nome para ...”, e confirma. Também podes editar na prévia.'};if(initialUsed>=cap.initial||!f)return {kind:'message',text:'Diz o que queres alterar, por exemplo “muda o título para Pizzas sempre frescas”.'};
+   if(correctionOnly)return {kind:'message',text:'Indica directamente o campo e o novo texto. Exemplo: muda o título para Café Múcua. Também podes editar na prévia.'};const f=nextField();if(recovered)return {kind:'message',text:'O projecto foi recuperado sem alterar os dados. Para modificar, indica o campo, por exemplo “muda o nome para ...”, e confirma. Também podes editar na prévia.'};if(initialUsed>=cap.initial||!f)return {kind:'message',text:'Diz o que queres alterar, por exemplo “muda o título para Pizzas sempre frescas”.'};
    try{applyAction({type:'setField',field:f,value:s},state.version);initialUsed++;return {kind:'message',text:prompt()}}catch{return {kind:'message',text:'Revê o texto. '+prompt()}}
   },
-  confirm(){if(!pending)throw Error('Sem alteração pendente.');const p=pending;pending=null;if(!availableRevision())return limited();applyAction(p.action,p.version);revisionsUsed++;return {kind:'message',text:'Alteração aplicada. '+prompt()}},
-  cancel(){pending=null;return {kind:'message',text:'Alteração cancelada. '+prompt()}},
+  confirm({correctionOnly=false}={}){if(!pending)throw Error('Sem alteração pendente.');const p=pending;pending=null;if(!availableRevision())return limited();applyAction(p.action,p.version);revisionsUsed++;return {kind:'message',text:'Alteração aplicada. '+(correctionOnly?'Podes continuar a editar na prévia.':prompt())}},
+  cancel({correctionOnly=false}={}){pending=null;return {kind:'message',text:'Alteração cancelada. '+(correctionOnly?'Podes continuar a editar na prévia.':prompt())}},
   requestPreview(){return state.name&&state.description?snapshot():null}
  }
 }
