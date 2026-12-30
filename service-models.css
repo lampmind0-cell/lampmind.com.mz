@@ -63,3 +63,6 @@ dialog.lm-assisted{width:min(1180px,96vw);max-width:96vw;max-height:94dvh;overfl
  .lm-assisted [data-panel="0"] form,.lm-assisted [data-panel="1"] section{display:none!important}
 }
 .lm-assisted form [hidden]{display:none!important}
+
+/* Estado recolhido da listagem de serviços. */
+.lm-model-rail[hidden]{display:none}
