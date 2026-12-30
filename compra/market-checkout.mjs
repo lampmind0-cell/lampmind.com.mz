@@ -50,7 +50,7 @@ async function destination(d){
 function support(){
  const a=node('a','Pedir apoio à LampMind')
  a.href='mailto:lampmind0@gmail.com'
- controls.append(node('p','Se a dúvida persistir, indica apenas o produto e a hora aproximada. Nunca envies a ligação privada nem o PIN.'),a)
+ controls.append(node('p','Se a dúvida persistir, indica o produto, a hora aproximada e a referência do pagamento, se disponível. Nunca envies a ligação privada nem o PIN.'),a)
 }
 function missingLink(empty=true){
  stopWatch()
@@ -98,7 +98,7 @@ function render(d,resume=null){
   stopWatch();say(p.format==='course'?'Pagamento confirmado. O teu curso está disponível.':'Pagamento confirmado. O teu e-book está disponível.');if(typeof p.title==='string')by('title').textContent=p.title;by('price').textContent=money(p.amount);rows([['Montante pago',money(p.amount)],['Referência do pagamento',p.reference]]);controls.append(btn(p.format==='course'?'Descarregar curso (ZIP)':'Descarregar PDF',async()=>{const file=await request('download','GET',true);const url=URL.createObjectURL(file),a=node('a');a.href=url;a.download=(sku==='ia-pratica'?'Manual-Pratico-de-IA':sku==='modo-foco'?'Modo-Foco-LampMind':sku)+(p.format==='course'?'.zip':'.pdf');document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)}));recovery();return
  }
  if(d.state==='empty'){
-  stopWatch();if(offer?.available){say('Escolhe o pagamento para concluir a compra sem conta.');const methods=node('div');methods.className='market-methods';for(const m of ['M-Pesa','e-Mola','IZI']){const x=node('span',m);x.className='market-method';methods.append(x)}controls.append(methods,btn('Pagar '+money(offer.amount),async()=>{if(!stored&&!recoveryCopied){say('Este navegador não guardou a ligação. Copia a ligação privada da compra antes de pagar.');return}if(explicit||!confirmed||locked||get(marker)||stored&&get(keyFor(sku))!==token){await verify();return}
+  stopWatch();if(offer?.available){say('Continua para a ePay, onde escolhes o método de pagamento. Não precisas de criar conta na LampMind.');const methods=node('div');methods.className='market-methods';for(const m of ['M-Pesa','e-Mola','IZI']){const x=node('span',m);x.className='market-method';methods.append(x)}controls.append(methods,btn('Pagar '+money(offer.amount),async()=>{if(!stored&&!recoveryCopied){say('Este navegador não guardou a ligação. Copia a ligação privada da compra antes de pagar.');return}if(explicit||!confirmed||locked||get(marker)||stored&&get(keyFor(sku))!==token){await verify();return}
  if(!hold()){render({state:'uncertain'});return}
  controls.replaceChildren();say('A preparar o pagamento. Aguarda a confirmação…')
  let r
@@ -143,7 +143,7 @@ async function start(){
  if(location.origin!==SITE||!isSecureContext){say('Acesso indisponível neste endereço.');return}
  if(interrupted||explicit&&!token){missingLink(history.state?.empty===true);return}
  try{const response=await request('catalogue');const offers=Array.isArray(response.offers)?response.offers.filter(offered):[];
-  if(!sku){say('Selecciona o e-book que queres adquirir.');const list=node('div');list.className='market-offers';for(const p of offers.filter(x=>x.available)){const a=node('a',p.title+' · '+money(p.amount));a.href='/compra/?produto='+encodeURIComponent(p.sku);list.append(a)}controls.append(list);return}
+  if(!sku){say('Selecciona o produto digital que queres adquirir.');const list=node('div');list.className='market-offers';for(const p of offers.filter(x=>x.available)){const a=node('a',p.title+' · '+money(p.amount));a.href='/compra/?produto='+encodeURIComponent(p.sku);list.append(a)}controls.append(list);return}
   offer=offers.find(p=>p.sku===sku);if(!offer){say('Produto não encontrado. Volta à Loja.');return}product(offer);marker='lm-attempt-v2:'+await fingerprint('lm-local-attempt-v2:'+sku+':'+token);await verify();
  }catch{say('Não foi possível consultar a compra. Não repitas o pagamento.');support();controls.append(btn('Actualizar',async()=>location.reload(),true))}
 }
