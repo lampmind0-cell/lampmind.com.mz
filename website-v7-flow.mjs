@@ -27,18 +27,18 @@ export function applyV7CommercialCopy(custom=false){
  heading.textContent=custom?'Website à medida · pedir orçamento':'Modelo pronto · rever opções';
  heading.nextElementSibling.textContent=custom
   ?'A LampMind analisa o pedido manualmente e propõe preço e prazo. A entrega não é imediata. Depois de aceitares a proposta, o trabalho começa com o pagamento integral ou uma entrada de 50%. O saldo é pago antes da entrega final.'
-  :'Os valores apresentados são indicativos. Antes de pagar, verás o preço final e poderás rever o teu endereço de e-mail. A ePay processa o pagamento. A entrega depende da confirmação pela LampMind.';
+  :'Os valores apresentados são indicativos. Envia o pedido de orçamento à LampMind, que confirma o preço total e o prazo após análise. Depois de aceitares a proposta, o trabalho começa com o pagamento integral ou uma entrada de 50%. O saldo é pago antes da entrega final.';
  const domainNext=$('lm-v7-domain-next'),paymentBack=$('lm-v7-payment-back'),quoteNext=$('lm-v7-quote-next');
  if(domainNext)domainNext.textContent=custom?'Avançar para orçamento →':'Rever modelo →';
  if(paymentBack)paymentBack.textContent=custom?'← Voltar ao orçamento':'← Voltar ao modelo';
  if(quoteNext)quoteNext.textContent='Como funciona o pagamento →';
  const note=$('lm-v7-payment')?.querySelector('.lm-v7-payment-note');
  if(note)note.textContent=custom
-  ?'Pagamento de websites ainda indisponível nesta prévia. Envia o pedido de orçamento manualmente e aguarda a proposta da LampMind.'
-  :'A compra de modelos ainda está indisponível. Antes de pagar, revê o preço final e o teu endereço de e-mail. Guarda o comprovativo da ePay.';
+  ?'Nesta prévia não é possível pagar. Após aceitares a proposta, a LampMind prepara manualmente o link ePay conforme o acordo. Guarda o comprovativo da ePay.'
+  :'Nesta prévia não é possível pagar. Após aceitares a proposta, a LampMind prepara manualmente o link ePay conforme o acordo. Guarda o comprovativo da ePay.';
  if(!custom){
   const help=heading.parentElement?.querySelector('.wb-help'),link=help?.querySelector('a');
-  if(help&&link)help.replaceChildren('Opcional: podes descarregar um pedido de orçamento se quiseres alterações à medida e enviá-lo manualmente para ',link,'. A descarga não envia o pedido nem inicia uma compra.');
+  if(help&&link)help.replaceChildren('Descarrega o pedido de orçamento e anexa-o ao e-mail para ',link,'. Podes anexar também imagens de referência. A descarga não envia o pedido nem inicia uma compra.');
  }
 }
 
