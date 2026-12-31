@@ -55,7 +55,8 @@ $('reset').onclick=()=>{if(canDiscard())startGuide()};
 if(seed){$('product-choices').hidden=false;$('product-choices').open=true;$('product-choices').querySelector('summary').textContent='Escolher tipo de assistente · '+seed.name;$('mode-note').textContent='Prévia Essencial com respostas iniciais editáveis. Não envia mensagens, não confirma pedidos e não usa IA generativa. Ensina apenas informações públicas.'}
 
 $('jump').onclick=()=>{$('question').focus();$('bot-frame').scrollIntoView({block:'start'})}
-const brief=$('brief'),quote=$('quote'),goal=brief.querySelector('textarea')
+const brief=$('brief'),quote=$('quote'),goal=brief.querySelector('textarea'),channel=brief.elements.channel,phone=brief.elements.phone
+channel.onchange=()=>{phone.required=channel.value!=='E-mail';$('quote-phone-label').textContent=phone.required?'Telefone':'Telefone (opcional)';phone.setCustomValidity('')}
 const resetReview=()=>{$('review').hidden=true;brief.hidden=false;$('mail').removeAttribute('href');$('summary').textContent=''}
 $('leave').onclick=()=>quote.close()
 $('correct').onclick=()=>{resetReview();goal.focus()}
@@ -72,9 +73,10 @@ brief.onsubmit=e=>{
  for(const field of [goal,brief.elements.person]){
   if(!field.value.trim()){field.setCustomValidity('Preenche este campo.');field.reportValidity();return}
  }
- const {person,company,email,phone}=Object.fromEntries(new FormData(brief))
+ if((channel.value!=='E-mail'||phone.value.trim())&&(!/^\+?[\d ()-]+$/.test(phone.value.trim())||phone.value.replace(/\D/g,'').length<7)){phone.setCustomValidity('Revê o telefone.');phone.reportValidity();return}
+ const {person,company,email,phone:phoneValue}=Object.fromEntries(new FormData(brief))
  const subject=$('title-quote').textContent
- const body=[subject,'Pedido: '+goal.value.trim(),'Nome: '+person.trim(),company.trim()&&'Empresa: '+company.trim(),'E-mail: '+email,phone.trim()&&'Telefone: '+phone.trim()].filter(Boolean).join('\n')
+ const body=[subject,'Pedido: '+goal.value.trim(),'Nome: '+person.trim(),company.trim()&&'Empresa: '+company.trim(),'E-mail: '+email,phoneValue.trim()&&'Telefone: '+phoneValue.trim(),'Contacto preferido: '+channel.value].filter(Boolean).join('\n')
  $('summary').textContent=body
  $('mail').href='mailto:lampmind0@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
  brief.hidden=true;$('review').hidden=false;$('summary').focus()
