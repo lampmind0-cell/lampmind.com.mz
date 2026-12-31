@@ -66,3 +66,33 @@ dialog.lm-assisted{width:min(1180px,96vw);max-width:96vw;max-height:94dvh;overfl
 
 /* Estado recolhido da listagem de serviços. */
 .lm-model-rail[hidden]{display:none}
+
+/* Catalogue service: secondary quote information, outside the model rail. */
+.lm-catalogue-offer{margin:12px 0 0;border:1px solid #d8e3eb;border-radius:12px;background:#fff;color:#173655;overflow:hidden}
+.lm-catalogue-summary{cursor:pointer;padding:12px 14px;position:relative;min-height:48px;line-height:1.35;overflow-wrap:anywhere}
+.lm-catalogue-summary:focus-visible{outline:3px solid #145da0;outline-offset:-3px}
+.lm-catalogue-heading{display:inline-flex;vertical-align:middle;flex-direction:column;gap:4px;max-width:calc(100% - 24px)}
+.lm-catalogue-heading strong{font-size:.96rem;color:#173655}
+.lm-catalogue-heading span{font-size:.9375rem;color:#53677b}
+.lm-catalogue-quote{display:inline-block;box-sizing:border-box;max-width:calc(100% - 16px);margin:8px 0 0 16px;color:#145da0;background:#edf5fb;border:1px solid #d8e3eb;padding:4px 8px;border-radius:8px;font-size:.875rem;font-weight:700}
+.lm-catalogue-body{border-top:1px solid #dce6ef;padding:12px 16px;font-size:1rem;line-height:1.55;overflow-wrap:anywhere}
+.lm-catalogue-body p,.lm-catalogue-body h4{margin:0 0 9px}
+.lm-catalogue-body ul{padding-inline-start:20px;margin:0 0 12px}
+.lm-catalogue-body .lm-model-note{font-size:inherit}
+@media(max-width:540px){.lm-catalogue-heading{display:inline;vertical-align:baseline}.lm-catalogue-heading span{display:block;margin-top:6px}.lm-catalogue-quote{max-width:100%;margin-left:0}}
+
+/* Catalogue-specific form: no changes to existing categories or other service styles. */
+.lm-catalogue-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.lm-catalogue-grid label,.lm-catalogue-preview label{display:block;min-width:0;font-size:.95rem;font-weight:650;color:#173655}
+.lm-catalogue-wide{grid-column:1/-1}
+.lm-catalogue-input{display:block;box-sizing:border-box;width:100%;max-width:100%;margin-top:5px;min-height:44px;padding:10px 11px;border:1px solid #9db3c7;border-radius:7px;background:#fff;color:#173655;font:inherit;font-weight:400}
+.lm-catalogue-input:is(textarea){resize:vertical;line-height:1.5}
+.lm-catalogue-input[readonly]{background:#f7faff}
+.lm-catalogue-help{display:block;color:#53677b;font-size:.9375rem;line-height:1.5;font-weight:400}
+.lm-catalogue-review,.lm-catalogue-copy{border:1px solid #145da0;background:#145da0;color:white;min-height:44px;padding:9px 14px;border-radius:7px;font:inherit;font-weight:700;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.lm-catalogue-copy{background:#edf5fb;color:#145da0;margin:8px 0 14px}
+.lm-catalogue-preview{margin-top:10px;padding:12px;border:1px solid #d8e3eb;border-radius:8px;background:#f7fafc}
+.lm-catalogue-preview[hidden]{display:none!important}
+.lm-catalogue-status{font-size:.9375rem;color:#145da0;line-height:1.5;margin-top:8px!important}
+.lm-catalogue-offer :is(input,select,textarea,button):focus-visible{outline:3px solid #145da0;outline-offset:2px}
+@media(max-width:540px){.lm-catalogue-grid{grid-template-columns:1fr}.lm-catalogue-review,.lm-catalogue-copy{width:100%}}
